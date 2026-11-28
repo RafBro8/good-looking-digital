@@ -14,18 +14,12 @@
 export type WorkAudience = "grow" | "platform";
 
 /**
- * The ready-made price, in one place.
- *
- * It is quoted in four: the offer block, the home page teaser, the Good Build
- * Co case study, and a test that checks the badge is backed by a number. A
- * literal in each of those is how a page ends up advertising two prices for
- * the same thing, which is the drift servicePrice() in services.ts throws to
- * prevent. Raised from $1,500 on 7 Oct 2026: at $1,500 this undercut
- * professional template setup ($2,000 to $3,000) while delivering a finished
- * custom site with the business name and domain included. $2,000 matches that
- * band for a better product and leaves a clear step down from the custom build.
+ * How the ready-made offer is priced, in words. Since 28 Nov 2026 the site
+ * publishes no prices (see quote.ts); the ready-made sites are a fixed offer,
+ * one price whichever of the three, given with the quote.
  */
-export const READY_MADE_PRICE = "$2,000";
+export const READY_MADE_PRICE_NOTE =
+  "One fixed price, whichever of the three you take, and it costs less than a custom build. Ask and you will have it within one business day. Half to start, half when you approve it.";
 
 export type CaseStudySection = { title: string; body: string };
 
@@ -170,7 +164,7 @@ const localBusiness: WorkProject[] = [
         "The photography is stock, so it is somebody else's work. A real contractor supplies their own, which is the one part of this nobody else can do for them.",
         "The Good Build Co. is not a real company, and the site carries a demo notice and a noindex tag. Both come off at handover.",
       ],
-      standing: `This is one of three finished sites available to buy outright at ${READY_MADE_PRICE}, with the business name and the .com included. You are not commissioning a design, you are buying one that already exists and having it turned into your business.`,
+      standing: `This is one of three finished sites available to buy outright, for less than a custom build, with the business name and the .com included. You are not commissioning a design, you are buying one that already exists and having it turned into your business.`,
       ctaTitle: "Want this one, with your name on it?",
       ctaBody:
         "The name comes with it, the domain transfers to you, and your services, prices and photographs replace the demo content before anything goes live. Roughly a week from yes to live.",
@@ -349,9 +343,8 @@ export const readyMade = {
   eyebrow: "Ready to buy",
   title: "A finished site, made yours, live in a week",
   lede: "Three of the sites above are built, tested and waiting. You are not commissioning a design, you are buying one that already exists and having it turned into your business.",
-  price: READY_MADE_PRICE,
-  priceNote:
-    "One price, whichever of the three you take. Half to start, half when you approve it.",
+  priceHeading: "Less than a custom build",
+  priceNote: READY_MADE_PRICE_NOTE,
   includes: [
     {
       title: "The name, and the .com",
@@ -375,8 +368,8 @@ export const readyMade = {
     body: "Photographs of your own business, which you supply or we shoot separately. Every demo above uses stock imagery, and a site showing somebody else's premises is a promise you cannot keep when a customer walks through the door.",
   },
   careNote:
-    "Hosting and care is separate, from $95 a month. The site is yours either way.",
-  cta: "Ask about a ready-made site",
+    "Hosting and care is separate, on a monthly plan you can cancel whenever. The site is yours either way.",
+  cta: "Ask for the price",
 };
 
 export const workGroups: WorkGroup[] = [
@@ -452,6 +445,6 @@ export function audienceOf(project: WorkProject): WorkAudience {
 export const workTeaser = {
   eyebrow: "Showcase",
   title: "Ten live projects, not ten screenshots",
-  lede: `Every site and application we have built is on the public internet, and every one of them opens in a new tab from here. ${forSaleCount} are finished sites you can buy outright at ${READY_MADE_PRICE}, business name included.`,
+  lede: `Every site and application we have built is on the public internet, and every one of them opens in a new tab from here. ${forSaleCount} are finished sites you can buy outright, business name included.`,
   cta: "See all ten",
 };

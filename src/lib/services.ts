@@ -34,9 +34,8 @@ export interface ServiceDetail {
   /**
    * The exact `name` of every matching row in paths[].services.
    *
-   * Prices are read from those rows rather than repeated here, so a price can
-   * never be right on the path page and stale on the service page. A typo
-   * fails loudly at build time instead of quietly showing the wrong number.
+   * The quote link is built from these, so the form opens already naming the
+   * service, and a name that matches no row fails loudly at build time.
    *
    * Usually one entry. It is a list because a page can legitimately cover two
    * rows - Google and Facebook presence is one job sold as two line items -
@@ -62,40 +61,29 @@ export interface ServiceDetail {
 }
 
 /**
- * The price for a service, read from the path page's own list.
+ * The service a quote link for this page names: its first row in paths[].
  *
- * Throws rather than falling back. A missing match means the two lists have
- * drifted, and a build that fails is a better outcome than a page quietly
- * rendering without a price.
+ * Throws rather than falling back. A missing match means the service list and
+ * the path page have drifted apart, and a failed build beats a page whose
+ * quote link names something that is not on offer.
  */
-export function servicePrice(service: ServiceDetail): string {
+export function serviceQuoteName(service: ServiceDetail): string {
   const path = paths.find((p) => p.id === service.path);
-
-  const prices = service.sourceNames.map((name) => {
-    const row = path?.services.find((s) => s.name === name);
-
-    if (!row) {
+  for (const name of service.sourceNames) {
+    if (!path?.services.some((s) => s.name === name)) {
       throw new Error(
         `services.ts: "${name}" does not match any row in paths[${service.path}]. ` +
-          `The service list and the price list have drifted apart.`,
+          `The service list and the path page have drifted apart.`,
       );
     }
-
-    return row.price;
-  });
-
-  // Covering two rows only works while they cost the same. The moment they
-  // diverge, one number cannot honestly describe both, and the page needs
-  // splitting or its own explicit wording - so fail rather than pick one.
-  const distinct = [...new Set(prices)];
-  if (distinct.length > 1) {
-    throw new Error(
-      `services.ts: "${service.slug}" covers rows priced differently (${distinct.join(", ")}). ` +
-        `A single price cannot describe both.`,
-    );
   }
+  const row = path?.services.find((s) => s.name === service.sourceNames[0]);
+  return row?.includedWith ?? service.sourceNames[0];
+}
 
-  return distinct[0];
+/** True when this service comes as part of another rather than on its own. */
+export function serviceIsIncluded(service: ServiceDetail): boolean {
+  return serviceQuoteName(service) !== service.sourceNames[0];
 }
 
 /**
@@ -289,8 +277,8 @@ export const services: ServiceDetail[] = [
     ],
     faqs: [
       {
-        q: "Why does the price say included?",
-        a: "Because a new website carrying a logo that does not match it is half a job. Branding comes with a website build rather than being sold alongside it. If you want the logo without the site, say so and it gets priced on its own.",
+        q: "Is branding really included?",
+        a: "Yes. A new website carrying a logo that does not match it is half a job, so branding comes with a website build rather than being sold alongside it. Your website quote covers both.",
       },
       {
         q: "What if I already have a logo?",
@@ -592,7 +580,7 @@ export const services: ServiceDetail[] = [
     sourceNames: ["Hosting and care"],
     metaTitle: "Hosting and care plans",
     metaDescription:
-      "Hosting, monitoring, security updates and small changes for small business websites, from $95 a month. Month to month, and the same person who built it answers.",
+      "Hosting, monitoring, security updates and small changes for small business websites. Three monthly plans, month to month, and the same person who built it answers.",
     eyebrow: "Care",
     title: "Hosting and care plans",
     lede: "A website is not furniture. The things around it keep moving - browsers, certificates, the software underneath, the businesses you connect to - and a site nobody maintains stops working quietly rather than loudly. This is what keeps it working, and who answers when it does not.",
@@ -630,7 +618,7 @@ export const services: ServiceDetail[] = [
     faqs: [
       {
         q: "What are the tiers?",
-        a: "Three, from $95 to $250 a month, and the full breakdown is on the pricing page. The short version: Essential keeps the site up and current, Growth keeps it changing as the business does, and Care+ is for a site or application doing real work every day.",
+        a: "Three, and what each includes is on the pricing page; the monthly price comes fixed with your quote. The short version: Essential keeps the site up and current, Growth keeps it changing as the business does, and Care+ is for a site or application doing real work every day.",
       },
       {
         q: "Do I have to take a care plan?",
@@ -725,7 +713,7 @@ export const services: ServiceDetail[] = [
     sourceNames: ["Automation & integrations"],
     metaTitle: "Automation and integrations",
     metaDescription:
-      "Connecting systems you already run: moving data between them, triggering notifications, and removing the manual steps nobody notices any more. From $1,500.",
+      "Connecting systems you already run: moving data between them, triggering notifications, and removing the manual steps nobody notices any more. Fixed quote within one business day.",
     eyebrow: "Automation",
     title: "Automation and integrations",
     lede: "Most businesses do not need new software. They need the software they already have to talk to itself, so that somebody stops copying the same data between two screens every morning.",
@@ -762,8 +750,8 @@ export const services: ServiceDetail[] = [
         a: "Because it tells you. Failures raise an alert instead of passing silently, which is the whole difference between an integration you can rely on and one you end up checking by hand anyway.",
       },
       {
-        q: "Is $1,500 for one integration?",
-        a: "It is the starting point for a defined one. Two systems with good APIs and a clear rule sits at the cheap end; a chain of five with edge cases does not. You get the number before work starts.",
+        q: "How is an integration priced?",
+        a: "By what it involves. Two systems with good APIs and a clear rule is a small job; a chain of five with edge cases is not. You get a fixed number before work starts, usually within one business day.",
       },
     ],
     ctaTitle: "Describe the thing somebody does every morning.",
@@ -777,7 +765,7 @@ export const services: ServiceDetail[] = [
     sourceNames: ["Playwright test automation"],
     metaTitle: "Playwright test automation",
     metaDescription:
-      "Automated end-to-end tests over login, checkout, booking and permissions. Cross-browser, wired into your CI, and available on applications we did not build. From $2,500.",
+      "Automated end-to-end tests over login, checkout, booking and permissions. Cross-browser, wired into your CI, and available on applications we did not build. Fixed quote within one business day.",
     eyebrow: "Test automation",
     title: "Playwright test automation",
     lede: "A suite over the flows that cost you money when they break, running on every push. Available on applications we did not build, which is most of this work.",
@@ -814,8 +802,8 @@ export const services: ServiceDetail[] = [
         a: "Yes. Your repo, your branch strategy, your review process. The suite arrives as pull requests like any other work.",
       },
       {
-        q: "What does $2,500 buy?",
-        a: "A starting suite over the handful of flows that would hurt most, wired into CI and actually running. It is a starting point rather than a menu price: the number depends on how many flows matter and how much work it takes to get the application into a testable state.",
+        q: "What does a first test suite cover?",
+        a: "The handful of flows that would hurt most if they broke, wired into CI and actually running. The price depends on how many flows matter and how much work it takes to get the application into a testable state, and you get it fixed before work starts.",
       },
     ],
     ctaTitle: "Find out what breaks before your customers do.",

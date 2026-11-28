@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Eyebrow } from "@/components/ui";
+import { QUOTE_TERMS } from "@/lib/quote";
 import type { ServicePath } from "@/lib/site";
 
 /**
@@ -30,12 +31,22 @@ export function PathCard({ path }: { path: ServicePath }) {
             className="border-rule flex items-baseline justify-between gap-4 border-b py-2.5 text-sm"
           >
             <span className="text-ink-2">{service.name}</span>
-            <span className="label tnum text-muted whitespace-nowrap">
-              {service.price}
-            </span>
+            {service.includedWith && (
+              <span className="label text-muted whitespace-nowrap">
+                Included
+              </span>
+            )}
           </li>
         ))}
       </ul>
+
+      {/* Where the prices used to be: the promise that replaces them. */}
+      <p className="text-muted text-sm">
+        Every quote sized to the job.{" "}
+        <span className={isGrow ? "text-grow" : "text-platform"}>
+          {QUOTE_TERMS.join(" · ")}.
+        </span>
+      </p>
 
       <span
         className={`mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold ${

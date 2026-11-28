@@ -125,7 +125,8 @@ export default function PlatformPage() {
 
           <Reveal delay={160}>
             <p className="label text-muted mt-8">
-              $1,000 flat · roughly one week · credited toward the build
+              Fixed price, quoted up front · roughly one week · credited toward
+              the build
             </p>
           </Reveal>
         </Container>

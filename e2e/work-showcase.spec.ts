@@ -4,7 +4,6 @@ import {
   allProjects,
   caseStudyProjects,
   featuredProjects,
-  READY_MADE_PRICE,
   workGroups,
 } from "@/lib/work";
 
@@ -73,7 +72,7 @@ test.describe("the work showcase", () => {
     expect(shown).toEqual(expected);
   });
 
-  test("the badges match what is actually for sale, and the offer states a price", async ({
+  test("the badges match what is actually for sale, and the offer says how to get the price", async ({
     page,
   }) => {
     await page.goto("/work");
@@ -86,8 +85,10 @@ test.describe("the work showcase", () => {
     await expect(
       page.getByRole("heading", { name: /made yours, live in a week/i }),
     ).toBeVisible();
+    // No published price since 28 Nov 2026: the offer says how it is priced
+    // and puts asking one tap away.
     await expect(
-      page.getByText(READY_MADE_PRICE, { exact: true }),
+      page.getByRole("link", { name: /Ask for the price/ }),
     ).toBeVisible();
   });
 

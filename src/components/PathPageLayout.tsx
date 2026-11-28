@@ -5,6 +5,8 @@ import { Container, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { QuoteCallout } from "@/components/QuoteCallout";
+import { INCLUDED_LABEL, quoteHref } from "@/lib/quote";
 import { serviceForRow, serviceHrefForRow } from "@/lib/services";
 import {
   pathContent,
@@ -115,7 +117,7 @@ export function PathPageLayout({
           </Container>
         </section>
 
-        {/* ---------- services and prices ---------- */}
+        {/* ---------- services, and how to get a price ---------- */}
         <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
           <Container>
             <Reveal>
@@ -123,12 +125,12 @@ export function PathPageLayout({
               <h2 className="mt-3 max-w-[20ch] text-3xl">
                 {isGrow
                   ? "Everything that makes people call you"
-                  : "What we build, and what it costs"}
+                  : "What we build"}
               </h2>
               <p className="text-ink-2 measure mt-4">
-                Prices are starting points, not menu items - the real number
-                comes after we understand the work. Nothing here is a package
-                you have to take whole.
+                Take one piece or all of it: nothing here is a package you have
+                to take whole. Every one is built for your business rather than
+                fitted from a template, so each gets its own fixed quote.
               </p>
             </Reveal>
 
@@ -162,13 +164,35 @@ export function PathPageLayout({
                         {service.name}
                       </span>
                     )}
-                    <span className="label tnum text-muted whitespace-nowrap">
-                      {service.price}
-                    </span>
+                    {service.includedWith ? (
+                      <span className="label text-muted whitespace-nowrap">
+                        {INCLUDED_LABEL}
+                      </span>
+                    ) : (
+                      <Link
+                        href={quoteHref(service.name)}
+                        className={`label whitespace-nowrap transition-opacity duration-200 hover:opacity-75 ${accentText}`}
+                        aria-label={`Get a quote for ${service.name}`}
+                      >
+                        Get a quote →
+                      </Link>
+                    )}
                   </div>
                 </Reveal>
               ))}
             </div>
+
+            <Reveal>
+              <QuoteCallout
+                tone={pathId}
+                className="mt-10 max-w-[46rem]"
+                heading={
+                  isGrow
+                    ? "What would yours cost? Ask. It takes a minute."
+                    : "Every platform is different. So is every quote."
+                }
+              />
+            </Reveal>
           </Container>
         </section>
 
