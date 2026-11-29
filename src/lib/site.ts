@@ -147,8 +147,8 @@ export const paths: ServicePath[] = [
         footerLabel: "Branding",
       },
       {
-        name: "Local listings setup",
-        footerLabel: "Local listings",
+        name: "Business listings setup",
+        footerLabel: "Business listings",
       },
       {
         name: "Lead capture & follow-up",
@@ -616,7 +616,7 @@ export const pathContent: Record<PathId, PathPage> = {
   grow: {
     metaTitle: "Websites and marketing for small business",
     metaDescription:
-      "Websites, branding, local listings on Google, Facebook, Instagram, Yelp and Nextdoor, QR marketing and hosting for small businesses across Chicagoland and beyond.",
+      "Websites, branding, business listings on Google, Facebook, Instagram, Yelp and Nextdoor, QR marketing and hosting for small businesses across Chicagoland and beyond.",
     heroTitle: "Get found. Get called.",
     heroLede:
       "You need the phone to ring. We build everything that makes that happen - the website, the Google listing, the signs on the lawn, and the system that catches every enquiry.",

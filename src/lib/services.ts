@@ -405,12 +405,12 @@ export const services: ServiceDetail[] = [
   {
     slug: "google-business-profile",
     path: "grow",
-    sourceNames: ["Local listings setup"],
+    sourceNames: ["Business listings setup"],
     metaTitle:
-      "Local listings setup: Google, Facebook, Instagram, Yelp, Nextdoor",
+      "Business listings setup: Google, Facebook, Instagram, Yelp, Nextdoor",
     metaDescription:
       "Google Business Profile, Facebook, Instagram, Yelp and Nextdoor set up for small businesses in Mokena and across Chicagoland. In your name, verified, matching your website. The full set or just the ones you need.",
-    eyebrow: "Local listings",
+    eyebrow: "Business listings",
     title: "Get found everywhere",
     lede: "Google, Facebook, Instagram, Yelp and Nextdoor, set up in your name and matching your website, so wherever somebody nearby looks you up, they find a real business with the right number. Take the full set, or just the ones you are missing.",
     included: [
