@@ -408,10 +408,10 @@ export const services: ServiceDetail[] = [
     sourceNames: ["Google and Facebook presence"],
     metaTitle: "Google Business Profile and Facebook setup",
     metaDescription:
-      "Google Business Profile, Facebook and Instagram pages set up properly for small businesses in Mokena and across Chicagoland. Created in your name, verified, and consistent with your website.",
+      "Google Business Profile and a Facebook business page set up properly for small businesses in Mokena and across Chicagoland. Created in your name, verified, and consistent with your website.",
     eyebrow: "Local presence",
     title: "Google and Facebook presence",
-    lede: "Being findable in the places people actually look. A Google listing that appears when somebody nearby searches for what you do, and social pages that read as a working business rather than an abandoned one.",
+    lede: "Being findable in the places people actually look. A Google listing that appears when somebody nearby searches for what you do, and a Facebook page that reads as a working business rather than an abandoned one.",
     included: [
       {
         title: "The Google listing, set up properly",
@@ -426,12 +426,12 @@ export const services: ServiceDetail[] = [
         body: "Listings with real photographs get contacted more than listings without. We can let you know which photographs we need and roughly where to stand for them, which is usually less work than people expect.",
       },
       {
-        title: "Facebook and Instagram, set up as a business",
-        body: "Proper business pages rather than personal profiles, carrying the same name, hours, service area and contact details as everything else.",
+        title: "Facebook, set up as a business",
+        body: "A proper business page rather than a personal profile, carrying the same name, hours, service area and contact details as everything else.",
       },
       {
         title: "The same details in every place",
-        body: "Name, address and phone written identically across your site, your Google listing and your social pages. Search engines treat that agreement as evidence you are a real business, and disagreement as a reason to trust none of them.",
+        body: "Name, address and phone written identically across your site, your Google listing and your Facebook page. Search engines treat that agreement as evidence you are a real business, and disagreement as a reason to trust none of them.",
       },
       {
         title: "In your name from the start",
@@ -458,6 +458,7 @@ export const services: ServiceDetail[] = [
     ],
     notIncluded: [
       "Advertising spend on Google, Facebook or anywhere else - profiles get set up, campaigns are not run here",
+      "Instagram accounts. Facebook is where local customers look you up and recommend you, so that is the page that gets set up",
       "Day-to-day social posting and content creation. Keeping a Google profile current is part of the Growth care plan; running your social accounts is not a service offered here",
       "Removing or disputing existing bad reviews, which is between you and the platform",
     ],
@@ -479,8 +480,8 @@ export const services: ServiceDetail[] = [
         a: "Then it gets claimed back into your name rather than a second one being created. Duplicate listings actively work against you, because Google splits the signals between them and neither ranks as well as one would.",
       },
       {
-        q: "Do I need Facebook and Instagram if I only care about Google?",
-        a: "No. Google is the one that gets you called. The social pages are worth having so your details agree everywhere and so you do not look absent, but if you only want the Google listing then that is a smaller job and it gets priced as one.",
+        q: "Do I need a Facebook page if I only care about Google?",
+        a: "No. Google is the one that gets you called. A Facebook page is worth having so your details agree everywhere and so you do not look absent, but if you only want the Google listing then that is a smaller job and it gets priced as one.",
       },
     ],
     ctaTitle: "Get found where people are looking.",

@@ -234,7 +234,7 @@ export const capabilities: Capability[] = [
   {
     name: "Local presence",
     description:
-      "Google Business Profile, local search and social pages configured so people in your service area actually find you.",
+      "Google Business Profile, local search and a Facebook page configured so people in your service area actually find you.",
     path: "grow",
   },
   {
@@ -616,7 +616,7 @@ export const pathContent: Record<PathId, PathPage> = {
   grow: {
     metaTitle: "Websites and marketing for small business",
     metaDescription:
-      "Websites, branding, Google Business Profile, Facebook and Instagram setup, QR marketing and hosting for small businesses across Chicagoland and beyond.",
+      "Websites, branding, Google Business Profile and Facebook setup, QR marketing and hosting for small businesses across Chicagoland and beyond.",
     heroTitle: "Get found. Get called.",
     heroLede:
       "You need the phone to ring. We build everything that makes that happen - the website, the Google listing, the signs on the lawn, and the system that catches every enquiry.",
