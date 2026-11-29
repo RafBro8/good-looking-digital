@@ -298,15 +298,15 @@ const localBusiness: WorkProject[] = [
 
 const technical: WorkProject[] = [
   {
-    id: "release-sentinel",
-    name: "Release Sentinel",
-    kind: "Release quality gate",
-    url: "https://release-sentinel-dashboard.vercel.app",
-    host: "release-sentinel-dashboard.vercel.app",
-    hook: "Answers 'can we ship this?' and shows its working.",
+    id: "dataguard",
+    name: "DataGuard Quality Auditor",
+    kind: "Data quality",
+    url: "https://github.com/RafBro8/dataguard-quality-auditor",
+    host: "github.com/RafBro8",
+    hook: "For the moment somebody hands you a CSV and swears it is clean.",
     blurb:
-      "Tracks releases, test runs and defects, then returns READY, AT RISK or BLOCKED along with every reason it reached that verdict. The point is the reasons: a gate that only says no teaches nobody anything. Spring Boot and PostgreSQL, with the schema under version control.",
-    built: ["Java", "Spring Boot", "PostgreSQL", "Flyway", "Testcontainers"],
+      "Profiles a dataset, applies rules to it and produces a report on what is actually wrong. Python, run from the command line, and the only project here with no website, because a thing that reads spreadsheets does not need one.",
+    built: ["Python", "CI"],
   },
   {
     id: "claritas",
@@ -320,15 +320,15 @@ const technical: WorkProject[] = [
     built: ["React", "Node", "Realtime", "Playwright"],
   },
   {
-    id: "dataguard",
-    name: "DataGuard Quality Auditor",
-    kind: "Data quality",
-    url: "https://github.com/RafBro8/dataguard-quality-auditor",
-    host: "github.com/RafBro8",
-    hook: "For the moment somebody hands you a CSV and swears it is clean.",
+    id: "release-sentinel",
+    name: "Release Sentinel",
+    kind: "Release quality gate",
+    url: "https://release-sentinel-dashboard.vercel.app",
+    host: "release-sentinel-dashboard.vercel.app",
+    hook: "Answers 'can we ship this?' and shows its working.",
     blurb:
-      "Profiles a dataset, applies rules to it and produces a report on what is actually wrong. Python, run from the command line, and the only project here with no website, because a thing that reads spreadsheets does not need one.",
-    built: ["Python", "CI"],
+      "Tracks releases, test runs and defects, then returns READY, AT RISK or BLOCKED along with every reason it reached that verdict. The point is the reasons: a gate that only says no teaches nobody anything. Spring Boot and PostgreSQL, with the schema under version control.",
+    built: ["Java", "Spring Boot", "PostgreSQL", "Flyway", "Testcontainers"],
   },
 ];
 
