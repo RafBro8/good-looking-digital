@@ -432,7 +432,7 @@ export const services: ServiceDetail[] = [
       },
       {
         title: "Photos that do actual work",
-        body: "Listings with real photographs get contacted more than listings without. We tell you which photographs are worth taking and roughly where to stand, which is usually less work than people expect.",
+        body: "Listings with real photographs get contacted more than listings without. We can tell you which photographs are worth taking and roughly where to stand, which is usually less work than people expect.",
       },
       {
         title: "In your name, with your own passwords",
