@@ -1,5 +1,6 @@
 import { paths } from "@/lib/site";
 import { serviceForRow } from "@/lib/services";
+import { allProjects, type WorkProject } from "@/lib/work";
 
 /**
  * One page per town in the service area.
@@ -32,6 +33,14 @@ export interface TownDetail {
   lede: string;
   /** What could only be said about this town. */
   local: TownSection[];
+  /**
+   * Three showcase projects (ids from work.ts) picked to suit the kind of
+   * business this town has. Shown as our own work, never as local clients.
+   * When a real job here is finished, its case study replaces one of them.
+   */
+  work: string[];
+  /** Practical questions only this town would ask. Unique per town. */
+  faqs: { q: string; a: string }[];
   /** Other towns named on this page, in order of how close they are. */
   nearby: string[];
   ctaTitle: string;
@@ -53,6 +62,19 @@ export function townBySlug(slug: string): TownDetail | undefined {
 export function townHref(name: string): string | undefined {
   const town = towns.find((t) => t.name === name);
   return town ? `/${town.slug}` : undefined;
+}
+
+/**
+ * The projects a town page shows. A typo in an id fails the build rather than
+ * quietly showing two cards instead of three.
+ */
+export function townWork(town: TownDetail): WorkProject[] {
+  return town.work.map((id) => {
+    const project = allProjects.find((p) => p.id === id);
+    if (!project)
+      throw new Error(`towns.ts: ${town.name} lists unknown project "${id}"`);
+    return project;
+  });
 }
 
 /**
@@ -80,9 +102,9 @@ export const towns: TownDetail[] = [
   {
     slug: "web-design-mokena",
     name: "Mokena",
-    metaTitle: "Web design in Mokena, Illinois",
+    metaTitle: "Website design and development in Mokena, IL",
     metaDescription:
-      "Websites, branding and lead capture for Mokena businesses, built by an engineer who actually lives here. Not a national agency with a Mokena page.",
+      "Website design and development for Mokena businesses, by a web designer who actually lives here. Not a national agency with a Mokena page.",
     lede: "Good Looking Digital is based in Mokena. Not a national agency with a Mokena page bolted onto it - one engineer who lives here, works here, and can meet you at your shop.",
     local: [
       {
@@ -102,6 +124,21 @@ export const towns: TownDetail[] = [
         body: "Fifteen minutes to New Lenox, Frankfort, Tinley Park or Orland Park. Near enough to sit down with you, look at the place properly and go through the wording in person, rather than doing the whole thing over email and hoping we understood each other.",
       },
     ],
+    work: ["good-build", "kreworx", "front-yard-famous"],
+    faqs: [
+      {
+        q: "Can we meet in person?",
+        a: "Yes. Good Looking Digital is run from Mokena, so sitting down at your shop, your yard or over coffee on Front Street is the normal way to start rather than a special favour.",
+      },
+      {
+        q: "Do you only work with Mokena businesses?",
+        a: "No. Most of the work is across the southwest suburbs, from Frankfort to Orland Park, and some of it is for companies anywhere with a browser. Mokena is simply where the desk is.",
+      },
+      {
+        q: "We are a contractor, not a shop. Is that a different kind of website?",
+        a: "Usually, yes. A contractor's site has to prove you turn up and finish, so it leans on completed jobs, the area you cover and an easy estimate request. A shop's site leans on hours, location and what is on the shelves.",
+      },
+    ],
     nearby: [
       "New Lenox",
       "Frankfort",
@@ -119,9 +156,9 @@ export const towns: TownDetail[] = [
   {
     slug: "web-design-new-lenox",
     name: "New Lenox",
-    metaTitle: "Web design in New Lenox, Illinois",
+    metaTitle: "Website design and development in New Lenox, IL",
     metaDescription:
-      "Websites, branding and lead capture for New Lenox trades and small businesses. Built fifteen minutes away in Mokena, by the person who writes the code.",
+      "Website design, branding and lead capture for New Lenox trades and small businesses, from a web designer fifteen minutes away in Mokena who writes the code.",
     lede: "New Lenox is fifteen minutes from our desk in Mokena. Close enough to meet at the job rather than working the whole thing out over email and hoping we understood each other.",
     local: [
       {
@@ -141,6 +178,21 @@ export const towns: TownDetail[] = [
         body: "You take the pictures - a phone in decent daylight is genuinely enough - and we can tell you which ones are worth taking and which to leave out, which is the part most people get wrong. Your actual jobs beat stock images of somebody else's kitchen every time, and they are the one thing on the site nobody can copy from you.",
       },
     ],
+    work: ["good-build", "kreworx", "certaops"],
+    faqs: [
+      {
+        q: "Most of our work comes from referrals. Do we still need a website?",
+        a: "Referrals are exactly why. Someone handed your name looks you up before they call, and what they find either confirms the recommendation or quietly undoes it.",
+      },
+      {
+        q: "Can this fit around our busiest months?",
+        a: "Yes. What we need from you is mostly photographs and one short call, and the rest happens without pulling you off a job.",
+      },
+      {
+        q: "How far away are you?",
+        a: "About fifteen minutes up Route 30 from Mokena, which makes it easy to come out and see the work in person.",
+      },
+    ],
     nearby: [
       "Mokena",
       "Lockport",
@@ -158,9 +210,9 @@ export const towns: TownDetail[] = [
   {
     slug: "web-design-frankfort",
     name: "Frankfort",
-    metaTitle: "Web design in Frankfort, Illinois",
+    metaTitle: "Website design and development in Frankfort, IL",
     metaDescription:
-      "Websites and branding for Frankfort boutiques, restaurants and professional services. Built to look like the shop you already run, by an engineer ten minutes away.",
+      "Website design and branding for Frankfort boutiques, restaurants and professional services, by a web designer ten minutes away. Built to look like the shop you already run.",
     lede: "Frankfort has a downtown people choose to walk around, which is rarer than it sounds. If somebody has already decided your shopfront is worth stopping at, the website should not be the thing that undoes it.",
     local: [
       {
@@ -180,6 +232,21 @@ export const towns: TownDetail[] = [
         body: "Close enough to see the space before designing anything for it. A shop, a studio or a practice has a look already, and the useful version of this job starts by paying attention to it rather than proposing something from scratch.",
       },
     ],
+    work: ["front-street", "front-yard-famous", "provisio"],
+    faqs: [
+      {
+        q: "Can the website match the feel of our shop?",
+        a: "That is where it starts. We come and look at the shop, the signage and what you sell, so the site feels like walking through your door rather than a template wearing your logo.",
+      },
+      {
+        q: "Do you build websites for restaurants?",
+        a: "Yes. On a phone a restaurant site lives or dies on three things: the menu, the hours and a quick way to book or call. Those come first and everything else waits behind them.",
+      },
+      {
+        q: "How close are you?",
+        a: "Ten minutes away in Mokena, so visiting the shop costs an afternoon, not a trip.",
+      },
+    ],
     nearby: [
       "Mokena",
       "New Lenox",
@@ -197,9 +264,9 @@ export const towns: TownDetail[] = [
   {
     slug: "web-design-orland-park",
     name: "Orland Park",
-    metaTitle: "Web design in Orland Park, Illinois",
+    metaTitle: "Website design and development in Orland Park, IL",
     metaDescription:
-      "Websites and lead capture for Orland Park businesses, built and tested by one senior engineer rather than briefed out by an agency. Fifteen minutes away in Mokena.",
+      "Website design and development for Orland Park businesses, by a local web designer who builds and tests every site. Fifteen minutes away in Mokena.",
     lede: "Orland Park has the busiest retail corridor for miles and is about to get busier. Amazon is building its first physical megastore in the country at 159th and LaGrange, and whatever you sell, the traffic past that corner is about to change.",
     local: [
       {
@@ -219,6 +286,21 @@ export const towns: TownDetail[] = [
         body: "Most of the firms selling you a website in Orland Park will never set foot in it. We can come and see the place, which changes what gets built, and be back before the afternoon is over.",
       },
     ],
+    work: ["front-street", "provisio", "good-build"],
+    faqs: [
+      {
+        q: "Will you meet us in Orland Park?",
+        a: "Yes. Mokena is fifteen minutes down LaGrange Road, so meeting at your business is the usual way to begin.",
+      },
+      {
+        q: "Do you work with retail and restaurants, or only trades?",
+        a: "Both. Retail and hospitality need the hours, the location and what you offer to be obvious within seconds on a phone. Trades need proof of finished work and a fast way to ask for an estimate. Each gets built for what it is.",
+      },
+      {
+        q: "Can you help us show up when people search in Orland Park?",
+        a: "Within limits we will state plainly. A fast, properly built site and a complete Google Business Profile make you eligible to appear. Reviews and time decide how high, and nobody honest promises the top spot.",
+      },
+    ],
     nearby: [
       "Tinley Park",
       "Mokena",
@@ -236,9 +318,9 @@ export const towns: TownDetail[] = [
   {
     slug: "web-design-tinley-park",
     name: "Tinley Park",
-    metaTitle: "Web design in Tinley Park, Illinois",
+    metaTitle: "Website design and development in Tinley Park, IL",
     metaDescription:
-      "Websites, branding and lead capture for Tinley Park businesses. Built twenty minutes away, by the person who writes the code and tests it.",
+      "Website design, branding and lead capture for Tinley Park businesses, by a web designer twenty minutes away who writes the code and tests it.",
     lede: "Tinley Park spent the last few years rebuilding its downtown, and Harmony Square finished it. A concert stage, an ice rink and new retail at Oak Park Avenue and North Street means more people walking past your door than last year.",
     local: [
       {
@@ -258,6 +340,21 @@ export const towns: TownDetail[] = [
         body: "Near enough to come and look before designing anything. And whoever answers the phone in a year is the person who built it, which is not how this usually goes.",
       },
     ],
+    work: ["front-street", "kreworx", "certaops"],
+    faqs: [
+      {
+        q: "We are near Oak Park Avenue. What matters most for walk-in visitors?",
+        a: "Being right on a phone. Correct opening hours, a map pin that lands on your door and a page that loads before they reach the corner matter far more to somebody already on the street than anything clever.",
+      },
+      {
+        q: "Can you improve the website we already have?",
+        a: "Sometimes. If the address and the content are sound, a rebuild can keep both and replace what is slow or awkward. If it is past saving, we will say so and explain why.",
+      },
+      {
+        q: "How far away are you?",
+        a: "Twenty minutes from Mokena, near enough to see your premises before anything gets designed.",
+      },
+    ],
     nearby: [
       "Orland Park",
       "Mokena",
@@ -275,9 +372,9 @@ export const towns: TownDetail[] = [
   {
     slug: "web-design-lemont",
     name: "Lemont",
-    metaTitle: "Web design in Lemont, Illinois",
+    metaTitle: "Website design and development in Lemont, IL",
     metaDescription:
-      "Websites and lead capture for Lemont businesses, from the historic downtown to the trades. Built nearby by an engineer, not briefed out to a template.",
+      "Website design and development for Lemont businesses, from the historic downtown to the trades. A nearby web designer and engineer, not a template.",
     lede: "Lemont has fourteen blocks of downtown on the National Register and a national laboratory at the edge of the village. Very few towns this size hold both, and between them they decide who your customers are.",
     local: [
       {
@@ -297,6 +394,21 @@ export const towns: TownDetail[] = [
         body: "A business trading out of an 1870s limestone storefront is still judged on a five inch screen. The charm does not carry across on its own, and photographs and words are the only part of it that travel.",
       },
     ],
+    work: ["front-street", "front-yard-famous", "provisio"],
+    faqs: [
+      {
+        q: "Our building is historic. Can the website show that?",
+        a: "It should. Photographs of the building and its details, type that suits its age and a few lines of its story are usually the strongest material a downtown Lemont business owns.",
+      },
+      {
+        q: "Do you work with businesses outside the downtown?",
+        a: "Yes. Trades, professional services and anyone else in and around Lemont, as well as the shops and restaurants on Main and Canal Street.",
+      },
+      {
+        q: "Is it easy to meet?",
+        a: "Yes. Lemont is a short drive from Mokena, so a visit to your business is simple to arrange.",
+      },
+    ],
     nearby: [
       "Homer Glen",
       "Lockport",
@@ -314,9 +426,9 @@ export const towns: TownDetail[] = [
   {
     slug: "web-design-homer-glen",
     name: "Homer Glen",
-    metaTitle: "Web design in Homer Glen, Illinois",
+    metaTitle: "Website design and development in Homer Glen, IL",
     metaDescription:
-      "Websites and lead capture for Homer Glen nurseries, landscapers and trades. Built nearby, by the person who writes the code and tests it.",
+      "Website design and lead capture for Homer Glen nurseries, landscapers and trades, by a nearby web designer who writes the code and tests it.",
     lede: "Homer Glen is the rare village that legislated its own quiet. It was the first municipality in Illinois, and the fourth community anywhere, to be named an International Dark Sky Community - which has an odd and useful consequence for anybody trading here.",
     local: [
       {
@@ -334,6 +446,21 @@ export const towns: TownDetail[] = [
       {
         title: "No ticket queue, no account manager",
         body: "One person builds it, answers about it, and is still there in two years. For a business with an owner who does the quoting themselves, that tends to matter more than a longer list of services.",
+      },
+    ],
+    work: ["front-yard-famous", "good-build", "kreworx"],
+    faqs: [
+      {
+        q: "Our busiest weeks are in spring. When should we start?",
+        a: "Ideally over the winter. A site takes a few weeks, and being live before the season opens means catching the first searches of the year instead of the last.",
+      },
+      {
+        q: "Do you build websites for nurseries and landscapers?",
+        a: "Yes. Seasonal hours, what is in stock, the area you cover and an easy quote request are what those sites must get right, so they are built in from the start.",
+      },
+      {
+        q: "Can you come out to the nursery or the yard?",
+        a: "Yes. Homer Glen is a short drive from Mokena, and seeing the place usually changes what gets built.",
       },
     ],
     nearby: [
