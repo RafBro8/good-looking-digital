@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-import { towns } from "@/lib/towns";
+import { towns, townWork } from "@/lib/towns";
 import { serviceArea } from "@/lib/site";
 
 /**
@@ -59,6 +59,21 @@ test.describe("town pages", () => {
         serviceLinks,
         "a town page links to the service pages",
       ).toBeGreaterThanOrEqual(5);
+
+      // Proof: the three projects picked for this town, each opening live.
+      for (const project of townWork(town)) {
+        await expect(
+          page.locator(`main a[href="${project.url}"][target="_blank"]`),
+          `${town.name} shows ${project.name}`,
+        ).toHaveCount(1);
+      }
+
+      // And its own questions, every one of them on the page.
+      for (const faq of town.faqs) {
+        await expect(
+          page.getByRole("heading", { name: faq.q, exact: true }),
+        ).toBeVisible();
+      }
     });
   }
 
@@ -109,12 +124,15 @@ test.describe("town pages", () => {
       return set;
     };
 
+    // The questions count as local text too: a FAQ copied across seven pages
+    // is the same doorway problem as a copied paragraph.
     const localText = towns.map((town) => ({
       name: town.name,
       grams: shingles(
-        town.local
-          .map((section) => `${section.title} ${section.body}`)
-          .join(" "),
+        [
+          ...town.local.map((section) => `${section.title} ${section.body}`),
+          ...town.faqs.map((faq) => `${faq.q} ${faq.a}`),
+        ].join(" "),
       ),
     }));
 
@@ -217,7 +235,24 @@ test.describe("town pages", () => {
       const raw = await page
         .locator('script[type="application/ld+json"]')
         .textContent();
-      const data = JSON.parse(raw!);
+      const blocks: { "@type": string; [key: string]: unknown }[] = JSON.parse(
+        raw!,
+      );
+      const data = blocks.find((b) => b["@type"] === "ProfessionalService") as {
+        "@type": string;
+        name: string;
+        areaServed: { name: string }[];
+        aggregateRating?: unknown;
+        review?: unknown;
+      };
+      const faq = blocks.find((b) => b["@type"] === "FAQPage") as
+        { mainEntity: { name: string }[] } | undefined;
+
+      // The marked-up questions are exactly the ones on the page.
+      expect(
+        faq?.mainEntity.map((q) => q.name),
+        `${town.name} marks up its own questions`,
+      ).toEqual(town.faqs.map((f) => f.q));
 
       expect(data["@type"]).toBe("ProfessionalService");
       expect(data.name).toContain("LLC");

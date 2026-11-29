@@ -6,8 +6,16 @@ import { Container, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { growServiceLinks, townBySlug, townHref, towns } from "@/lib/towns";
+import { WorkCard } from "@/components/WorkCard";
+import {
+  growServiceLinks,
+  townBySlug,
+  townHref,
+  towns,
+  townWork,
+} from "@/lib/towns";
 import { site } from "@/lib/site";
+import { workTeaser } from "@/lib/work";
 
 /**
  * Town landing pages, at the root so the URL reads web-design-mokena rather
@@ -54,6 +62,7 @@ export default async function TownPage({
   if (!town) notFound();
 
   const services = growServiceLinks();
+  const work = townWork(town);
 
   /**
    * Says where the business is and where it works, and stops there.
@@ -83,12 +92,28 @@ export default async function TownPage({
     })),
   };
 
+  /**
+   * The questions on the page, marked up as what they are. Google no longer
+   * shows FAQ answers as expandable results for most sites, so this is not a
+   * bid for a rich result: it tells search engines, and the AI summaries built
+   * on them, plainly which question each answer belongs to.
+   */
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: town.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         // Built from our own constants, never from user input.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, faqLd]) }}
       />
 
       <SiteHeader />
@@ -98,9 +123,11 @@ export default async function TownPage({
         <section className="pt-[clamp(2.5rem,1.5rem+5vw,5rem)] pb-[clamp(2rem,1rem+3vw,3.5rem)]">
           <Container>
             <Reveal>
-              <Eyebrow tone="grow">{town.name}, Illinois</Eyebrow>
+              <Eyebrow tone="grow">
+                {town.name}, Illinois · Local web designer
+              </Eyebrow>
               <h1 className="mt-3 max-w-[20ch] text-4xl">
-                Web design in {town.name}
+                Website design in {town.name}
               </h1>
               <p className="text-ink-2 measure mt-6 text-lg">{town.lede}</p>
             </Reveal>
@@ -124,6 +151,47 @@ export default async function TownPage({
                 </Reveal>
               ))}
             </div>
+          </Container>
+        </section>
+
+        {/* ---------- recent work ----------
+            Proof rather than promises: three live projects, picked per town.
+            Labelled as our own work, because none of them is a client from
+            this town yet, and a page that implied otherwise would be lying
+            in the one place a visitor is most likely to check. */}
+        <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
+          <Container>
+            <Reveal>
+              <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+                <div>
+                  <Eyebrow tone="grow">Recent work</Eyebrow>
+                  <h2 className="mt-3 text-2xl">
+                    Built by Good Looking Digital
+                  </h2>
+                </div>
+                <Link
+                  href="/work"
+                  className="text-ink hover:text-muted text-sm font-semibold transition-colors duration-200"
+                >
+                  {workTeaser.cta} &rarr;
+                </Link>
+              </div>
+              <p className="text-ink-2 measure mt-4">
+                Live sites and applications you can open right now. They are our
+                own demos and products rather than {town.name} clients, and when
+                we finish a job here, it goes on this page.
+              </p>
+            </Reveal>
+
+            <ul className="mt-8 grid gap-x-8 gap-y-9 sm:grid-cols-3">
+              {work.map((project, i) => (
+                <Reveal key={project.id} delay={i * 70}>
+                  <li className="list-none">
+                    <WorkCard project={project} />
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
           </Container>
         </section>
 
@@ -158,6 +226,33 @@ export default async function TownPage({
                 </Reveal>
               ))}
             </ul>
+          </Container>
+        </section>
+
+        {/* ---------- questions ----------
+            Practical, and different on every town page. A shared FAQ copied
+            onto seven URLs is the same doorway problem as a shared service
+            description, so these are checked for overlap by
+            e2e/town-pages.spec.ts alongside the local sections. */}
+        <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
+          <Container>
+            <Reveal>
+              <Eyebrow tone="grow">Questions from {town.name}</Eyebrow>
+            </Reveal>
+            <div className="mt-6 grid max-w-[46rem] gap-y-6">
+              {town.faqs.map((faq, i) => (
+                <Reveal key={faq.q} delay={i * 60}>
+                  <div className="border-rule border-t pt-4">
+                    <h2 className="text-lg font-semibold tracking-tight">
+                      {faq.q}
+                    </h2>
+                    <p className="text-ink-2 mt-2 text-sm leading-relaxed">
+                      {faq.a}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </Container>
         </section>
 
