@@ -48,8 +48,9 @@ export default function ContactPage() {
               className="text-ink-2 rise mt-8 max-w-[46ch] text-xl"
               style={{ "--delay": "170ms" } as React.CSSProperties}
             >
-              You will get a plan and a price, not a brochure. If we are not the
-              right fit, you will hear that early rather than after an invoice.
+              You will get a plan and a fixed price within one business day,
+              with no obligation. If we are not the right fit, you will hear
+              that early rather than after an invoice.
             </p>
 
             <div
@@ -67,8 +68,12 @@ export default function ContactPage() {
         </section>
 
         {/* The form. Source is tagged so a QR code or campaign can be told
-            apart from someone who simply found the page. */}
-        <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
+            apart from someone who simply found the page. Every "Get a quote"
+            link on the site lands here (#quote), with the service filled in. */}
+        <section
+          id="quote"
+          className="border-rule scroll-mt-24 border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]"
+        >
           <Container>
             <div className="grid gap-[clamp(2rem,1rem+4vw,4.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
               <Reveal>

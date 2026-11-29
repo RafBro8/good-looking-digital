@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { cloneElement, isValidElement, useRef, useState } from "react";
+import {
+  cloneElement,
+  isValidElement,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import {
   BUDGET_OPTIONS,
@@ -11,6 +17,7 @@ import {
   type FieldErrors,
   type LeadInput,
 } from "@/lib/leads";
+import { quoteTarget } from "@/lib/quote";
 import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -43,6 +50,26 @@ export function LeadForm({ source }: { source?: string }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  // Set when the visitor arrived from a "Get a quote" link (?service=...), so
+  // the form opens already saying what the enquiry is about.
+  const [quoteFor, setQuoteFor] = useState<string | null>(null);
+
+  useEffect(() => {
+    const target = quoteTarget(
+      new URLSearchParams(window.location.search).get("service"),
+    );
+    const form = formRef.current;
+    if (!target || !form) return;
+    setQuoteFor(target.name);
+    const path = form.elements.namedItem("path") as HTMLSelectElement | null;
+    if (path) path.value = target.path;
+    const message = form.elements.namedItem(
+      "message",
+    ) as HTMLTextAreaElement | null;
+    if (message && !message.value) {
+      message.value = `I would like a quote for: ${target.name}.\n\n`;
+    }
+  }, []);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -135,6 +162,14 @@ export function LeadForm({ source }: { source?: string }) {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5">
+      {quoteFor && (
+        <p className="border-grow bg-grow-soft text-ink border-l-2 px-4 py-3 text-sm">
+          <span className="label text-grow mr-2">Quote for</span>
+          {quoteFor}. Add a few lines below and you will have a fixed price
+          within one business day.
+        </p>
+      )}
+
       {/* Honeypot. Hidden from people, irresistible to bots. */}
       <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0">
         <label htmlFor="website">Website</label>

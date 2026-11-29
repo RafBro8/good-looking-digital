@@ -105,7 +105,13 @@ export interface ServicePath {
    * The footer links to the row itself, so the label and the anchor cannot
    * drift apart - both come from this one list.
    */
-  services: { name: string; price: string; footerLabel?: string }[];
+  /**
+   * Services offered on this path. No prices since 28 Nov 2026 (see quote.ts):
+   * each row links to a quote instead. A row with `includedWith` is not
+   * quoted on its own; it comes as part of the named row (branding comes with
+   * a website build) and says so instead of offering a quote.
+   */
+  services: { name: string; includedWith?: string; footerLabel?: string }[];
   cta: string;
   href: string;
 }
@@ -133,37 +139,28 @@ export const paths: ServicePath[] = [
     services: [
       {
         name: "Website design and build",
-        // Raised from $2,500 on 7 Oct 2026. Chicago agencies put a professional
-        // custom marketing site at $3,000 to $15,000, and professional template
-        // setup at $2,000 to $3,000. The old floor sat inside the template band
-        // while the work belonged in the one above it, so the price itself was
-        // arguing we were a template shop.
-        price: "from $3,500",
         footerLabel: "Websites",
       },
       {
         name: "Logo and brand identity",
-        price: "included",
+        includedWith: "Website design and build",
         footerLabel: "Branding",
       },
       {
         name: "Google and Facebook presence",
-        price: "from $350 each",
         footerLabel: "Google presence",
       },
       {
         name: "Lead capture & follow-up",
-        price: "from $900",
         footerLabel: "Lead capture",
       },
       {
         name: "QR codes and landing pages",
-        price: "from $250",
         footerLabel: "QR marketing",
       },
-      { name: "Hosting and care", price: "$95-$250/mo" },
+      { name: "Hosting and care" },
     ],
-    cta: "See what this costs",
+    cta: "See what's included",
     href: "/grow",
   },
   {
@@ -175,25 +172,21 @@ export const paths: ServicePath[] = [
     services: [
       {
         name: "Custom applications and portals",
-        price: "after discovery",
         footerLabel: "Applications",
       },
       {
         name: "Automation & integrations",
-        price: "from $1,500",
         footerLabel: "Automation",
       },
       {
         name: "Playwright test automation",
-        price: "from $2,500",
         footerLabel: "Playwright testing",
       },
       {
         name: "Platform assessment",
-        price: "$1,000 flat",
         footerLabel: "Assessments",
       },
-      { name: "Ongoing engineering", price: "retainer" },
+      { name: "Ongoing engineering" },
     ],
     cta: "Book a technical call",
     href: "/platform",
@@ -265,7 +258,7 @@ export const capabilities: Capability[] = [
   {
     name: "Care & hosting",
     description:
-      "Updates, monitoring, backups and a person who answers. From $95/mo, cancel whenever.",
+      "Updates, monitoring, backups and a person who answers. Three monthly plans, cancel whenever.",
     path: "both",
   },
 ];
@@ -442,22 +435,37 @@ export const testRun = {
       name: "fetching the link does not mark anything - only the button does",
       ms: "575ms",
     },
-    { name: "website-design renders and says what it costs", ms: "856ms" },
-    { name: "logo-design renders and says what it costs", ms: "1.4s" },
-    { name: "lead-capture renders and says what it costs", ms: "699ms" },
+    { name: "website-design renders and offers a fixed quote", ms: "856ms" },
+    { name: "logo-design renders and offers a fixed quote", ms: "1.4s" },
+    { name: "lead-capture renders and offers a fixed quote", ms: "699ms" },
     {
-      name: "google-business-profile renders and says what it costs",
+      name: "google-business-profile renders and offers a fixed quote",
       ms: "680ms",
     },
-    { name: "qr-signage renders and says what it costs", ms: "699ms" },
-    { name: "hosting-and-care renders and says what it costs", ms: "759ms" },
-    { name: "custom-software renders and says what it costs", ms: "766ms" },
+    { name: "qr-signage renders and offers a fixed quote", ms: "699ms" },
+    { name: "hosting-and-care renders and offers a fixed quote", ms: "759ms" },
+    { name: "custom-software renders and offers a fixed quote", ms: "766ms" },
     {
-      name: "automation-and-integrations renders and says what it costs",
+      name: "automation-and-integrations renders and offers a fixed quote",
       ms: "695ms",
     },
-    { name: "playwright-testing renders and says what it costs", ms: "695ms" },
+    {
+      name: "playwright-testing renders and offers a fixed quote",
+      ms: "695ms",
+    },
     { name: "every service page is indexable and canonical", ms: "2.4s" },
+    {
+      name: "a quote link opens the form with the service filled in",
+      ms: "1.0s",
+    },
+    {
+      name: "branding comes with a website, not as a separate quote",
+      ms: "1.6s",
+    },
+    {
+      name: "no page publishes a price",
+      ms: "9.0s",
+    },
     {
       name: "a slug that does not exist is a 404, not an empty page",
       ms: "581ms",
@@ -533,7 +541,7 @@ export const testRun = {
     { name: "no project is listed twice", ms: "6ms" },
     { name: "the numbering runs straight through both groups", ms: "553ms" },
     {
-      name: "the badges match what is actually for sale, and the offer states a price",
+      name: "the badges match what is actually for sale, and the offer says how to get the price",
       ms: "559ms",
     },
     {
@@ -738,15 +746,12 @@ export const pathContent: Record<PathId, PathPage> = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Care plan tiers. The $95-$250/mo band on the path pages resolves here.
- * Contents are a proposal until signed off - the bands themselves were
- * already published, these tiers are what fills them.
+ * Care plan tiers. Shown by name and contents only since 28 Nov 2026; the
+ * monthly price is part of the quote (see quote.ts).
  */
 export const carePlans = [
   {
     name: "Essential",
-    price: "$95",
-    period: "/mo",
     forWho: "A business site that needs to stay up and stay current",
     includes: [
       "Hosting, SSL, and instant rollback if an update goes wrong",
@@ -758,8 +763,6 @@ export const carePlans = [
   },
   {
     name: "Growth",
-    price: "$175",
-    period: "/mo",
     forWho: "A site that keeps changing as the business does",
     includes: [
       "Everything in Essential",
@@ -772,8 +775,6 @@ export const carePlans = [
   },
   {
     name: "Care+",
-    price: "$250",
-    period: "/mo",
     forWho: "A site or application doing real work every day",
     includes: [
       "Everything in Growth",
@@ -792,8 +793,8 @@ export const pricingPrinciples = [
     body: "Most defined projects get a number before work starts, and that number does not move unless you change what you asked for. Open-ended work gets a rate and an agreed ceiling instead of a running meter.",
   },
   {
-    title: "Bands, not quotes",
-    body: "Every figure here is a starting point. A five-page site for a landscaper and a five-page site for a law firm are not the same job. The real number comes after a short conversation, and it comes in writing.",
+    title: "Built for you, so priced for you",
+    body: "Every site and application is written for the business it is for, not dropped into a template. A five-page site for a landscaper and one for a law firm are not the same job, so they are not the same price. You get the number for yours, in writing, within one business day.",
   },
   {
     title: "No lock-in",
@@ -815,8 +816,16 @@ export const pricingFactors = [
 
 export const pricingFaqs = [
   {
-    q: "Why not just list exact prices?",
-    a: "Because the same request means different work for different businesses, and a fixed menu price would mean padding every quote to cover the worst case. Bands plus a short call gets you a truer number than a price list would.",
+    q: "Is a small job worth your time?",
+    a: "Yes. From a simple one-page site to a full platform, every quote is sized to the job, and plenty of good working relationships start with something small.",
+  },
+  {
+    q: "Does asking for a quote commit me to anything?",
+    a: "No. The quote is free and comes with no obligation. If it is not right for you, that is the end of it, and nobody chases you.",
+  },
+  {
+    q: "Why is there no price list?",
+    a: "Because nothing here comes off a shelf. Every site and application is built for the business it is for, so a price list would either overcharge the small jobs or undersell the big ones. Tell us what you need and you get a fixed price for your job, in writing, within one business day.",
   },
   {
     q: "Do you take payment in stages?",
@@ -892,7 +901,7 @@ export const about = {
   principles: [
     {
       title: "Say the number early",
-      body: "Price bands are on the site. If a project is not a fit for the budget, that conversation happens on the first call rather than after three meetings.",
+      body: "A fixed quote within one business day of hearing what you need, in writing, before any work starts. If a project is not a fit for the budget, that conversation happens on the first call rather than after three meetings.",
     },
     {
       title: "Build the proof, then make the claim",

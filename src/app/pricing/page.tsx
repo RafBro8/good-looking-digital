@@ -5,18 +5,47 @@ import { Container, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { QuoteCallout } from "@/components/QuoteCallout";
+import {
+  INCLUDED_LABEL,
+  QUOTE_PROMISE,
+  QUOTE_TERMS,
+  quoteHref,
+  SMALL_JOBS,
+} from "@/lib/quote";
 import {
   carePlans,
   paths,
   pricingFactors,
   pricingFaqs,
   pricingPrinciples,
+  site,
 } from "@/lib/site";
 
+/** From first message to a fixed price, and what happens after. */
+const STEPS = [
+  {
+    title: "Tell us what you need",
+    body: "A few lines on the form, or a call. No questionnaire, nothing to prepare.",
+  },
+  {
+    title: "A short, free conversation",
+    body: "Fifteen minutes or so, to understand the job. We ask, you decide. No pressure, no pitch.",
+  },
+  {
+    title: "Your fixed quote, within a day",
+    body: "In writing, within one business day. It does not move unless you change what you asked for.",
+  },
+  {
+    title: "We build it, then keep it working",
+    body: "You see it before it goes live. After launch, a monthly care plan if you want one, and never if you do not.",
+  },
+];
+
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Pricing: how we quote",
   description:
-    "What things cost at Good Looking Digital - websites, branding, local presence, lead capture, custom applications, test automation and monthly care plans. Starting points, not menu prices.",
+    "No price list, because no two businesses need the same thing. Every website and application is built for the business it is for. Tell us what you need and get a fixed quote within one business day, with no obligation.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -33,24 +62,43 @@ export default function PricingPage() {
               className="label text-muted rise flex items-center gap-3 before:block before:h-px before:w-7 before:bg-[var(--grow)] before:content-['']"
               style={{ "--delay": "0ms" } as React.CSSProperties}
             >
-              Starting points, not menu prices
+              Fixed quotes, not a price list
             </p>
 
             <h1
               className="rise mt-7 max-w-[14ch] text-5xl"
               style={{ "--delay": "90ms" } as React.CSSProperties}
             >
-              What things cost.
+              Priced for your business, not a package.
             </h1>
 
             <p
               className="text-ink-2 rise mt-8 max-w-[48ch] text-xl"
               style={{ "--delay": "170ms" } as React.CSSProperties}
             >
-              Most agencies make you book a call to find out whether they are
-              affordable. Here are the numbers, with the honest caveat that the
-              real one comes after a short conversation.
+              Every site and application here is built from scratch for the
+              business it is for, not dropped into a template. So instead of a
+              price list, you get a fixed price for your job. {SMALL_JOBS}
             </p>
+
+            <div
+              className="rise mt-9 flex flex-wrap items-center gap-3"
+              style={{ "--delay": "240ms" } as React.CSSProperties}
+            >
+              <Link
+                href={quoteHref()}
+                className="bg-grow text-grow-ink px-6 py-3.5 text-sm font-bold transition-opacity duration-200 hover:opacity-90"
+              >
+                Get your fixed quote →
+              </Link>
+              <a
+                href={site.phoneHref}
+                className="border-rule-strong text-ink hover:border-ink border px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-colors duration-200"
+              >
+                Call {site.phone}
+              </a>
+              <span className="label text-grow">{QUOTE_TERMS.join(" · ")}</span>
+            </div>
           </Container>
         </section>
 
@@ -60,7 +108,7 @@ export default function PricingPage() {
             <Reveal>
               <Eyebrow>How this works</Eyebrow>
               <h2 className="mt-3 max-w-[20ch] text-3xl">
-                Three things worth knowing before the numbers
+                Three things worth knowing
               </h2>
             </Reveal>
 
@@ -82,7 +130,35 @@ export default function PricingPage() {
           </Container>
         </section>
 
-        {/* ---------- the two service tables ---------- */}
+        {/* ---------- from first message to fixed price ---------- */}
+        <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
+          <Container>
+            <Reveal>
+              <Eyebrow tone="grow">How a quote works</Eyebrow>
+              <h2 className="mt-3 max-w-[22ch] text-3xl">
+                From first message to a fixed price, in a day
+              </h2>
+            </Reveal>
+
+            <ol className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map((step, i) => (
+                <Reveal key={step.title} delay={i * 90}>
+                  <li className="border-rule flex h-full flex-col gap-3 border-t-2 pt-4">
+                    <span className="label tnum text-grow">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="text-xl">{step.title}</h3>
+                    <p className="text-muted text-sm leading-relaxed">
+                      {step.body}
+                    </p>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
+          </Container>
+        </section>
+
+        {/* ---------- the two service lists ---------- */}
         {paths.map((path) => {
           const isGrow = path.id === "grow";
           return (
@@ -113,13 +189,21 @@ export default function PricingPage() {
                         <span className="text-lg font-semibold tracking-tight">
                           {service.name}
                         </span>
-                        <span
-                          className={`label tnum whitespace-nowrap ${
-                            isGrow ? "text-grow" : "text-platform"
-                          }`}
-                        >
-                          {service.price}
-                        </span>
+                        {service.includedWith ? (
+                          <span className="label text-muted whitespace-nowrap">
+                            {INCLUDED_LABEL}
+                          </span>
+                        ) : (
+                          <Link
+                            href={quoteHref(service.name)}
+                            aria-label={`Get a quote for ${service.name}`}
+                            className={`label whitespace-nowrap transition-opacity duration-200 hover:opacity-75 ${
+                              isGrow ? "text-grow" : "text-platform"
+                            }`}
+                          >
+                            Get a quote →
+                          </Link>
+                        )}
                       </div>
                     </Reveal>
                   ))}
@@ -138,7 +222,8 @@ export default function PricingPage() {
                 The part that keeps working after launch
               </h2>
               <p className="text-ink-2 measure mt-4">
-                Month to month, cancel whenever. A site nobody maintains is a
+                Three monthly plans, sized to how much your site changes. Month
+                to month, cancel whenever. A site nobody maintains is a
                 liability within a year - this is the difference between a site
                 you own and a site you inherit problems from.
               </p>
@@ -158,13 +243,6 @@ export default function PricingPage() {
                         <span className="label text-grow">Most chosen</span>
                       )}
                     </div>
-
-                    <p className="font-display text-ink text-4xl leading-none font-semibold tracking-tight">
-                      {plan.price}
-                      <span className="text-muted text-lg font-normal">
-                        {plan.period}
-                      </span>
-                    </p>
 
                     <p className="text-muted text-sm leading-relaxed">
                       {plan.forWho}
@@ -187,6 +265,15 @@ export default function PricingPage() {
                 </Reveal>
               ))}
             </div>
+
+            <Reveal>
+              <QuoteCallout
+                className="mt-12"
+                heading="Not sure which plan fits? Ask, and we'll tell you straight."
+                body="Even if the answer is the smallest one. The monthly price comes with your quote, fixed, and you can change plans or cancel whenever."
+                service="Hosting and care"
+              />
+            </Reveal>
           </Container>
         </section>
 
@@ -202,7 +289,7 @@ export default function PricingPage() {
                 <p className="text-ink-2 mt-5 max-w-[42ch]">
                   The single biggest factor is usually the least technical one:
                   whether your words and photographs already exist. A business
-                  that arrives with both often lands near the bottom of a band.
+                  that arrives with both often pays noticeably less.
                 </p>
               </Reveal>
 
@@ -259,18 +346,17 @@ export default function PricingPage() {
               <div className="flex flex-wrap items-end justify-between gap-8">
                 <div>
                   <h2 className="max-w-[16ch] text-4xl text-white">
-                    Get a real number.
+                    Get your number.
                   </h2>
                   <p className="mt-5 max-w-[44ch] text-white/80">
-                    Describe the job in a few lines and you will get a written
-                    price, not a discovery call disguised as one.
+                    {QUOTE_PROMISE}
                   </p>
                 </div>
                 <Link
-                  href="/contact"
+                  href={quoteHref()}
                   className="bg-grow text-grow-ink px-7 py-4 text-sm font-bold whitespace-nowrap transition-opacity duration-200 hover:opacity-90"
                 >
-                  Start a project →
+                  Get your fixed quote →
                 </Link>
               </div>
             </Reveal>

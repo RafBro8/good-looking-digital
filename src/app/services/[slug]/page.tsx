@@ -3,12 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container, Eyebrow } from "@/components/ui";
+import { INCLUDED_LABEL, quoteHref } from "@/lib/quote";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
   serviceBySlug,
-  servicePrice,
+  serviceIsIncluded,
+  serviceQuoteName,
   serviceRowHref,
   services,
 } from "@/lib/services";
@@ -59,7 +61,7 @@ export default async function ServicePage({
   // ever flipped.
   if (!service) notFound();
 
-  const price = servicePrice(service);
+  const quoteFor = serviceQuoteName(service);
   const isGrow = service.path === "grow";
 
   /**
@@ -116,7 +118,18 @@ export default async function ServicePage({
               <p className="text-ink-2 measure mt-6 text-lg">{service.lede}</p>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <p className="label tnum text-ink">{price}</p>
+                <Link
+                  href={quoteHref(quoteFor)}
+                  className={`px-6 py-3.5 text-sm font-bold transition-opacity duration-200 hover:opacity-90 ${
+                    isGrow
+                      ? "bg-grow text-grow-ink"
+                      : "bg-platform text-platform-ink"
+                  }`}
+                >
+                  {serviceIsIncluded(service)
+                    ? "Get your website quote →"
+                    : "Get your fixed quote →"}
+                </Link>
                 <Link
                   href={serviceRowHref(service)}
                   className={`text-sm font-semibold hover:opacity-75 ${
@@ -126,6 +139,13 @@ export default async function ServicePage({
                   See this beside everything else →
                 </Link>
               </div>
+              {serviceIsIncluded(service) && (
+                <p
+                  className={`label mt-4 ${isGrow ? "text-grow" : "text-platform"}`}
+                >
+                  {INCLUDED_LABEL} build
+                </p>
+              )}
             </Reveal>
           </Container>
         </section>

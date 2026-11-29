@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
-import { socialLinks } from "@/lib/site";
+import { serviceAnchor, socialLinks } from "@/lib/site";
+import { quoteHref } from "@/lib/quote";
 
 /**
  * Footer service links.
@@ -187,20 +188,24 @@ test.describe("service pages and the rows they came from", () => {
 
   /**
    * A row with no service page must not pretend to have one. Platform
-   * assessment and Ongoing engineering are plain text by decision, and a
-   * regression here would be a link to nowhere.
+   * assessment and Ongoing engineering have no page by decision, and a
+   * regression here would be a link to nowhere. Both do carry a quote link
+   * (since 28 Nov 2026), and that one goes to the form.
    */
   test("a row with no page of its own is not a link", async ({ page }) => {
     await page.goto("/platform");
 
-    await expect(
-      page.locator("#platform-assessment a"),
-      "Platform assessment has no service page",
-    ).toHaveCount(0);
-    await expect(
-      page.locator("#ongoing-engineering a"),
-      "Ongoing engineering has no service page",
-    ).toHaveCount(0);
+    for (const name of ["Platform assessment", "Ongoing engineering"]) {
+      const row = page.locator(`#${serviceAnchor(name)}`);
+      await expect(
+        row.locator("a[href^='/services/']"),
+        `${name} has no service page`,
+      ).toHaveCount(0);
+      await expect(
+        row.locator("a"),
+        `the only link on ${name} is its quote`,
+      ).toHaveAttribute("href", quoteHref(name));
+    }
   });
 });
 

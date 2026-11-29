@@ -317,7 +317,8 @@ export default function HomePage() {
                   </h2>
                   <p className="mt-5 max-w-[44ch] text-white/80">
                     Describe the work and who you want calling you. You will get
-                    a plan and a price, not a brochure.
+                    a plan and a fixed price within one business day, with no
+                    obligation.
                   </p>
                 </div>
                 <Link

@@ -138,8 +138,9 @@ export default async function TownPage({
                 What we do for {town.name} businesses
               </Eyebrow>
               <p className="text-ink-2 measure mt-4">
-                Prices and what each one involves are on its own page. Nothing
-                here is a package you have to take whole.
+                What each one involves is on its own page, and every one gets a
+                fixed quote sized to your business. Nothing here is a package
+                you have to take whole.
               </p>
             </Reveal>
 

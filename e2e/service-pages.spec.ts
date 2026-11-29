@@ -1,14 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-import { services, servicePrice } from "@/lib/services";
+import { quoteHref } from "@/lib/quote";
+import { services, serviceQuoteName } from "@/lib/services";
 
 /**
  * The nine service pages.
  *
  * Navigation to them is covered in footer-navigation.spec.ts; this file is
- * about the pages themselves - that each one exists, says who it is, shows the
- * price its row in paths[] says it costs, and does not quietly 404 or render
- * empty when a slug is wrong.
+ * about the pages themselves - that each one exists, says who it is, offers a
+ * fixed quote with the service already named, and does not quietly 404 or
+ * render empty when a slug is wrong.
  *
  * The cases are generated from services[] rather than listed, so a tenth
  * service is covered the moment it is added. A hand-kept list here would go
@@ -17,7 +18,9 @@ import { services, servicePrice } from "@/lib/services";
 
 test.describe("service pages", () => {
   for (const service of services) {
-    test(`${service.slug} renders and says what it costs`, async ({ page }) => {
+    test(`${service.slug} renders and offers a fixed quote`, async ({
+      page,
+    }) => {
       const response = await page.goto(`/services/${service.slug}`);
       expect(response?.status(), "page should not 404").toBe(200);
 
@@ -27,10 +30,14 @@ test.describe("service pages", () => {
 
       await expect(page).toHaveTitle(new RegExp(service.metaTitle));
 
-      // The price comes from the row in paths[], never from a copy kept here.
-      // If the two ever drift, servicePrice throws at build time - this proves
-      // the number also survives the trip to the page.
-      await expect(page.getByText(servicePrice(service)).first()).toBeVisible();
+      // The quote link names the service from its row in paths[], so the form
+      // opens already saying what the enquiry is about. If the two lists ever
+      // drift, serviceQuoteName throws at build time.
+      await expect(
+        page
+          .getByRole("link", { name: /Get your (fixed|website) quote/ })
+          .first(),
+      ).toHaveAttribute("href", quoteHref(serviceQuoteName(service)));
     });
   }
 

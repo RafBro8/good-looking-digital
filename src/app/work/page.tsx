@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 import { Container, Eyebrow, Section } from "@/components/ui";
+import { quoteHref } from "@/lib/quote";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -189,8 +190,8 @@ function ReadyMadeOffer() {
           <p className="text-ink-2 measure mt-5">{readyMade.lede}</p>
 
           <p className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-            <span className="font-display text-grow text-5xl tracking-tight">
-              {readyMade.price}
+            <span className="font-display text-grow text-4xl tracking-tight">
+              {readyMade.priceHeading}
             </span>
             <span className="text-ink-2 max-w-[34ch] text-sm">
               {readyMade.priceNote}
@@ -223,10 +224,10 @@ function ReadyMadeOffer() {
             </p>
             <p className="mt-7">
               <Link
-                href="/contact"
+                href={quoteHref("Website design and build")}
                 className="bg-grow text-grow-ink inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold tracking-tight transition-opacity duration-200 hover:opacity-90"
               >
-                {readyMade.cta}
+                {readyMade.cta} →
               </Link>
             </p>
           </div>
