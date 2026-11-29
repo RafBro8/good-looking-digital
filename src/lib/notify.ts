@@ -287,21 +287,41 @@ export async function remindOwner(
 }
 
 /**
+ * The name to greet someone by, or null when the first word of what they
+ * typed does not look like a name.
+ *
+ * The confirmation goes to whatever address was typed into a public form, so
+ * anything copied into it from the form is text a stranger can put in our
+ * outgoing mail. A first name made of letters is harmless; a "name" that is a
+ * link or a sales line is not, and gets a plain "Hi there" instead.
+ */
+export function greetingName(name: string): string | null {
+  const first = name.trim().split(/\s+/)[0] ?? "";
+  const looksLikeName = /^\p{L}[\p{L}'.-]{0,29}$/u.test(first);
+  // A dot followed by two or more letters is a domain ("cheap-pills.biz"),
+  // where an initial like "J.R." never has more than one.
+  const looksLikeDomain = /\.\p{L}{2,}/u.test(first);
+  return looksLikeName && !looksLikeDomain ? first : null;
+}
+
+/**
  * Goes to the person who enquired. Silence after submitting a form is the
  * single most common reason someone assumes it did not work and calls a
  * competitor instead.
+ *
+ * Deliberately does not repeat the message back (it did until 28 Nov 2026).
+ * The address is unverified, so an echo let anyone send their own text,
+ * links and all, to any inbox from our domain: spam delivered under our name,
+ * and a sending reputation that pays for it.
  */
 export async function confirmToSender(lead: StoredLead): Promise<boolean> {
+  const first = greetingName(lead.name);
   const text = [
-    `Hi ${lead.name.split(" ")[0]},`,
+    first ? `Hi ${first},` : "Hi there,",
     "",
     "Thanks for getting in touch - your message reached us and it is not sitting in a queue somewhere.",
     "",
     "You will get a real reply from a person, usually within one business day. If it is urgent, just reply to this email and it comes straight back to us.",
-    "",
-    "For reference, here is what you sent:",
-    "",
-    lead.message,
     "",
     "- Good Looking Digital",
     site.url,
