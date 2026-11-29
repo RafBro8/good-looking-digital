@@ -147,8 +147,8 @@ export const paths: ServicePath[] = [
         footerLabel: "Branding",
       },
       {
-        name: "Google and Facebook presence",
-        footerLabel: "Google presence",
+        name: "Business listings setup",
+        footerLabel: "Business listings",
       },
       {
         name: "Lead capture & follow-up",
@@ -234,7 +234,7 @@ export const capabilities: Capability[] = [
   {
     name: "Local presence",
     description:
-      "Google Business Profile, local search and social pages configured so people in your service area actually find you.",
+      "Google, Facebook, Instagram, Yelp and Nextdoor set up to match your website, so people in your service area find you wherever they look.",
     path: "grow",
   },
   {
@@ -616,7 +616,7 @@ export const pathContent: Record<PathId, PathPage> = {
   grow: {
     metaTitle: "Websites and marketing for small business",
     metaDescription:
-      "Websites, branding, Google Business Profile, Facebook and Instagram setup, QR marketing and hosting for small businesses across Chicagoland and beyond.",
+      "Websites, branding, business listings on Google, Facebook, Instagram, Yelp and Nextdoor, QR marketing and hosting for small businesses across Chicagoland and beyond.",
     heroTitle: "Get found. Get called.",
     heroLede:
       "You need the phone to ring. We build everything that makes that happen - the website, the Google listing, the signs on the lawn, and the system that catches every enquiry.",
@@ -655,7 +655,7 @@ export const pathContent: Record<PathId, PathPage> = {
         a: "Yes. You own the site, the domain and the content. If you ever leave, it goes with you - no hostage situation and no export fee.",
       },
       {
-        q: "Who owns the Google and Facebook pages?",
+        q: "Who owns the Google, Facebook and other listing pages?",
         a: "You do, always, and they are created in your name from the start. Good Looking Digital gets delegated access to do the work and nothing more. If we stop working together you keep the pages, the reviews and the history.",
       },
       {
@@ -798,7 +798,7 @@ export const pricingPrinciples = [
   },
   {
     title: "No lock-in",
-    body: "Care plans are month to month. You own the site, the domain, the content and your Google and Facebook pages from day one. Leaving is a matter of pointing DNS somewhere else, not negotiating a release.",
+    body: "Care plans are month to month. You own the site, the domain, the content and your Google, Facebook and other listing pages from day one. Leaving is a matter of pointing DNS somewhere else, not negotiating a release.",
   },
 ];
 
@@ -913,7 +913,7 @@ export const about = {
     },
     {
       title: "You own everything",
-      body: "The site, the domain, the content, the Google and Facebook pages. Access is delegated, never held hostage. Leaving should be easy, which is why it is.",
+      body: "The site, the domain, the content, the listing pages. Access is delegated, never held hostage. Leaving should be easy, which is why it is.",
     },
   ],
   /** Saying what you do not do reads as confidence, not limitation. */

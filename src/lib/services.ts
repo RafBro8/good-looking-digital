@@ -38,7 +38,7 @@ export interface ServiceDetail {
    * service, and a name that matches no row fails loudly at build time.
    *
    * Usually one entry. It is a list because a page can legitimately cover two
-   * rows - Google and Facebook presence is one job sold as two line items -
+   * rows - one job can be sold as two line items -
    * and splitting it into two near-identical pages would be worse for both a
    * reader and a search engine than covering it once properly.
    */
@@ -405,87 +405,92 @@ export const services: ServiceDetail[] = [
   {
     slug: "google-business-profile",
     path: "grow",
-    sourceNames: ["Google and Facebook presence"],
-    metaTitle: "Google Business Profile and Facebook setup",
+    sourceNames: ["Business listings setup"],
+    metaTitle:
+      "Business listings setup: Google, Facebook, Instagram, Yelp, Nextdoor",
     metaDescription:
-      "Google Business Profile, Facebook and Instagram pages set up properly for small businesses in Mokena and across Chicagoland. Created in your name, verified, and consistent with your website.",
-    eyebrow: "Local presence",
-    title: "Google and Facebook presence",
-    lede: "Being findable in the places people actually look. A Google listing that appears when somebody nearby searches for what you do, and social pages that read as a working business rather than an abandoned one.",
+      "Google Business Profile, Facebook, Instagram, Yelp and Nextdoor set up for small businesses in Mokena and across Chicagoland. In your name, verified, matching your website. The full set or just the ones you need.",
+    eyebrow: "Business listings",
+    title: "Get found everywhere",
+    lede: "Google, Facebook, Instagram, Yelp and Nextdoor, set up in your name and matching your website, so wherever somebody nearby looks you up, they find a real business with the right number. Take the full set, or just the ones you are missing.",
     included: [
       {
+        title: "Five places, one consistent business",
+        body: "Google Business Profile, a Facebook business page, Instagram, Yelp and Nextdoor. Each one carries the same name, phone, hours, service area and description as your website, so customers and search engines see one business rather than five slightly different ones.",
+      },
+      {
+        title: "The full set, or only the ones you need",
+        body: "Already on Google and Facebook? We set up the rest. Only want Nextdoor, or only Yelp? That works too. The package is the easiest way to be everywhere at once, but every platform can be set up on its own.",
+      },
+      {
         title: "The Google listing, set up properly",
-        body: "Categories, service area, hours, description, services and photos. Most of the value sits in the category and the service area, which are also the two things most often set wrong - and a wrong category quietly keeps you out of searches you should be winning.",
+        body: "Categories, service area, hours, description, services and photos. Google is the one that gets you called, and most of its value sits in the category and the service area, which are also the two things most often set wrong.",
       },
       {
         title: "Verified, which is the part people abandon",
-        body: "Google will not show a listing it has not verified, and it chooses the verification method rather than letting you pick. It takes days rather than minutes, and it is the step most people start and never finish.",
+        body: "A listing that is not verified barely shows up, and each platform chooses how to verify rather than letting you pick. We start it early and see it through, which is the step most people start and never finish.",
       },
       {
         title: "Photos that do actual work",
-        body: "Listings with real photographs get contacted more than listings without. We can let you know which photographs we need and roughly where to stand for them, which is usually less work than people expect.",
+        body: "Listings with real photographs get contacted more than listings without. We can tell you which photographs are worth taking and roughly where to stand, which is usually less work than people expect.",
       },
       {
-        title: "Facebook and Instagram, set up as a business",
-        body: "Proper business pages rather than personal profiles, carrying the same name, hours, service area and contact details as everything else.",
-      },
-      {
-        title: "The same details in every place",
-        body: "Name, address and phone written identically across your site, your Google listing and your social pages. Search engines treat that agreement as evidence you are a real business, and disagreement as a reason to trust none of them.",
-      },
-      {
-        title: "In your name from the start",
-        body: "Created under your account with delegated access for us, never the other way round. If we stop working together you keep the pages, the reviews and the history.",
+        title: "In your name, with your own passwords",
+        body: "Every page is created under your account, and your passwords stay yours. Where a platform lets an owner add a manager, we work through that; where it does not, we set it up with you, so your login never leaves your hands. If we stop working together you keep the pages, the reviews and the history.",
       },
     ],
     process: [
       {
         title: "Gather the details",
-        body: "Hours, service area, the categories that match what you actually do, and a short list of photographs worth taking.",
+        body: "Hours, service area, the categories that match what you actually do, which platforms you already have, and a short list of photographs worth taking.",
       },
       {
         title: "Create and verify",
-        body: "The listing goes up and verification starts. This is the slow part, so it gets started first rather than last.",
+        body: "The pages go up and verification starts. You need to be reachable for this, because each platform confirms it is really you by postcard, phone call or a short video. It is the slow part, so it starts first.",
       },
       {
-        title: "Fill it in properly",
-        body: "Description, services, photos and the questions people ask. An empty verified listing is only marginally better than none.",
+        title: "Fill them in properly",
+        body: "Description, services, photos and the questions people ask, written the same way everywhere. An empty verified page is only marginally better than none.",
       },
       {
         title: "Hand over",
-        body: "Access confirmed as yours, with a short note on how to post and what is worth posting.",
+        body: "Access confirmed as yours on every platform, plus a one-page note explaining how to post on each one and what is worth posting.",
       },
     ],
     notIncluded: [
-      "Advertising spend on Google, Facebook or anywhere else - profiles get set up, campaigns are not run here",
-      "Day-to-day social posting and content creation. Keeping a Google profile current is part of the Growth care plan; running your social accounts is not a service offered here",
-      "Removing or disputing existing bad reviews, which is between you and the platform",
+      "Posting, content creation or managing the pages afterwards. This is setup only, so there is no ongoing fee and no upkeep to expect from us",
+      "Running ads on Google, Facebook, Yelp or anywhere else, including the ad packages Yelp tends to call new businesses about",
+      "Replying to, removing or disputing reviews, which is between you and the platform",
     ],
     faqs: [
       {
-        q: "Who owns the pages?",
-        a: "You do, always, and they are created in your name from the start. Good Looking Digital gets delegated access to do the work and nothing more. If we stop working together you keep the pages, the reviews and the history.",
+        q: "Can I get just one platform set up?",
+        a: "Yes. The package covers all five, but any of them can be set up on its own. If you already have Google and Facebook, we set up the rest; if you only want Yelp or Nextdoor, we do just that. Tell us what you have and the quote matches it.",
       },
       {
-        q: "Will this get me to the top of Google?",
-        a: "Nobody can promise that, and anybody who does is guessing. What a properly set up profile does is make you eligible to appear when somebody nearby searches for what you do. Eligible is not the same as first, and the distance between them is mostly reviews and time.",
+        q: "Will you post for me afterwards?",
+        a: "No. This is setup only. Your pages are ready to use, and the handover note shows how to post on each one, but we do not run your accounts, so there is nothing ongoing to pay for.",
+      },
+      {
+        q: "Who owns the pages?",
+        a: "You do, always, and they are created in your name from the start. You keep your own passwords, and Good Looking Digital only ever has the access the work needs. If we stop working together you keep the pages, the reviews and the history.",
       },
       {
         q: "How long does verification take?",
-        a: "Usually a few days, occasionally a couple of weeks. Google picks the method and you cannot choose it, which is why it gets started at the beginning rather than left to the end.",
+        a: "Usually a few days, occasionally a couple of weeks, and it varies by platform. Each one picks its own method, a postcard, a phone call or a short video, and you need to be there for it. That is why it starts at the beginning rather than the end.",
       },
       {
         q: "What if someone already set up a listing for me?",
-        a: "Then it gets claimed back into your name rather than a second one being created. Duplicate listings actively work against you, because Google splits the signals between them and neither ranks as well as one would.",
+        a: "Then it gets claimed back into your name rather than a second one being created. Duplicate listings work against you, because the platform splits the signals between them and neither does as well as one would.",
       },
       {
-        q: "Do I need Facebook and Instagram if I only care about Google?",
-        a: "No. Google is the one that gets you called. The social pages are worth having so your details agree everywhere and so you do not look absent, but if you only want the Google listing then that is a smaller job and it gets priced as one.",
+        q: "Will this get me to the top of Google?",
+        a: "Nobody can promise that, and anybody who does is guessing. A properly set up profile makes you eligible to appear when somebody nearby searches for what you do. Eligible is not the same as first, and the distance between them is mostly reviews and time.",
       },
     ],
-    ctaTitle: "Get found where people are looking.",
+    ctaTitle: "Be there wherever they look.",
     ctaBody:
-      "Tell us what you do and the towns you cover. The listing goes up in your name, and verification starts the same week.",
+      "Tell us which platforms you already have and the towns you cover. You get a fixed quote for the full set or just the ones you are missing.",
   },
 
   {
