@@ -301,12 +301,12 @@ const technical: WorkProject[] = [
     id: "dataguard",
     name: "DataGuard Quality Auditor",
     kind: "Data quality",
-    url: "https://github.com/RafBro8/dataguard-quality-auditor",
-    host: "github.com/RafBro8",
+    url: "https://dataguard-quality-auditor.vercel.app",
+    host: "dataguard-quality-auditor.vercel.app",
     hook: "For the moment somebody hands you a CSV and swears it is clean.",
     blurb:
-      "Profiles a dataset, applies rules to it and produces a report on what is actually wrong. Python, run from the command line, and the only project here with no website, because a thing that reads spreadsheets does not need one.",
-    built: ["Python", "CI"],
+      "Drop in a CSV or Excel file and it picks the checks that fit the data, then shows exactly which row and cell to fix. The Python engine runs inside the browser, so the file never leaves the computer, and the same engine runs from the command line and in CI.",
+    built: ["Python", "Pyodide", "React", "CI"],
   },
   {
     id: "claritas",
