@@ -307,6 +307,62 @@ const technical: WorkProject[] = [
     blurb:
       "Drop in a CSV or Excel file and it picks the checks that fit the data, then shows exactly which row and cell to fix. The Python engine runs inside the browser, so the file never leaves the computer, and the same engine runs from the command line and in CI.",
     built: ["Python", "Pyodide", "React", "CI"],
+    caseStudy: {
+      slug: "dataguard",
+      metaTitle: "DataGuard: checking spreadsheets without uploading them",
+      metaDescription:
+        "How DataGuard was built: a Python data checker that runs inside the browser so files never leave the computer, picks its checks from the data, and lets you change and save the rules.",
+      eyebrow: "Case study",
+      title: "A data checker that never sees your data",
+      lede: "Somebody hands you a spreadsheet and swears it's clean. DataGuard checks it and points at the row and cell to fix: duplicate IDs, emails that will bounce, impossible dates, negative prices, orders that don't add up. It runs entirely in your browser, so the file never leaves the computer it's on.",
+      brief: [
+        {
+          title: "Bad data travels quietly",
+          body: 'Two products sharing one code. A customer list where "Active" and "active" count as two different things. An export with one unquoted comma that shifts every column after it. Each looks fine in a spreadsheet and breaks something further along: an import, a report, an email that bounces.',
+        },
+        {
+          title: "The person holding the file isn't a data engineer",
+          body: "The tools that catch this are command-line programs and pipeline steps. The person who actually has the spreadsheet is a shop owner or an office manager, and they need an answer in plain words, about their own file, without installing anything.",
+        },
+        {
+          title: "And the file is usually private",
+          body: "Customer lists and order histories are exactly the files nobody should be uploading to a stranger's website to have them checked.",
+        },
+      ],
+      decisions: [
+        {
+          title: "Python in the browser, and no server",
+          body: "The checking engine is ordinary Python, and the website runs that same code inside the browser with Pyodide. There is no server for a file to be sent to, so privacy isn't a promise in a policy; it's how the thing is built. The command line, the CI quality gate and the website run identical checks because they are one engine.",
+        },
+        {
+          title: "It picks the checks, but only on strong evidence",
+          body: "A file arrives with no rules, so DataGuard reads it and decides what each column holds. A check only switches on when the data clearly calls for it: a column that is almost all dates, an ID column that is almost all unique. A clean file has to come back clean, and a test holds it to that.",
+        },
+        {
+          title: "Read the files people actually have",
+          body: "Semicolon-separated exports from European accounting tools, Windows-1252 from Excel on Windows, tab-separated files from older systems, and workbooks with a dozen sheets. Each is read as it is, and rows that don't line up with the header are reported rather than quietly misread.",
+        },
+        {
+          title: "Change the rules, then see what that changed",
+          body: "Every check can be adjusted column by column, or written as a rules file for checks that span several files. After a change it says exactly which problems disappeared and which appeared, and the rules can be saved and run again on next month's export.",
+        },
+        {
+          title: "Tested with the real engine, in a real browser",
+          body: "End-to-end tests drop real files into the built site and check the results on every change. They exist because a bug once broke every upload while all of the unit tests passed: the tests ran a stand-in for the engine, and the bug was in how the browser talked to the real one.",
+        },
+      ],
+      limits: [
+        "It checks, it doesn't fix. It tells you which cell is wrong and why, and the fixing happens in your spreadsheet.",
+        "CSV and Excel (.xlsx) only. Old .xls files need saving as .xlsx first, and databases aren't connected directly.",
+        "A browser is slower than a server: a 100,000-row export takes about eight seconds, and a single check is capped at 20 MB.",
+        'It can\'t guess your business rules. "Every paid order has a captured payment" has to be written down as a rule before it can be checked.',
+      ],
+      standing:
+        "DataGuard is our own tool rather than client work, which is why it carries no client logo. It's free to use on the website, on real files.",
+      ctaTitle: "Got a spreadsheet you don't quite trust?",
+      ctaBody:
+        "Drop it into DataGuard and see what it finds. It runs in your browser, so the file stays on your computer, and you can download the report when it's done.",
+    },
   },
   {
     id: "claritas",
