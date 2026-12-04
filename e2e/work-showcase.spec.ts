@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 
 import {
   allProjects,
+  beforeAfter,
   caseStudyProjects,
   featuredProjects,
   workGroups,
@@ -17,13 +18,20 @@ import {
  * project updates the expectations instead of invalidating them. A hand-kept
  * copy is how the sitemap spec caught this project in the first place.
  *
- * Deliberately absent: a test that fetches the ten external sites. It is the
+ * Deliberately absent: a test that fetches the external sites. It is the
  * most valuable check imaginable for a page whose whole claim is "these are
  * live", and it would fail on somebody else's outage or a cold start. Link rot
  * belongs in a scheduled job, not in the gate on a pull request.
  */
 
 const forSale = allProjects.filter((p) => p.forSale);
+
+/** Brightwell's own links: the two sites and the comparison page. */
+const brightwellUrls = [
+  beforeAfter.before.url,
+  beforeAfter.after.url,
+  beforeAfter.compareUrl,
+];
 
 test.describe("the work showcase", () => {
   test("every project link is external, safe, and says it opens a new tab", async ({
@@ -32,7 +40,7 @@ test.describe("the work showcase", () => {
     await page.goto("/work");
 
     const links = page.locator('main a[target="_blank"]');
-    await expect(links).toHaveCount(allProjects.length);
+    await expect(links).toHaveCount(allProjects.length + brightwellUrls.length);
 
     for (const project of allProjects) {
       const link = page.locator(`main a[href="${project.url}"]`);
@@ -50,7 +58,7 @@ test.describe("the work showcase", () => {
   });
 
   test("no project is listed twice", async () => {
-    const urls = allProjects.map((p) => p.url);
+    const urls = [...allProjects.map((p) => p.url), ...brightwellUrls];
     const ids = allProjects.map((p) => p.id);
     expect(new Set(urls).size, "urls are unique").toBe(urls.length);
     expect(new Set(ids).size, "ids are unique").toBe(ids.length);
@@ -59,7 +67,10 @@ test.describe("the work showcase", () => {
   test("the numbering runs straight through both groups", async ({ page }) => {
     await page.goto("/work");
 
-    const expected = allProjects.map((_, i) => String(i + 1).padStart(2, "0"));
+    // Brightwell is one entry, numbered with the rest.
+    const expected = [...allProjects, beforeAfter].map((_, i) =>
+      String(i + 1).padStart(2, "0"),
+    );
     // The number used to sit inside the row's single anchor. It does not any
     // more: the row is a div so that the case study link can be a real link
     // beside the stretched one, so this reads the spans directly. Nothing
@@ -70,6 +81,39 @@ test.describe("the work showcase", () => {
       .allTextContents();
 
     expect(shown).toEqual(expected);
+  });
+
+  test("Brightwell shows both halves with their numbers, and is not for sale", async ({
+    page,
+  }) => {
+    await page.goto("/work");
+
+    await expect(
+      page.getByRole("heading", { name: beforeAfter.name }),
+    ).toBeVisible();
+    await expect(page.getByText(beforeAfter.badge)).toBeVisible();
+
+    for (const half of [beforeAfter.before, beforeAfter.after]) {
+      const link = page.locator(`main a[href="${half.url}"]`);
+      await expect(link, `${half.label} is linked once`).toHaveCount(1);
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      await expect(link).toHaveAttribute("aria-label", /new tab/);
+      for (const fact of half.facts) {
+        await expect(
+          page.getByText(fact.value, { exact: true }).first(),
+          `${half.label}: ${fact.label}`,
+        ).toBeVisible();
+      }
+    }
+
+    await expect(
+      page.getByRole("link", { name: beforeAfter.compareCta }),
+    ).toHaveAttribute("href", beforeAfter.compareUrl);
+    // Says when and how the numbers were taken, next to the numbers.
+    await expect(page.getByText(beforeAfter.measured)).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: beforeAfter.hintCta }),
+    ).toBeVisible();
   });
 
   test("the badges match what is actually for sale, and the offer says how to get the price", async ({

@@ -136,7 +136,7 @@ export default async function CaseStudyPage({
                   href="/work"
                   className="text-ink-2 hover:text-ink text-sm font-semibold transition-colors duration-200"
                 >
-                  All ten projects
+                  All eleven projects
                 </Link>
               </div>
 
