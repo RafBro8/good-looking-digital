@@ -541,6 +541,10 @@ export const testRun = {
     { name: "no project is listed twice", ms: "6ms" },
     { name: "the numbering runs straight through both groups", ms: "553ms" },
     {
+      name: "Brightwell shows both halves with their numbers, and is not for sale",
+      ms: "1.2s",
+    },
+    {
       name: "the badges match what is actually for sale, and the offer says how to get the price",
       ms: "559ms",
     },
