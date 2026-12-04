@@ -95,7 +95,7 @@ export const workMeta = {
   metaDescription:
     "Websites, applications and engineering projects built by Good Looking Digital, all live and open in a new tab.",
   eyebrow: "Showcase",
-  title: "Ten things you can open right now.",
+  title: "Eleven things you can open right now.",
   lede: "Not screenshots, and not a slide deck. Every one of these is live on the public internet, and every link below opens the real thing. Three of them are for sale as they stand.",
 };
 
@@ -428,6 +428,69 @@ export const readyMade = {
   cta: "Ask for the price",
 };
 
+/**
+ * Brightwell: one fictional business, built twice.
+ *
+ * Not a WorkProject, because it is two sites and one comparison page rather
+ * than one address, and because it is the one entry where numbers belong. The
+ * CaseStudy rule against figures is about invented ones; these are measured,
+ * copied from brightwell-after's src/data/compare.json (npm run measure:
+ * Lighthouse on a simulated slow phone connection, median of five runs, plus
+ * page weight from a full load). Re-measure there and copy them across, never
+ * round them in our favour here.
+ *
+ * Not for sale, because Brightwell is not a real business. The hint at the
+ * bottom is that the same rebuild can be done for one that is.
+ */
+export type BeforeAfterHalf = {
+  label: string;
+  url: string;
+  host: string;
+  /** What the visitor is about to open, in a sentence. */
+  see: string;
+  facts: { label: string; value: string }[];
+};
+
+export const beforeAfter = {
+  id: "brightwell",
+  kind: "Before and after",
+  name: "Brightwell Plumbing, Heating & Air",
+  badge: "A fictional company, built twice by us",
+  hook: "Same business, two websites. Open both on your phone and the numbers stop being abstract.",
+  blurb:
+    "We built the site most local trades still have, then rebuilt it the way we build for clients, and measured both the same way. Nothing on either is a real company, a real price or a real review.",
+  before: {
+    label: "Before",
+    url: "https://brightwell-before.vercel.app",
+    host: "brightwell-before.vercel.app",
+    see: "A typical contractor theme: a sliding photo banner, a popup, a chat bubble and three phone numbers to choose from. Most local trade sites still look like this.",
+    facts: [
+      { label: "Speed score", value: "66 out of 100" },
+      { label: "Until a phone shows the page", value: "35.6 seconds" },
+      { label: "Download", value: "8.3 MB" },
+      { label: "Taps to call", value: "2, from a menu of 3 numbers" },
+    ],
+  } satisfies BeforeAfterHalf,
+  after: {
+    label: "After",
+    url: "https://brightwell-after.vercel.app",
+    host: "brightwell-after.vercel.app",
+    see: "Built for somebody whose heat just went out: a troubleshooter with price ranges, booking with arrival windows, and a live technician tracker.",
+    facts: [
+      { label: "Speed score", value: "92 out of 100" },
+      { label: "Until a phone shows the page", value: "2.7 seconds" },
+      { label: "Download", value: "468 KB" },
+      { label: "Taps to call", value: "1" },
+    ],
+  } satisfies BeforeAfterHalf,
+  measured:
+    "Measured with Google Lighthouse on a simulated slow phone connection, the middle of five runs, on 25 November 2026.",
+  compareUrl: "https://brightwell-after.vercel.app/compare",
+  compareCta: "Compare them side by side",
+  hint: "Brightwell is not for sale, because it is not real. If your own site looks more like the left-hand one, the right-hand one is the job we do.",
+  hintCta: "Ask about a rebuild",
+};
+
 export const workGroups: WorkGroup[] = [
   {
     id: "grow",
@@ -500,7 +563,7 @@ export function audienceOf(project: WorkProject): WorkAudience {
 
 export const workTeaser = {
   eyebrow: "Showcase",
-  title: "Ten live projects, not ten screenshots",
+  title: "Eleven live projects, not eleven screenshots",
   lede: `Every site and application we have built is on the public internet, and every one of them opens in a new tab from here. ${forSaleCount} are finished sites you can buy outright, business name included.`,
-  cta: "See all ten",
+  cta: "See all eleven",
 };

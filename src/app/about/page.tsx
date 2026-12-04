@@ -97,6 +97,19 @@ export default function AboutPage() {
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-8">
+                  <h2 className="text-xl">{about.verify.title}</h2>
+                  <p className="text-ink-2 measure mt-2">{about.verify.body}</p>
+                  <p className="mt-4">
+                    <a
+                      href={`mailto:${site.email}?subject=${encodeURIComponent(about.verify.subject)}`}
+                      className="text-platform hover:text-ink text-sm font-semibold underline decoration-1 underline-offset-4 transition-colors duration-200"
+                    >
+                      {about.verify.cta}: {site.email}
+                    </a>
+                  </p>
+                </div>
               </Reveal>
             </div>
           </Container>

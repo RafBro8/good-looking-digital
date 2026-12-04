@@ -8,7 +8,14 @@ import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import type { WorkGroup, WorkProject } from "@/lib/work";
-import { caseStudyHref, readyMade, workGroups, workMeta } from "@/lib/work";
+import type { BeforeAfterHalf } from "@/lib/work";
+import {
+  beforeAfter,
+  caseStudyHref,
+  readyMade,
+  workGroups,
+  workMeta,
+} from "@/lib/work";
 
 export const metadata: Metadata = {
   title: workMeta.metaTitle,
@@ -16,25 +23,32 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
 };
 
-const projectCount = workGroups.reduce((n, g) => n + g.projects.length, 0);
+/** Brightwell leads the local-business group and counts as one project. */
+const leadCount = (group: WorkGroup) => (group.id === "grow" ? 1 : 0);
+
+const projectCount = workGroups.reduce(
+  (n, g) => n + leadCount(g) + g.projects.length,
+  0,
+);
 const saleCount = workGroups
   .flatMap((g) => g.projects)
   .filter((p) => p.forSale).length;
 
 /**
- * The index each group starts counting from, so the numbering runs 01 to 10
+ * The index each group starts counting from, so the numbering runs 01 to 11
  * across both groups rather than restarting. Worked out once at module scope:
  * accumulating it during render mutates a variable the renderer may replay.
  */
 const groupStarts = workGroups.reduce<number[]>((acc, group, i) => {
-  acc.push(i === 0 ? 1 : acc[i - 1] + workGroups[i - 1].projects.length);
+  const prev = workGroups[i - 1];
+  acc.push(i === 0 ? 1 : acc[i - 1] + leadCount(prev) + prev.projects.length);
   return acc;
 }, []);
 
 /**
  * One project, as a full-width row rather than a card.
  *
- * A card grid would make ten projects read as ten equivalent tiles, which is
+ * A card grid would make eleven projects read as eleven equivalent tiles, which is
  * exactly the undifferentiated wall we are trying not to build. A row gives the
  * hook enough width to land as a sentence, and the hairline between rows does
  * the work a border would otherwise do on every side.
@@ -173,6 +187,132 @@ function WorkRow({
   );
 }
 
+/** One half of the Brightwell card: what you will see, then the numbers. */
+function BeforeAfterSide({
+  half,
+  tone,
+}: {
+  half: BeforeAfterHalf;
+  tone: "before" | "after";
+}) {
+  const isAfter = tone === "after";
+  return (
+    <div
+      className={`flex flex-col p-[clamp(1.25rem,1rem+1.5vw,2rem)] ${
+        isAfter ? "bg-grow-soft" : "bg-surface"
+      }`}
+    >
+      <p className={`label ${isAfter ? "text-grow" : "text-muted"}`}>
+        {half.label}
+      </p>
+      <p className="text-ink-2 mt-3 text-sm">{half.see}</p>
+
+      <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5">
+        {half.facts.map((fact) => (
+          <div key={fact.label}>
+            <dt className="text-muted text-xs">{fact.label}</dt>
+            <dd
+              className={`font-display mt-1 text-xl leading-tight tabular-nums ${
+                isAfter ? "text-grow" : "text-ink-2"
+              }`}
+            >
+              {fact.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* mt-auto keeps both Open links on one line when one side's
+          sentence runs longer than the other's. */}
+      <p className="mt-auto pt-7">
+        <a
+          href={half.url}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Open the ${half.label.toLowerCase()} site, ${half.host}, in a new tab`}
+          className={`hover:text-ink text-sm font-semibold underline decoration-1 underline-offset-4 transition-colors duration-200 ${
+            isAfter ? "text-grow" : "text-ink-2"
+          }`}
+        >
+          Open {half.host}{" "}
+          <span aria-hidden="true" className="inline-block">
+            &rarr;
+          </span>
+        </a>
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Brightwell, as one wide card rather than a row.
+ *
+ * It is the only entry with two addresses and the only one with numbers, so
+ * the row's single stretched link does not fit it. Each half carries its own
+ * link, and the main button goes to the comparison page, which is where the
+ * two are best seen together.
+ */
+function BeforeAfterCard({ index }: { index: number }) {
+  const ba = beforeAfter;
+  return (
+    <div className="border-rule border-t py-[clamp(1.75rem,1rem+2.5vw,3rem)]">
+      <div className="flex flex-col gap-x-[clamp(1.5rem,1rem+3vw,4rem)] gap-y-5 md:flex-row">
+        <div className="flex shrink-0 items-baseline gap-4 md:w-[9rem] md:flex-col md:items-start md:gap-2">
+          <span
+            className="font-display text-grow text-2xl leading-none tabular-nums"
+            aria-hidden="true"
+          >
+            {String(index).padStart(2, "0")}
+          </span>
+          <span className="label text-muted">{ba.kind}</span>
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h3 className="text-2xl">{ba.name}</h3>
+            <span className="label border-grow text-grow border px-2 py-1">
+              {ba.badge}
+            </span>
+          </div>
+
+          <p className="font-display mt-3 max-w-[30ch] text-xl leading-snug sm:text-2xl">
+            {ba.hook}
+          </p>
+          <p className="text-ink-2 measure mt-4">{ba.blurb}</p>
+
+          <div className="border-rule mt-7 grid border sm:grid-cols-2">
+            <BeforeAfterSide half={ba.before} tone="before" />
+            <BeforeAfterSide half={ba.after} tone="after" />
+          </div>
+          <p className="text-muted mt-3 text-xs">{ba.measured}</p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a
+              href={ba.compareUrl}
+              target="_blank"
+              rel="noopener"
+              className="bg-grow text-grow-ink inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold tracking-tight transition-opacity duration-200 hover:opacity-90"
+            >
+              {ba.compareCta} <span aria-hidden="true">&rarr;</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+
+          <p className="text-ink-2 measure mt-6 text-sm">
+            {ba.hint}{" "}
+            <Link
+              href={quoteHref("Website design and build")}
+              className="text-ink font-semibold underline decoration-1 underline-offset-4"
+            >
+              {ba.hintCta}
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
  * The offer behind the "Available to buy" badges.
  *
@@ -248,9 +388,18 @@ function WorkSection({ group, start }: { group: WorkGroup; start: number }) {
         </Reveal>
 
         <div className="mt-[clamp(2rem,1.25rem+2.5vw,3.25rem)]">
+          {leadCount(group) ? (
+            <Reveal>
+              <BeforeAfterCard index={start} />
+            </Reveal>
+          ) : null}
           {group.projects.map((project, i) => (
-            <Reveal key={project.id} delay={i * 40}>
-              <WorkRow project={project} index={start + i} tone={group.id} />
+            <Reveal key={project.id} delay={(i + leadCount(group)) * 40}>
+              <WorkRow
+                project={project}
+                index={start + leadCount(group) + i}
+                tone={group.id}
+              />
             </Reveal>
           ))}
           <hr className="border-rule border-0 border-t" />

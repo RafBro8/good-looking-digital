@@ -898,6 +898,18 @@ export const about = {
     "Full ownership from database schema to the last pixel",
     "Automated testing at unit, integration and end-to-end level",
   ],
+  /**
+   * Under the highlights, because they are the claims a stranger cannot check
+   * from here. The wording is the owner's. A resume and LinkedIn are offered
+   * on request rather than linked: the business page stays separate from a
+   * personal profile unless somebody asks.
+   */
+  verify: {
+    title: "Check any of it",
+    body: "Everything on this page can be verified. Before you hire, ask for a resume, LinkedIn, or anything else you would want to confirm, and you will get it.",
+    cta: "Ask by email",
+    subject: "Verifying your experience",
+  },
   principles: [
     {
       title: "Say the number early",
