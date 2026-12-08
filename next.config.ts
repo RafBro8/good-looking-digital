@@ -93,6 +93,17 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // DataGuard was renamed GoodToLoad in December 2026. The old case study
+  // address is linked from elsewhere, so it moves rather than breaks.
+  async redirects() {
+    return [
+      {
+        source: "/work/dataguard",
+        destination: "/work/goodtoload",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
