@@ -179,6 +179,10 @@ export const paths: ServicePath[] = [
         footerLabel: "Automation",
       },
       {
+        name: "Data health check",
+        footerLabel: "Data health check",
+      },
+      {
         name: "Playwright test automation",
         footerLabel: "Playwright testing",
       },
@@ -448,6 +452,10 @@ export const testRun = {
     {
       name: "automation-and-integrations renders and offers a fixed quote",
       ms: "695ms",
+    },
+    {
+      name: "data-health-check renders and offers a fixed quote",
+      ms: "665ms",
     },
     {
       name: "playwright-testing renders and offers a fixed quote",

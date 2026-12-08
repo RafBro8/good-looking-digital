@@ -51,8 +51,18 @@ export interface ServiceDetail {
   lede: string;
   /** The substance: what the money actually buys. */
   included: ServiceSection[];
-  /** What happens, in order. Grow services only - Platform work varies too much. */
+  /**
+   * The moments this service is for, as a list. Only where the reader has to
+   * recognise their own situation before the rest means anything to them.
+   */
+  uses?: string[];
+  /**
+   * What happens, in order. Mostly Grow services - Platform work usually
+   * varies too much, except where the steps are the same every time.
+   */
   process?: ServiceSection[];
+  /** A free tool that does part of the job, for the reader who wants to look first. */
+  selfServe?: { title: string; body: string; href: string; linkText: string };
   /** Said plainly, because saying what you do not do reads as confidence. */
   notIncluded?: string[];
   faqs?: { q: string; a: string }[];
@@ -762,6 +772,76 @@ export const services: ServiceDetail[] = [
     ctaTitle: "Describe the thing somebody does every morning.",
     ctaBody:
       "If it is the same steps in the same order, it is probably worth automating. You get a straight answer on whether it can be, and what it would cost.",
+  },
+
+  {
+    slug: "data-health-check",
+    path: "platform",
+    sourceNames: ["Data health check"],
+    metaTitle: "Data health check before you move or import",
+    metaDescription:
+      "Before you move to a new store, accounting system or CRM, or upload a list: every row of your files or database checked, every problem shown by file, row and cell, and the fixes done for you if you want. Fixed quote within one business day.",
+    eyebrow: "Data health check",
+    title: "Data health check",
+    lede: "Moving to a new system? We find the duplicates, bad emails and broken totals before the import, show you exactly where each one is, and fix them if you want.",
+    uses: [
+      "Moving to a new online store, such as Shopify",
+      "Switching accounting software or bookkeeper",
+      "Moving customers into a new CRM or booking system",
+      "Uploading a list to Mailchimp or another email tool",
+      "Loading a supplier's price list into your store",
+    ],
+    included: [
+      {
+        title: "Every row checked",
+        body: "Duplicates, missing values, bad emails, impossible dates, negative prices and totals that do not add up, in spreadsheets, exports or a database.",
+      },
+      {
+        title: "A report you can read",
+        body: "Plain English, with the file, row and cell of every problem, worst first.",
+      },
+      {
+        title: "The fixes, if you want them",
+        body: "We clean it up, ask you about anything unclear, and check it all again.",
+      },
+    ],
+    process: [
+      {
+        title: "Tell us what you are moving",
+        body: "You get a fixed quote within one business day.",
+      },
+      {
+        title: "Share the files",
+        body: "Through a private link, never by email.",
+      },
+      {
+        title: "Get the report",
+        body: "Every problem and exactly where it is.",
+      },
+      {
+        title: "Get clean files back",
+        body: "Ready to import, if you want the fixes.",
+      },
+    ],
+    selfServe: {
+      title: "Want to look first, for free?",
+      body: "Try GoodToLoad, the tool we built for this. It runs in your browser, so your files never leave your computer.",
+      href: "https://goodtoload.com/",
+      linkText: "Try GoodToLoad →",
+    },
+    notIncluded: [
+      "Medical or patient records",
+      "Card numbers, Social Security numbers or bank details. Remove those columns first and the rest can still be checked",
+    ],
+    faqs: [
+      {
+        q: "What happens to my data?",
+        a: "It is used for your job only, never shared or uploaded elsewhere, and deleted within 30 days of finishing, or sooner if you ask.",
+      },
+    ],
+    ctaTitle: "Moving soon? Check before you load.",
+    ctaBody:
+      "Tell us what you are moving and where to. You get a fixed quote within one business day.",
   },
 
   {
