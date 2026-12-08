@@ -7,6 +7,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   /* neutrals - warm, never pure white and never pure grey */
   --paper: #f7f2e8;
   --surface: #fffdf7;
@@ -37,56 +38,96 @@
 
   --shadow-sm: 0 1px 2px rgba(58, 44, 26, 0.06);
   --shadow-md: 0 12px 32px -12px rgba(58, 44, 26, 0.2);
+
+  --page-glow: none;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0b0f0f;
-    --surface: #121818;
-    --surface-2: #1a2221;
-    --ink: #e9efec;
-    --ink-2: #b0bdb9;
-    --muted: #828f8a;
-    --rule: #212b29;
-    --rule-strong: #35423f;
+    color-scheme: dark;
+    --paper: #0b1626;
+    --surface: #112038;
+    --surface-2: #172a45;
+    --ink: #eaf0f6;
+    --ink-2: #b6c3d1;
+    --muted: #8b9bb0;
+    --rule: #1d2f4a;
+    --rule-strong: #2f4566;
 
     --grow: #e8834f;
-    --grow-soft: #2a1a12;
+    --grow-soft: #26232b;
     --grow-ink: #1a0f08;
     --platform: #46b3a4;
-    --platform-soft: #0f2321;
+    --platform-soft: #122935;
     --platform-ink: #05201d;
 
     --pass: #4ec98a;
     --fail: #ef7a63;
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    --shadow-sm: 0 1px 2px rgba(2, 8, 20, 0.45);
+    --shadow-md: 0 12px 32px -12px rgba(2, 8, 20, 0.65);
+    /* A faint teal and orange light at the top of the page, the two path
+       colours, so the navy reads as lit rather than flat. */
+    --page-glow:
+      radial-gradient(
+        72rem 40rem at 4% -8rem,
+        rgba(70, 179, 164, 0.18),
+        transparent 70%
+      ),
+      radial-gradient(
+        60rem 34rem at 100% -6rem,
+        rgba(232, 131, 79, 0.12),
+        transparent 70%
+      );
+    /* The canvas banners keep their warm and cool light, on navy. */
+    --canvas-a: #13243d;
+    --canvas-b: #1c3150;
+    --canvas-c: #0d1a2e;
+    --canvas-shade: rgba(8, 16, 30, 0.55);
   }
 }
 
 :root[data-theme="dark"] {
-  --paper: #0b0f0f;
-  --surface: #121818;
-  --surface-2: #1a2221;
-  --ink: #e9efec;
-  --ink-2: #b0bdb9;
-  --muted: #828f8a;
-  --rule: #212b29;
-  --rule-strong: #35423f;
+  color-scheme: dark;
+  --paper: #0b1626;
+  --surface: #112038;
+  --surface-2: #172a45;
+  --ink: #eaf0f6;
+  --ink-2: #b6c3d1;
+  --muted: #8b9bb0;
+  --rule: #1d2f4a;
+  --rule-strong: #2f4566;
 
   --grow: #e8834f;
-  --grow-soft: #2a1a12;
+  --grow-soft: #26232b;
   --grow-ink: #1a0f08;
   --platform: #46b3a4;
-  --platform-soft: #0f2321;
+  --platform-soft: #122935;
   --platform-ink: #05201d;
 
   --pass: #4ec98a;
   --fail: #ef7a63;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 2px rgba(2, 8, 20, 0.45);
+  --shadow-md: 0 12px 32px -12px rgba(2, 8, 20, 0.65);
+  /* A faint teal and orange light at the top of the page, the two path
+     colours, so the navy reads as lit rather than flat. */
+  --page-glow:
+    radial-gradient(
+      72rem 40rem at 4% -8rem,
+      rgba(70, 179, 164, 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      60rem 34rem at 100% -6rem,
+      rgba(232, 131, 79, 0.12),
+      transparent 70%
+    );
+  /* The canvas banners keep their warm and cool light, on navy. */
+  --canvas-a: #13243d;
+  --canvas-b: #1c3150;
+  --canvas-c: #0d1a2e;
+  --canvas-shade: rgba(8, 16, 30, 0.55);
 }
 
 @theme inline {
@@ -138,7 +179,9 @@
   }
 
   body {
-    background: var(--paper);
+    background-color: var(--paper);
+    background-image: var(--page-glow);
+    background-repeat: no-repeat;
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-base);
@@ -178,7 +221,8 @@
    * Fixed values, not palette tokens. The canvas stands in for photography, and
    * a photograph does not invert with the theme - if it followed --grow and
    * --platform it would brighten in dark mode and strand the white text on it
-   * below readable contrast.
+   * below readable contrast. Only the dark base under the light changes with
+   * the theme (--canvas-a/b/c, navy in dark mode), and it only gets darker.
    */
   .canvas {
     --canvas-warm: #8f3f1e;
@@ -196,10 +240,15 @@
       ),
       radial-gradient(
         ellipse 70% 60% at 50% 50%,
-        rgba(12, 18, 17, 0.55) 0%,
+        var(--canvas-shade, rgba(12, 18, 17, 0.55)) 0%,
         transparent 70%
       ),
-      linear-gradient(118deg, #1a2220 0%, #26332f 48%, #141b19 100%);
+      linear-gradient(
+        118deg,
+        var(--canvas-a, #1a2220) 0%,
+        var(--canvas-b, #26332f) 48%,
+        var(--canvas-c, #141b19) 100%
+      );
     position: relative;
     isolation: isolate;
   }
