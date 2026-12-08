@@ -150,6 +150,27 @@ export default async function ServicePage({
           </Container>
         </section>
 
+        {/* ---------- when it is worth doing ---------- */}
+        {service.uses && (
+          <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
+            <Container>
+              <Reveal>
+                <Eyebrow tone={service.path}>When it is worth doing</Eyebrow>
+                <ul className="border-rule-strong mt-6 grid gap-x-10 border-t-2 pt-2 md:grid-cols-2">
+                  {service.uses.map((use) => (
+                    <li
+                      key={use}
+                      className="border-rule text-ink-2 border-b py-3 text-sm leading-relaxed"
+                    >
+                      {use}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </Container>
+          </section>
+        )}
+
         {/* ---------- what you get ---------- */}
         <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
           <Container>
@@ -199,6 +220,32 @@ export default async function ServicePage({
                   </Reveal>
                 ))}
               </ol>
+            </Container>
+          </section>
+        )}
+
+        {/* ---------- the free tool ---------- */}
+        {service.selfServe && (
+          <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
+            <Container>
+              <Reveal>
+                <div className="border-rule-strong max-w-[60ch] border-l-2 pl-6">
+                  <h2 className="text-2xl tracking-tight">
+                    {service.selfServe.title}
+                  </h2>
+                  <p className="text-ink-2 mt-3 text-sm leading-relaxed">
+                    {service.selfServe.body}
+                  </p>
+                  <a
+                    href={service.selfServe.href}
+                    className={`mt-4 inline-block text-sm font-semibold hover:opacity-75 ${
+                      isGrow ? "text-grow" : "text-platform"
+                    }`}
+                  >
+                    {service.selfServe.linkText}
+                  </a>
+                </div>
+              </Reveal>
             </Container>
           </section>
         )}
