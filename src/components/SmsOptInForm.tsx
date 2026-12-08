@@ -170,7 +170,7 @@ export function SmsOptInForm() {
       <fieldset className="border-rule-strong mt-2 border-l-2 pl-5">
         <legend className="label text-muted">
           Your consent
-          <span className="text-rule-strong ml-2">optional</span>
+          <span className="text-muted ml-2">optional</span>
         </legend>
 
         <label
@@ -281,7 +281,7 @@ function Field({
       <label htmlFor={name} className="label text-muted flex gap-2">
         {label}
         {required && <span className="text-grow">required</span>}
-        {optional && <span className="text-rule-strong">optional</span>}
+        {optional && <span className="text-muted">optional</span>}
       </label>
       {control}
       {error && (
