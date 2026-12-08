@@ -258,4 +258,19 @@ test.describe("the work showcase", () => {
       ).toBeVisible();
     }
   });
+
+  test("the old DataGuard case study address moves to GoodToLoad", async ({
+    page,
+  }) => {
+    const response = await page.goto("/work/dataguard");
+
+    await expect(page).toHaveURL(/\/work\/goodtoload$/);
+    expect(response?.status()).toBe(200);
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "A data checker that never sees your data",
+      }),
+    ).toBeVisible();
+  });
 });

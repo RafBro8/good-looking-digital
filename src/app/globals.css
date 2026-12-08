@@ -66,18 +66,19 @@
 
     --shadow-sm: 0 1px 2px rgba(2, 8, 20, 0.45);
     --shadow-md: 0 12px 32px -12px rgba(2, 8, 20, 0.65);
-    /* A faint teal and orange light at the top of the page, the two path
-       colours, so the navy reads as lit rather than flat. */
+    /* A faint teal and orange light, the two path colours, fixed to the
+       screen (see body::before) so the navy reads as lit rather than flat
+       wherever you scroll. */
     --page-glow:
       radial-gradient(
-        72rem 40rem at 4% -8rem,
-        rgba(70, 179, 164, 0.18),
-        transparent 70%
+        48rem 26rem at 12% 0%,
+        rgba(70, 179, 164, 0.16),
+        transparent
       ),
       radial-gradient(
-        60rem 34rem at 100% -6rem,
-        rgba(232, 131, 79, 0.12),
-        transparent 70%
+        40rem 24rem at 100% 8%,
+        rgba(232, 131, 79, 0.1),
+        transparent
       );
     /* The canvas banners keep their warm and cool light, on navy. */
     --canvas-a: #13243d;
@@ -110,18 +111,19 @@
 
   --shadow-sm: 0 1px 2px rgba(2, 8, 20, 0.45);
   --shadow-md: 0 12px 32px -12px rgba(2, 8, 20, 0.65);
-  /* A faint teal and orange light at the top of the page, the two path
-     colours, so the navy reads as lit rather than flat. */
+  /* A faint teal and orange light, the two path colours, fixed to the
+     screen (see body::before) so the navy reads as lit rather than flat
+     wherever you scroll. */
   --page-glow:
     radial-gradient(
-      72rem 40rem at 4% -8rem,
-      rgba(70, 179, 164, 0.18),
-      transparent 70%
+      48rem 26rem at 12% 0%,
+      rgba(70, 179, 164, 0.16),
+      transparent
     ),
     radial-gradient(
-      60rem 34rem at 100% -6rem,
-      rgba(232, 131, 79, 0.12),
-      transparent 70%
+      40rem 24rem at 100% 8%,
+      rgba(232, 131, 79, 0.1),
+      transparent
     );
   /* The canvas banners keep their warm and cool light, on navy. */
   --canvas-a: #13243d;
@@ -180,14 +182,25 @@
 
   body {
     background-color: var(--paper);
-    background-image: var(--page-glow);
-    background-repeat: no-repeat;
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* The page glow (dark mode only) as its own layer fixed to the screen,
+     behind everything. A fixed layer rather than background-attachment:
+     fixed, which iOS Safari ignores and which makes scrolling repaint. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--page-glow);
+    background-repeat: no-repeat;
   }
 
   h1,

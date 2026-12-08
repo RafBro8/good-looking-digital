@@ -298,30 +298,30 @@ const localBusiness: WorkProject[] = [
 
 const technical: WorkProject[] = [
   {
-    id: "dataguard",
-    name: "DataGuard Quality Auditor",
+    id: "goodtoload",
+    name: "GoodToLoad",
     kind: "Data quality",
-    url: "https://dataguard-quality-auditor.vercel.app",
-    host: "dataguard-quality-auditor.vercel.app",
+    url: "https://goodtoload.com",
+    host: "goodtoload.com",
     hook: "For the moment somebody hands you a CSV and swears it is clean.",
     blurb:
-      "Drop in a CSV or Excel file and it picks the checks that fit the data, then shows exactly which row and cell to fix. The Python engine runs inside the browser, so the file never leaves the computer, and the same engine runs from the command line and in CI.",
+      "Drop in a spreadsheet or data file and it picks the checks that fit the data, then shows exactly which row and cell to fix. The Python engine runs inside the browser, so the file never leaves the computer, and the same engine checks live databases from the command line and in CI.",
     built: ["Python", "Pyodide", "React", "CI"],
     caseStudy: {
-      slug: "dataguard",
-      metaTitle: "DataGuard: checking spreadsheets without uploading them",
+      slug: "goodtoload",
+      metaTitle: "GoodToLoad: checking data without uploading it",
       metaDescription:
-        "How DataGuard was built: a Python data checker that runs inside the browser so files never leave the computer, picks its checks from the data, and lets you change and save the rules.",
+        "How GoodToLoad was built: a Python data checker that runs inside the browser so files never leave the computer, picks its checks from the data, and lets you change and save the rules.",
       eyebrow: "Case study",
       title: "A data checker that never sees your data",
-      lede: "Somebody hands you a spreadsheet and swears it's clean. DataGuard checks it and points at the row and cell to fix: duplicate IDs, emails that will bounce, impossible dates, negative prices, orders that don't add up. It runs entirely in your browser, so the file never leaves the computer it's on.",
+      lede: "Somebody hands you a spreadsheet and swears it is clean. GoodToLoad checks it and points at the row and cell to fix: duplicate IDs, emails that will bounce, impossible dates, negative prices, orders that do not add up. It runs entirely in your browser, so the file never leaves the computer it is on.",
       brief: [
         {
           title: "Bad data travels quietly",
           body: 'Two products sharing one code. A customer list where "Active" and "active" count as two different things. An export with one unquoted comma that shifts every column after it. Each looks fine in a spreadsheet and breaks something further along: an import, a report, an email that bounces.',
         },
         {
-          title: "The person holding the file isn't a data engineer",
+          title: "The person holding the file is not a data engineer",
           body: "The tools that catch this are command-line programs and pipeline steps. The person who actually has the spreadsheet is a shop owner or an office manager, and they need an answer in plain words, about their own file, without installing anything.",
         },
         {
@@ -332,15 +332,15 @@ const technical: WorkProject[] = [
       decisions: [
         {
           title: "Python in the browser, and no server",
-          body: "The checking engine is ordinary Python, and the website runs that same code inside the browser with Pyodide. There is no server for a file to be sent to, so privacy isn't a promise in a policy; it's how the thing is built. The command line, the CI quality gate and the website run identical checks because they are one engine.",
+          body: "The checking engine is ordinary Python, and the website runs that same code inside the browser with Pyodide. There is no server for a file to be sent to, so privacy is not a promise in a policy; it is how the thing is built. The command line, the CI quality gate and the website run identical checks because they are one engine.",
         },
         {
           title: "It picks the checks, but only on strong evidence",
-          body: "A file arrives with no rules, so DataGuard reads it and decides what each column holds. A check only switches on when the data clearly calls for it: a column that is almost all dates, an ID column that is almost all unique. A clean file has to come back clean, and a test holds it to that.",
+          body: "A file arrives with no rules, so GoodToLoad reads it and decides what each column holds. A check only switches on when the data clearly calls for it: a column that is almost all dates, an ID column that is almost all unique. A clean file has to come back clean, and a test holds it to that.",
         },
         {
           title: "Read the files people actually have",
-          body: "Semicolon-separated exports from European accounting tools, Windows-1252 from Excel on Windows, tab-separated files from older systems, and workbooks with a dozen sheets. Each is read as it is, and rows that don't line up with the header are reported rather than quietly misread.",
+          body: "Semicolon-separated exports from European accounting tools, Windows-1252 from Excel on Windows, workbooks with a dozen sheets, JSON store exports and SQLite databases. Each is read as it is, and rows that do not line up with the header are reported rather than quietly misread.",
         },
         {
           title: "Change the rules, then see what that changed",
@@ -352,16 +352,16 @@ const technical: WorkProject[] = [
         },
       ],
       limits: [
-        "It checks, it doesn't fix. It tells you which cell is wrong and why, and the fixing happens in your spreadsheet.",
-        "CSV and Excel (.xlsx) only. Old .xls files need saving as .xlsx first, and databases aren't connected directly.",
+        "It checks, it does not fix. It tells you which cell is wrong and why, and the fixing happens in your spreadsheet, or we do it for you as a data health check.",
+        "Old .xls files need saving as .xlsx first. Live databases are checked from the command line only, because a browser cannot open a database connection.",
         "A browser is slower than a server: a 100,000-row export takes about eight seconds, and a single check is capped at 20 MB.",
-        'It can\'t guess your business rules. "Every paid order has a captured payment" has to be written down as a rule before it can be checked.',
+        'It cannot guess your business rules. "Every paid order has a captured payment" has to be written down as a rule before it can be checked.',
       ],
       standing:
-        "DataGuard is our own tool rather than client work, which is why it carries no client logo. It's free to use on the website, on real files.",
-      ctaTitle: "Got a spreadsheet you don't quite trust?",
+        "GoodToLoad is our own tool rather than client work, which is why it carries no client logo. It is free to use on the website, on real files.",
+      ctaTitle: "Got a spreadsheet you do not quite trust?",
       ctaBody:
-        "Drop it into DataGuard and see what it finds. It runs in your browser, so the file stays on your computer, and you can download the report when it's done.",
+        "Drop it into GoodToLoad and see what it finds. It runs in your browser, so the file stays on your computer, and you can download the report when it is done.",
     },
   },
   {
@@ -421,7 +421,7 @@ export const readyMade = {
   ],
   excludes: {
     title: "What it does not include",
-    body: "Photographs of your own business, which you supply or we shoot separately. Every demo above uses stock imagery, and a site showing somebody else's premises is a promise you cannot keep when a customer walks through the door.",
+    body: "Photographs of your own business, which you supply. Every demo above uses stock imagery, and a site showing somebody else's premises is a promise you cannot keep when a customer walks through the door.",
   },
   careNote:
     "Hosting and care is separate, on a monthly plan you can cancel whenever. The site is yours either way.",
@@ -542,12 +542,7 @@ export function caseStudyHref(project: WorkProject): string | null {
  * reads only this row should still learn that both halves of the business
  * exist.
  */
-const FEATURED_IDS = [
-  "front-street",
-  "kreworx",
-  "sealmark",
-  "release-sentinel",
-];
+const FEATURED_IDS = ["front-street", "kreworx", "sealmark", "goodtoload"];
 
 export const featuredProjects: WorkProject[] = FEATURED_IDS.map((id) => {
   const found = allProjects.find((p) => p.id === id);

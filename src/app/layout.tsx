@@ -57,6 +57,11 @@ export const metadata: Metadata = {
  * Runs before first paint: applies the stored theme so there is no flash of the
  * wrong one, and marks that JS is available so CSS can safely hide content it
  * intends to reveal on scroll.
+ *
+ * Dark (navy) is the default for everyone, whatever their device is set to:
+ * <html> is served with data-theme="dark", and only a choice the visitor made
+ * with the switch, kept in localStorage, overrides it. Served in the HTML
+ * rather than set here so it holds even with scripts blocked.
  */
 const boot = `(function(){try{var t=localStorage.getItem('gld-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}document.documentElement.setAttribute('data-js','true');})();`;
 
@@ -66,6 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${fraunces.variable} ${archivo.variable} ${jetbrains.variable}`}
     >

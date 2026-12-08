@@ -496,6 +496,10 @@ export const testRun = {
     },
     { name: "it works on a five-year-old phone", ms: "1.3s" },
     {
+      name: "a first visit is navy even on a light device, and the switch is remembered",
+      ms: "1.3s",
+    },
+    {
       name: "nothing is clipped at 320px, least of all the phone number",
       ms: "1.4s",
     },
@@ -570,6 +574,10 @@ export const testRun = {
       ms: "431ms",
     },
     { name: "both groups render, each with its own heading", ms: "523ms" },
+    {
+      name: "the old DataGuard case study address moves to GoodToLoad",
+      ms: "398ms",
+    },
   ],
 
   /**
