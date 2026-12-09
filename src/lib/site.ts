@@ -461,6 +461,10 @@ export const testRun = {
       name: "playwright-testing renders and offers a fixed quote",
       ms: "695ms",
     },
+    {
+      name: "a page that points to another service reaches a real one",
+      ms: "4.2s",
+    },
     { name: "every service page is indexable and canonical", ms: "2.4s" },
     {
       name: "a quote link opens the form with the service filled in",

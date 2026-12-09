@@ -250,6 +250,32 @@ export default async function ServicePage({
           </section>
         )}
 
+        {/* ---------- the service people often need alongside ---------- */}
+        {service.related && (
+          <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
+            <Container>
+              <Reveal>
+                <div className="border-rule-strong max-w-[60ch] border-l-2 pl-6">
+                  <h2 className="text-2xl tracking-tight">
+                    {service.related.title}
+                  </h2>
+                  <p className="text-ink-2 mt-3 text-sm leading-relaxed">
+                    {service.related.body}
+                  </p>
+                  <Link
+                    href={`/services/${service.related.slug}`}
+                    className={`mt-4 inline-block text-sm font-semibold hover:opacity-75 ${
+                      isGrow ? "text-grow" : "text-platform"
+                    }`}
+                  >
+                    {service.related.linkText}
+                  </Link>
+                </div>
+              </Reveal>
+            </Container>
+          </section>
+        )}
+
         {/* ---------- limits ---------- */}
         {service.notIncluded && (
           <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">

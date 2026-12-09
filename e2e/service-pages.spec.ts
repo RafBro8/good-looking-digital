@@ -41,6 +41,25 @@ test.describe("service pages", () => {
     });
   }
 
+  test("a page that points to another service reaches a real one", async ({
+    page,
+  }) => {
+    const pointing = services.filter((s) => s.related);
+    expect(pointing.length, "some pages point elsewhere").toBeGreaterThan(0);
+
+    for (const service of pointing) {
+      const related = service.related!;
+      await page.goto(`/services/${service.slug}`);
+
+      const link = page.getByRole("link", { name: related.linkText });
+      await expect(link).toHaveAttribute("href", `/services/${related.slug}`);
+
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`/services/${related.slug}$`));
+      await expect(page.locator("h1")).toHaveCount(1);
+    }
+  });
+
   test("every service page is indexable and canonical", async ({ page }) => {
     for (const service of services) {
       await page.goto(`/services/${service.slug}`);
