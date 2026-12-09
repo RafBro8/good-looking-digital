@@ -63,6 +63,12 @@ export interface ServiceDetail {
   process?: ServiceSection[];
   /** A free tool that does part of the job, for the reader who wants to look first. */
   selfServe?: { title: string; body: string; href: string; linkText: string };
+  /**
+   * Another service the reader is likely to need alongside this one. Named by
+   * slug, and checked below, so a typo fails the build rather than linking to
+   * a 404.
+   */
+  related?: { title: string; body: string; slug: string; linkText: string };
   /** Said plainly, because saying what you do not do reads as confidence. */
   notIncluded?: string[];
   faqs?: { q: string; a: string }[];
@@ -225,6 +231,12 @@ export const services: ServiceDetail[] = [
         a: "Yes. You own the site, the domain and the content. If you ever leave, it goes with you - no hostage situation and no export fee.",
       },
     ],
+    related: {
+      title: "Moving from another site or platform?",
+      body: "Customer lists, products and bookings rarely move over cleanly. We check your data before it moves and clean what needs cleaning, so the duplicates and broken emails stay behind.",
+      slug: "data-health-check",
+      linkText: "See the data health check →",
+    },
     ctaTitle: "Start with a twenty-minute call.",
     ctaBody:
       "Tell us what you do and who you want calling you. You get a plan and a price in writing, not a brochure.",
@@ -717,6 +729,12 @@ export const services: ServiceDetail[] = [
         a: "A paid, fixed-price assessment. You keep the findings and the prioritised list whatever you decide next, and the fee credits toward the build if you go ahead.",
       },
     ],
+    related: {
+      title: "Replacing spreadsheets or an old system?",
+      body: "New software is only as good as the data loaded into it. We check and clean yours first, so it moves over right.",
+      slug: "data-health-check",
+      linkText: "See the data health check →",
+    },
     ctaTitle: "Describe the problem, not the solution.",
     ctaBody:
       "Tell us what people need to do and what is currently in the way. You get an honest read on whether that is a build, a fix, or something you do not need at all.",
@@ -769,6 +787,12 @@ export const services: ServiceDetail[] = [
         a: "By what it involves. Two systems with good APIs and a clear rule is a small job; a chain of five with edge cases is not. You get a fixed number before work starts, usually within one business day.",
       },
     ],
+    related: {
+      title: "Connecting systems that both hold your customers?",
+      body: "An integration copies whatever it is given, including the duplicates and the out-of-date addresses. We check and clean the data first, so what gets kept in step is right.",
+      slug: "data-health-check",
+      linkText: "See the data health check →",
+    },
     ctaTitle: "Describe the thing somebody does every morning.",
     ctaBody:
       "If it is the same steps in the same order, it is probably worth automating. You get a straight answer on whether it can be, and what it would cost.",
@@ -896,3 +920,14 @@ export const services: ServiceDetail[] = [
       "Tell us which flows would cost you most if they stopped working tomorrow. That is usually the entire scoping conversation.",
   },
 ];
+
+// A related link to a slug that does not exist would render a link to a 404
+// on a live page. Fail the build instead.
+for (const service of services) {
+  const target = service.related?.slug;
+  if (target && !services.some((s) => s.slug === target)) {
+    throw new Error(
+      `${service.slug} points at related service "${target}", which does not exist`,
+    );
+  }
+}
