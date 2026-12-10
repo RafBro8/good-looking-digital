@@ -467,13 +467,18 @@ export default function PrivacyPage() {
               <Eyebrow>Stored on your device</Eyebrow>
               <div className="grid max-w-[62ch] gap-4">
                 <p className="text-ink-2">
-                  One thing, and it never leaves your browser. If you use the
+                  Two small things, and neither is a cookie. If you use the
                   light and dark switch, we remember which you chose so the site
-                  does not change under you on your next visit.
+                  does not change under you on your next visit. It is never sent
+                  to us, and clearing your browser data removes it.
                 </p>
                 <p className="text-ink-2">
-                  It is not a cookie, it is not sent to us, and it contains one
-                  word. Clearing your browser data removes it.
+                  If you arrive from a link on GoodToLoad, our free data
+                  checker, the browser tab remembers the word
+                  &ldquo;goodtoload&rdquo; until you close it. It reaches us
+                  only if you send an enquiry, which then says it came from
+                  there, so we can tell which of the things we make actually
+                  bring people here.
                 </p>
               </div>
             </div>
