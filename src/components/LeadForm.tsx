@@ -17,6 +17,7 @@ import {
   type FieldErrors,
   type LeadInput,
 } from "@/lib/leads";
+import { arrivedFrom } from "@/lib/arrival";
 import { quoteTarget } from "@/lib/quote";
 import { site } from "@/lib/site";
 
@@ -30,9 +31,6 @@ const PATHS = [
 
 const field =
   "border-rule bg-surface text-ink focus:border-ink w-full border px-3 py-2.5 text-base transition-colors duration-200 outline-none";
-
-/** Our other sites whose links say where a visitor came from. */
-export const LINKED_FROM = ["goodtoload"] as const;
 
 /**
  * The quote form.
@@ -77,13 +75,11 @@ export function LeadForm({ source }: { source?: string }) {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    // A link from one of our own sites says where it came from
-    // (?from=goodtoload). Only names on the list count, so a made-up value in
-    // a link cannot write whatever it likes into the lead.
-    const from = new URLSearchParams(window.location.search).get("from");
-    const linkedFrom = (LINKED_FROM as readonly string[]).includes(from ?? "")
-      ? from
-      : null;
+    // A link from one of our own sites said where this visit began
+    // (?from=goodtoload), on this page or an earlier one in the same tab.
+    // Only names on the list count, so a made-up value in a link cannot write
+    // whatever it likes into the lead.
+    const linkedFrom = arrivedFrom(window.location.search);
 
     const input: Partial<LeadInput> = {
       name: String(data.get("name") ?? ""),

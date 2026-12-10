@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Fraunces, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { RememberArrival } from "@/components/RememberArrival";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -81,6 +82,7 @@ export default function RootLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: boot }}
         />
+        <RememberArrival />
         {children}
       </body>
     </html>

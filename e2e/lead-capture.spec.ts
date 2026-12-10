@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import { TEST_DB, uniqueEmail, withDb } from "./support/db";
 
@@ -304,8 +304,9 @@ test.describe("lead capture", () => {
    */
   test("an enquiry from a GoodToLoad link records where it came from", async ({
     page,
+    context,
   }) => {
-    const send = async (from: string, label: string) => {
+    const send = async (page: Page, from: string, label: string) => {
       const email = uniqueEmail(label);
       await page.goto(`/contact?service=data-health-check&from=${from}#quote`);
       await page.locator("#name").fill("Ruth Okafor");
@@ -317,10 +318,45 @@ test.describe("lead capture", () => {
       return withDb((db) => db.collection("leads").findOne({ email }));
     };
 
-    expect((await send("goodtoload", "from-gtl"))?.source).toBe("goodtoload");
-    // A made-up value is ignored rather than stored.
-    expect((await send("anything-else", "from-other"))?.source).toBe(
+    expect((await send(page, "goodtoload", "from-gtl"))?.source).toBe(
+      "goodtoload",
+    );
+    // A made-up value is ignored rather than stored. A new tab, because the
+    // first one now remembers that its visit began at GoodToLoad.
+    const fresh = await context.newPage();
+    expect((await send(fresh, "anything-else", "from-other"))?.source).toBe(
       "contact-page",
     );
+  });
+
+  /**
+   * GoodToLoad's "How it works" link lands on the service page, not the form.
+   * The tag is remembered for the tab, so the enquiry still says where the
+   * visit began after the visitor has read the page and clicked through.
+   */
+  test("a GoodToLoad visitor who reads the service page first is still counted", async ({
+    page,
+  }) => {
+    const email = uniqueEmail("from-gtl-page");
+    await page.goto("/services/data-health-check?from=goodtoload");
+    await page
+      .getByRole("link", { name: /Get your fixed quote/ })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/contact\?service=data-health-check/);
+    // The tag is not in this address. Only the tab's memory carries it.
+    expect(page.url()).not.toContain("from=");
+
+    await page.locator("#name").fill("Ruth Okafor");
+    await page.locator("#email").fill(email);
+    await page.getByRole("button", { name: /send it/i }).click();
+    await expect(page.getByRole("status")).toContainText(/that reached us/i, {
+      timeout: 20_000,
+    });
+
+    const stored = await withDb((db) =>
+      db.collection("leads").findOne({ email }),
+    );
+    expect(stored?.source).toBe("goodtoload");
   });
 });

@@ -423,7 +423,11 @@ export const testRun = {
     { name: "a lead is never falsely reported as emailed", ms: "34ms" },
     {
       name: "an enquiry from a GoodToLoad link records where it came from",
-      ms: "3.1s",
+      ms: "3.9s",
+    },
+    {
+      name: "a GoodToLoad visitor who reads the service page first is still counted",
+      ms: "4.6s",
     },
     {
       name: "a GoodToLoad signup is kept once, and only from goodtoload.com",
