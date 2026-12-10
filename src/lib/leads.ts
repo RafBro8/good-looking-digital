@@ -76,7 +76,7 @@ const MAX = {
  * Deliberately permissive. An address either routes or it does not, and a
  * clever regex mostly rejects real people with unusual addresses.
  */
-function looksLikeEmail(value: string): boolean {
+export function looksLikeEmail(value: string): boolean {
   if (value.length > MAX.email) return false;
   const at = value.indexOf("@");
   if (at < 1 || at !== value.lastIndexOf("@")) return false;

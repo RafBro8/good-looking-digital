@@ -296,4 +296,31 @@ test.describe("lead capture", () => {
       "lead was dropped when email could not be sent",
     ).not.toBeNull();
   });
+
+  /**
+   * GoodToLoad's "Want us to fix it?" link carries from=goodtoload, which is
+   * how a data health check enquiry from the tool is told apart from one that
+   * found the service page on this site. Only names on the list count.
+   */
+  test("an enquiry from a GoodToLoad link records where it came from", async ({
+    page,
+  }) => {
+    const send = async (from: string, label: string) => {
+      const email = uniqueEmail(label);
+      await page.goto(`/contact?service=data-health-check&from=${from}#quote`);
+      await page.locator("#name").fill("Ruth Okafor");
+      await page.locator("#email").fill(email);
+      await page.getByRole("button", { name: /send it/i }).click();
+      await expect(page.getByRole("status")).toContainText(/that reached us/i, {
+        timeout: 20_000,
+      });
+      return withDb((db) => db.collection("leads").findOne({ email }));
+    };
+
+    expect((await send("goodtoload", "from-gtl"))?.source).toBe("goodtoload");
+    // A made-up value is ignored rather than stored.
+    expect((await send("anything-else", "from-other"))?.source).toBe(
+      "contact-page",
+    );
+  });
 });

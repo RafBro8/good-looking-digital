@@ -40,7 +40,7 @@ export const metadata: Metadata = {
  * be able to read this page and find the programme described.
  */
 
-const UPDATED = "14 October 2026";
+const UPDATED = "9 December 2026";
 
 const collected = [
   {
@@ -416,6 +416,44 @@ export default function PrivacyPage() {
                     terms of service
                   </Link>
                   .
+                </p>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* ---------- signups from goodtoload.com ---------- */}
+        {/* Linked from the signup box on goodtoload.com by its id, so the
+            promise next to the box and the one here are the same promise. */}
+        <section
+          id="goodtoload"
+          className="border-rule scroll-mt-20 border-t py-[clamp(2.25rem,1.5rem+3vw,3.75rem)]"
+        >
+          <Container>
+            <div className="grid gap-[clamp(1.5rem,1rem+3vw,4rem)] lg:grid-cols-[14rem_minmax(0,1fr)]">
+              <Eyebrow>GoodToLoad updates</Eyebrow>
+              <div className="grid max-w-[62ch] gap-4">
+                <p className="text-ink-2">
+                  GoodToLoad, our free data checker at goodtoload.com, has a box
+                  for anyone who wants to hear if automatic weekly checks and
+                  alerts become available. Type your email address into it and
+                  that address is sent here and stored, with the time.{" "}
+                  <strong>Nothing else is sent</strong>: not your files, not
+                  your results, nothing about what you checked.
+                </p>
+                <p className="text-ink-2">
+                  We use the address for one email, when the checks are ready.{" "}
+                  <strong>
+                    If we decide not to build them, we delete the list.
+                  </strong>{" "}
+                  It is not added to anything else. To be taken off sooner,
+                  email{" "}
+                  <a href={`mailto:${site.email}`} className="underline">
+                    {site.email}
+                  </a>{" "}
+                  and we will remove it within thirty days. As with the contact
+                  form, the network address a signup came from is noted for an
+                  hour to stop abuse, and then deleted.
                 </p>
               </div>
             </div>

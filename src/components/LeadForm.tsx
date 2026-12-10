@@ -31,6 +31,9 @@ const PATHS = [
 const field =
   "border-rule bg-surface text-ink focus:border-ink w-full border px-3 py-2.5 text-base transition-colors duration-200 outline-none";
 
+/** Our other sites whose links say where a visitor came from. */
+export const LINKED_FROM = ["goodtoload"] as const;
+
 /**
  * The quote form.
  *
@@ -74,6 +77,13 @@ export function LeadForm({ source }: { source?: string }) {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    // A link from one of our own sites says where it came from
+    // (?from=goodtoload). Only names on the list count, so a made-up value in
+    // a link cannot write whatever it likes into the lead.
+    const from = new URLSearchParams(window.location.search).get("from");
+    const linkedFrom = (LINKED_FROM as readonly string[]).includes(from ?? "")
+      ? from
+      : null;
 
     const input: Partial<LeadInput> = {
       name: String(data.get("name") ?? ""),
@@ -84,7 +94,7 @@ export function LeadForm({ source }: { source?: string }) {
       budget: (data.get("budget") as LeadInput["budget"]) || undefined,
       message: String(data.get("message") ?? ""),
       website: String(data.get("website") ?? ""),
-      source,
+      source: linkedFrom ?? source,
       heardFrom: (data.get("heardFrom") as LeadInput["heardFrom"]) || undefined,
       heardFromOther: String(data.get("heardFromOther") ?? ""),
     };
