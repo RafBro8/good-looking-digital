@@ -21,7 +21,7 @@ export const SMALL_JOBS =
 
 /** The promise that replaces the price list. */
 export const QUOTE_PROMISE =
-  "Tell us what you need. You'll get a fixed quote within one business day, with no obligation.";
+  "Tell us what you need. You will get a fixed quote within one business day, with no obligation.";
 
 /** The three reassurances, short enough for a label row. */
 export const QUOTE_TERMS = [
