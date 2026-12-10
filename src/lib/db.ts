@@ -74,6 +74,12 @@ export async function ensureIndexes(): Promise<void> {
   // only question ever asked of this collection is "did this number agree".
   await db.collection("sms_consents").createIndex({ phone: 1, at: -1 });
 
+  // One row per address per list: the count of a list is the number of
+  // people, which is the whole point of collecting it.
+  await db
+    .collection("signups")
+    .createIndex({ list: 1, email: 1 }, { unique: true });
+
   // Rate-limit records expire on their own, so nothing has to sweep them.
   await db
     .collection("rate_limits")

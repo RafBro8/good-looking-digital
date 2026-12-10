@@ -422,6 +422,14 @@ export const testRun = {
     { name: "spam is turned away", ms: "43ms" },
     { name: "a lead is never falsely reported as emailed", ms: "34ms" },
     {
+      name: "an enquiry from a GoodToLoad link records where it came from",
+      ms: "3.1s",
+    },
+    {
+      name: "a GoodToLoad signup is kept once, and only from goodtoload.com",
+      ms: "208ms",
+    },
+    {
       name: "an unanswered lead past the threshold is picked up by the sweep",
       ms: "72ms",
     },

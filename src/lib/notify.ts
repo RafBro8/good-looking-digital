@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import type { StoredLead } from "@/lib/leads";
 import type { StoredConsent } from "@/lib/consent";
+import type { StoredSignup } from "@/lib/signups";
 
 /**
  * Lead notifications.
@@ -230,6 +231,37 @@ export async function notifyOwnerOfConsent(
     to,
     subject: `Text alerts opt-in - ${consent.name}${consent.business ? ` (${consent.business})` : ""}`,
     text: lines.join("\n"),
+  });
+}
+
+/**
+ * Tells you someone asked to hear when something is ready, with the running
+ * total, which is the number the signup exists to produce.
+ *
+ * Email only. The text alert campaign is registered for enquiries, and a new
+ * kind of text would have to be added to it first.
+ */
+export async function notifyOwnerOfSignup(
+  signup: StoredSignup,
+  label: string,
+  total: number,
+): Promise<boolean> {
+  const { to } = config();
+
+  return send({
+    to,
+    subject: `Signup: ${label} (${total} so far)`,
+    text: [
+      `Someone asked to be told when ${label} are ready.`,
+      "",
+      `Email:     ${signup.email}`,
+      `List:      ${signup.list}`,
+      `At:        ${signup.signedUpAt.toISOString()}`,
+      `So far:    ${total}`,
+      "",
+      "Nothing was sent to them. The site promised one email, when it is",
+      "ready, and to delete the list if it never is.",
+    ].join("\n"),
   });
 }
 
