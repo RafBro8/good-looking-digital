@@ -207,7 +207,7 @@ export const proofPoints = [
   },
   {
     figure: "20 yrs",
-    note: "In technology - the last nine building software, including for a Fortune 5 company",
+    note: "In technology - the last ten building software, including for a Fortune 5 company",
   },
   {
     figure: "100%",
@@ -329,22 +329,22 @@ export const testRun = {
   specs: [
     {
       name: "every footer service link resolves to something real",
-      ms: "4.5s",
+      ms: "907ms",
     },
-    { name: "clicking one service after another moves each time", ms: "7.6s" },
+    { name: "clicking one service after another moves each time", ms: "1.7s" },
     {
       name: "a footer link from one path reaches the other path's service",
-      ms: "2.2s",
+      ms: "1.4s",
     },
     {
       name: "a service with no page of its own still reaches its row",
-      ms: "1.3s",
+      ms: "785ms",
     },
-    { name: "a linked row is not hidden under the sticky header", ms: "979ms" },
-    { name: "arriving cold on a fragment marks the row too", ms: "1.1s" },
-    { name: "the row you clicked is the row that gets marked", ms: "2.2s" },
+    { name: "a linked row is not hidden under the sticky header", ms: "497ms" },
+    { name: "arriving cold on a fragment marks the row too", ms: "790ms" },
+    { name: "the row you clicked is the row that gets marked", ms: "1.4s" },
     { name: "a service row links to the page that describes it", ms: "2.1s" },
-    { name: "a row with no page of its own is not a link", ms: "739ms" },
+    { name: "a row with no page of its own is not a link", ms: "449ms" },
     {
       name: "every social link leaves the site safely and says where it goes",
       ms: "666ms",
@@ -368,8 +368,8 @@ export const testRun = {
       name: "the sitemap lists every public page and no private one",
       ms: "69ms",
     },
-    { name: "the private pages also carry noindex", ms: "1.1s" },
-    { name: "the public pages are left indexable", ms: "763ms" },
+    { name: "the private pages also carry noindex", ms: "704ms" },
+    { name: "the public pages are left indexable", ms: "365ms" },
     {
       name: "an invalid field is marked, and its message is tied to it",
       ms: "1.5s",
@@ -377,7 +377,7 @@ export const testRun = {
     { name: "optional fields are not marked invalid or required", ms: "1.6s" },
     {
       name: "the required fields say so in the accessibility tree",
-      ms: "709ms",
+      ms: "417ms",
     },
     {
       name: "the privacy policy carries the mandated sentence, character for character",
@@ -394,7 +394,7 @@ export const testRun = {
     { name: "the terms page doubles as the opt-in proof", ms: "657ms" },
     {
       name: "neither legal page claims the agreement is the consent",
-      ms: "714ms",
+      ms: "491ms",
     },
     {
       name: "the opt-in page makes clear that consent is not a condition of purchase",
@@ -407,11 +407,11 @@ export const testRun = {
     },
     {
       name: "a ticked box is recorded with the words that were on the screen",
-      ms: "1.1s",
+      ms: "1.3s",
     },
-    { name: "visitor reaches the quote form", ms: "1.3s" },
+    { name: "visitor reaches the quote form", ms: "4.1s" },
     { name: "a bad email address is caught", ms: "1.7s" },
-    { name: "the quote form submits", ms: "2.4s" },
+    { name: "the quote form submits", ms: "1.6s" },
     { name: "the lead is stored, not lost", ms: "2.9s" },
     { name: "a lead from the QR page records where it came from", ms: "921ms" },
     {
@@ -427,7 +427,7 @@ export const testRun = {
     },
     {
       name: "a GoodToLoad visitor who reads the service page first is still counted",
-      ms: "4.6s",
+      ms: "2.8s",
     },
     {
       name: "a GoodToLoad signup is kept once, and only from goodtoload.com",
@@ -449,18 +449,18 @@ export const testRun = {
     { name: "a forged or missing token is refused", ms: "46ms" },
     {
       name: "fetching the link does not mark anything - only the button does",
-      ms: "575ms",
+      ms: "772ms",
     },
-    { name: "website-design renders and offers a fixed quote", ms: "856ms" },
-    { name: "logo-design renders and offers a fixed quote", ms: "1.4s" },
+    { name: "website-design renders and offers a fixed quote", ms: "455ms" },
+    { name: "logo-design renders and offers a fixed quote", ms: "700ms" },
     { name: "lead-capture renders and offers a fixed quote", ms: "699ms" },
     {
       name: "google-business-profile renders and offers a fixed quote",
       ms: "680ms",
     },
-    { name: "qr-signage renders and offers a fixed quote", ms: "699ms" },
+    { name: "qr-signage renders and offers a fixed quote", ms: "509ms" },
     { name: "hosting-and-care renders and offers a fixed quote", ms: "759ms" },
-    { name: "custom-software renders and offers a fixed quote", ms: "766ms" },
+    { name: "custom-software renders and offers a fixed quote", ms: "531ms" },
     {
       name: "automation-and-integrations renders and offers a fixed quote",
       ms: "695ms",
@@ -471,16 +471,16 @@ export const testRun = {
     },
     {
       name: "playwright-testing renders and offers a fixed quote",
-      ms: "695ms",
+      ms: "466ms",
     },
     {
       name: "a page that points to another service reaches a real one",
       ms: "4.2s",
     },
-    { name: "every service page is indexable and canonical", ms: "2.4s" },
+    { name: "every service page is indexable and canonical", ms: "1.3s" },
     {
       name: "a quote link opens the form with the service filled in",
-      ms: "1.0s",
+      ms: "599ms",
     },
     {
       name: "branding comes with a website, not as a separate quote",
@@ -488,11 +488,11 @@ export const testRun = {
     },
     {
       name: "no page publishes a price",
-      ms: "9.0s",
+      ms: "4.5s",
     },
     {
       name: "a slug that does not exist is a 404, not an empty page",
-      ms: "581ms",
+      ms: "283ms",
     },
     {
       name: "each page describes itself to a search engine, and claims nothing extra",
@@ -500,24 +500,24 @@ export const testRun = {
     },
     {
       name: "exists, and leads with the objections rather than the feature",
-      ms: "785ms",
+      ms: "570ms",
     },
-    { name: "the tool link opens sealmark and cannot reach back", ms: "803ms" },
-    { name: "tells you how to install it on every platform", ms: "1.8s" },
+    { name: "the tool link opens sealmark and cannot reach back", ms: "568ms" },
+    { name: "tells you how to install it on every platform", ms: "744ms" },
     { name: "is reachable from the footer of another page", ms: "1.3s" },
-    { name: "is indexable and points at its own canonical", ms: "704ms" },
+    { name: "is indexable and points at its own canonical", ms: "496ms" },
     {
       name: "is in the sitemap, because a page nobody finds is not a link",
       ms: "31ms",
     },
-    { name: "it works on a five-year-old phone", ms: "1.3s" },
+    { name: "it works on a five-year-old phone", ms: "816ms" },
     {
       name: "a first visit is navy even on a light device, and the switch is remembered",
       ms: "1.3s",
     },
     {
       name: "nothing is clipped at 320px, least of all the phone number",
-      ms: "1.4s",
+      ms: "1.0s",
     },
     {
       name: "web-design-mokena renders and points at the service pages",
@@ -525,15 +525,15 @@ export const testRun = {
     },
     {
       name: "web-design-new-lenox renders and points at the service pages",
-      ms: "1.7s",
+      ms: "746ms",
     },
     {
       name: "web-design-frankfort renders and points at the service pages",
-      ms: "870ms",
+      ms: "615ms",
     },
     {
       name: "web-design-orland-park renders and points at the service pages",
-      ms: "770ms",
+      ms: "555ms",
     },
     {
       name: "web-design-tinley-park renders and points at the service pages",
@@ -545,18 +545,18 @@ export const testRun = {
     },
     {
       name: "web-design-homer-glen renders and points at the service pages",
-      ms: "769ms",
+      ms: "523ms",
     },
     {
       name: "the dynamic segment does not swallow the rest of the site",
       ms: "1.7s",
     },
-    { name: "a town we do not serve is a 404, not an empty page", ms: "619ms" },
+    { name: "a town we do not serve is a 404, not an empty page", ms: "374ms" },
     { name: "no two town pages say the same thing", ms: "24ms" },
     { name: "every town names all of its neighbours", ms: "9ms" },
     {
       name: "towns link to each other, and only where there is somewhere to go",
-      ms: "1.2s",
+      ms: "689ms",
     },
     {
       name: "a town page says where it works and invents no reviews",
@@ -570,7 +570,7 @@ export const testRun = {
     { name: "the numbering runs straight through both groups", ms: "553ms" },
     {
       name: "Brightwell shows both halves with their numbers, and is not for sale",
-      ms: "1.2s",
+      ms: "666ms",
     },
     {
       name: "the badges match what is actually for sale, and the offer says how to get the price",
@@ -587,7 +587,7 @@ export const testRun = {
     },
     {
       name: "a case study names its project and still sends you to the live site",
-      ms: "431ms",
+      ms: "796ms",
     },
     { name: "both groups render, each with its own heading", ms: "523ms" },
     {
@@ -759,7 +759,7 @@ export const pathContent: Record<PathId, PathPage> = {
       },
       {
         q: "What stack do you work in?",
-        a: "TypeScript and JavaScript across React, Next.js and Angular on the front end; Node and Express or Java and Spring Boot on the back; SQL and MongoDB for data. Playwright and Cypress for end-to-end coverage, Vitest, Jest and React Testing Library for unit tests, JUnit and Rest Assured on the Java side. Deployed on AWS, Google Cloud or Pivotal Cloud Foundry, with Docker, Kubernetes and Jenkins or GitHub Actions behind it. Nine years of it, including for a Fortune 5 company - not a design studio subcontracting the hard part.",
+        a: "TypeScript and JavaScript across React, Next.js and Angular on the front end; Node and Express or Java and Spring Boot on the back; SQL and MongoDB for data. Playwright and Cypress for end-to-end coverage, Vitest, Jest and React Testing Library for unit tests, JUnit and Rest Assured on the Java side. Deployed on AWS, Google Cloud or Pivotal Cloud Foundry, with Docker, Kubernetes and Jenkins or GitHub Actions behind it. Ten years of it, including for a Fortune 5 company - not a design studio subcontracting the hard part.",
       },
       {
         q: "What does automation actually cover?",
@@ -895,10 +895,10 @@ export const pricingFaqs = [
 export const about = {
   metaTitle: "About",
   metaDescription:
-    "Close to twenty years in technology, the last nine building full-stack software for enterprise clients including a Fortune 5 company. Now building websites and applications for businesses in Mokena, across Chicagoland, and anywhere else with a browser.",
+    "Close to twenty years in technology, the last ten building full-stack software for enterprise clients including a Fortune 5 company. Now building websites and applications for businesses in Mokena, across Chicagoland, and anywhere else with a browser.",
   heroTitle: "An engineer who cares what it looks like.",
   heroLede:
-    "Close to twenty years in technology. The last nine building full-stack software for large American companies, including a Fortune 5. Based in Illinois, working across Chicagoland - and anywhere else with a browser.",
+    "Close to twenty years in technology. The last ten building full-stack software for large American companies, including a Fortune 5. Based in Illinois, working across Chicagoland - and anywhere else with a browser.",
   /**
    * Three paragraphs, not five. The cut version ran to 293 words and the
    * `highlights` list directly beneath it already named the capabilities the
