@@ -342,6 +342,7 @@ export const testRun = {
     },
     { name: "a linked row is not hidden under the sticky header", ms: "497ms" },
     { name: "arriving cold on a fragment marks the row too", ms: "790ms" },
+    { name: "the about page shows who you will be talking to", ms: "2.3s" },
     { name: "the row you clicked is the row that gets marked", ms: "1.4s" },
     { name: "a service row links to the page that describes it", ms: "2.1s" },
     { name: "a row with no page of its own is not a link", ms: "449ms" },
@@ -889,10 +890,22 @@ export const pricingFaqs = [
 ];
 
 /**
- * About page copy. No portrait by choice - the experience carries the page,
- * and a photograph can be added later without the layout changing.
+ * About page copy.
  */
 export const about = {
+  /**
+   * The face beside the bio. A tagline, so it may keep its contraction. The
+   * joke leans on the name: the claim is made for the work, not the founder.
+   */
+  portrait: {
+    src: "/about/raf.webp",
+    width: 1024,
+    height: 1280,
+    alt: "Raf, founder of Good Looking Digital, in a grey suit, smiling with his arms crossed",
+    greeting: "Hi, I'm Raf.",
+    tagline: "The good-looking part is the websites.",
+    role: "Founder, Good Looking Digital",
+  },
   metaTitle: "About",
   metaDescription:
     "Close to twenty years in technology, the last ten building full-stack software for enterprise clients including a Fortune 5 company. Now building websites and applications for businesses in Mokena, across Chicagoland, and anywhere else with a browser.",

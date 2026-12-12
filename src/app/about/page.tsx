@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
-import { BrandMark } from "@/components/BrandMark";
 import { Container, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -47,15 +47,41 @@ export default function AboutPage() {
         </section>
 
         {/* ---------- the bio ----------
-            No portrait by choice. The experience carries the page, so the copy
-            gets a proper reading measure rather than being squeezed beside an
-            image slot that is not there. */}
+            The portrait sits where the brand mark used to, so the copy keeps
+            its reading measure. The split rule over it is the brand's own
+            two colours, the same one the social posts carry. */}
         <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
           <Container>
             <div className="grid gap-[clamp(1.75rem,1rem+3vw,4rem)] lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
               <Reveal>
-                <BrandMark tone="two" className="w-full max-w-[15rem]" />
-                <p className="label text-muted mt-4">Good Looking Digital</p>
+                <figure className="max-w-[18rem]">
+                  <div className="border-rule overflow-hidden border">
+                    <div aria-hidden="true" className="flex h-1.5">
+                      <span className="bg-grow flex-1" />
+                      <span className="bg-platform flex-1" />
+                    </div>
+                    <Image
+                      src={about.portrait.src}
+                      width={about.portrait.width}
+                      height={about.portrait.height}
+                      alt={about.portrait.alt}
+                      sizes="(min-width: 1024px) 18rem, (min-width: 640px) 18rem, 80vw"
+                      priority
+                      className="block h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="mt-5">
+                    <p className="font-display text-ink text-2xl leading-tight font-semibold">
+                      {about.portrait.greeting}
+                    </p>
+                    <p className="text-ink-2 mt-1 text-lg leading-snug">
+                      {about.portrait.tagline}
+                    </p>
+                    <p className="label text-muted mt-3">
+                      {about.portrait.role}
+                    </p>
+                  </figcaption>
+                </figure>
               </Reveal>
 
               <Reveal delay={90}>
