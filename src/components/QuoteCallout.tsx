@@ -1,7 +1,24 @@
 import Link from "next/link";
 
+import { localizedHref, type Locale } from "@/lib/i18n";
+import { quotePl } from "@/lib/pl";
 import { QUOTE_PROMISE, QUOTE_TERMS, quoteHref, SMALL_JOBS } from "@/lib/quote";
 import { site } from "@/lib/site";
+
+const words = {
+  en: {
+    body: `${SMALL_JOBS} ${QUOTE_PROMISE}`,
+    terms: QUOTE_TERMS,
+    cta: "Get your fixed quote →",
+    call: "Or call",
+  },
+  pl: {
+    body: `${quotePl.smallJobs} ${quotePl.promise}`,
+    terms: quotePl.terms,
+    cta: "Poproś o stałą wycenę →",
+    call: "Albo zadzwoń",
+  },
+};
 
 /**
  * Where a price list used to be: says small jobs are welcome, promises a fixed
@@ -17,6 +34,7 @@ export function QuoteCallout({
   body,
   service,
   className = "",
+  locale = "en",
 }: {
   tone?: "grow" | "platform";
   heading: string;
@@ -25,7 +43,9 @@ export function QuoteCallout({
   /** Pre-fills the form with this service. */
   service?: string;
   className?: string;
+  locale?: Locale;
 }) {
+  const w = words[locale];
   const isGrow = tone === "grow";
   return (
     <div
@@ -35,13 +55,11 @@ export function QuoteCallout({
     >
       <div>
         <h3 className="max-w-[24ch] text-2xl">{heading}</h3>
-        <p className="text-ink-2 mt-3 max-w-[52ch]">
-          {body ?? `${SMALL_JOBS} ${QUOTE_PROMISE}`}
-        </p>
+        <p className="text-ink-2 mt-3 max-w-[52ch]">{body ?? w.body}</p>
         <p
           className={`label mt-4 flex flex-wrap gap-x-3 gap-y-1 ${isGrow ? "text-grow" : "text-platform"}`}
         >
-          {QUOTE_TERMS.map((term, i) => (
+          {w.terms.map((term, i) => (
             <span key={term}>
               {i > 0 && (
                 <span aria-hidden="true" className="text-muted mr-3">
@@ -55,18 +73,18 @@ export function QuoteCallout({
       </div>
       <div className="flex flex-wrap gap-3 md:flex-col md:items-stretch">
         <Link
-          href={quoteHref(service)}
+          href={localizedHref(quoteHref(service), locale)}
           className={`px-6 py-3.5 text-center text-sm font-bold whitespace-nowrap transition-opacity duration-200 hover:opacity-90 ${
             isGrow ? "bg-grow text-grow-ink" : "bg-platform text-platform-ink"
           }`}
         >
-          Get your fixed quote →
+          {w.cta}
         </Link>
         <a
           href={site.phoneHref}
           className="border-rule-strong text-ink hover:border-ink border px-6 py-3.5 text-center text-sm font-semibold whitespace-nowrap transition-colors duration-200"
         >
-          Or call {site.phone}
+          {w.call} {site.phone}
         </a>
       </div>
     </div>

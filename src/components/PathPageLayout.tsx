@@ -6,6 +6,9 @@ import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { QuoteCallout } from "@/components/QuoteCallout";
+import { localizedHref, type Locale } from "@/lib/i18n";
+import { pathsPl, quotePl, servicePl } from "@/lib/pl";
+import { pathContentPl, pathLayoutWords } from "@/lib/pl-paths";
 import { INCLUDED_LABEL, quoteHref } from "@/lib/quote";
 import { serviceForRow, serviceHrefForRow } from "@/lib/services";
 import {
@@ -17,19 +20,30 @@ import {
 } from "@/lib/site";
 
 /**
- * Shared skeleton for /grow and /platform. Both buyers get the same structure -
+ * Shared skeleton for /grow and /platform, in either language. Both buyers get the same structure -
  * offer, services, process, differentiator, questions, call to action - but the
  * accent colour, copy and voice differ, which is the whole point of the split.
+ *
+ * The service rows are always walked in English, because the row's id, its
+ * service page and its quote link are all built from the English name. Only
+ * the name a reader sees is swapped for the Polish one.
  */
 export function PathPageLayout({
   pathId,
+  locale = "en",
   children,
 }: {
   pathId: PathId;
+  locale?: Locale;
   children?: React.ReactNode;
 }) {
+  const pl = locale === "pl";
   const path = paths.find((p) => p.id === pathId)!;
-  const content = pathContent[pathId];
+  const eyebrow = (pl ? pathsPl : paths).find((p) => p.id === pathId)!.eyebrow;
+  const content = pl ? pathContentPl[pathId] : pathContent[pathId];
+  const w = pathLayoutWords[locale];
+  const href = (to: string) => localizedHref(to, locale);
+  const shownName = (name: string) => (pl ? servicePl(name).name : name);
   const isGrow = pathId === "grow";
 
   const accentText = isGrow ? "text-grow" : "text-platform";
@@ -57,7 +71,7 @@ export function PathPageLayout({
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader locale={locale} />
       <AnchorHighlight />
 
       <main>
@@ -72,7 +86,7 @@ export function PathPageLayout({
               }`}
               style={{ "--delay": "0ms" } as React.CSSProperties}
             >
-              {path.eyebrow}
+              {eyebrow}
             </p>
 
             <h1
@@ -94,7 +108,7 @@ export function PathPageLayout({
               style={{ "--delay": "240ms" } as React.CSSProperties}
             >
               <Link
-                href="/contact"
+                href={href("/contact")}
                 className={`px-6 py-3.5 text-sm font-bold transition-opacity duration-200 hover:opacity-90 ${accentBg}`}
               >
                 {content.ctaLabel} →
@@ -103,15 +117,13 @@ export function PathPageLayout({
                 href={site.phoneHref}
                 className="border-rule-strong text-ink hover:border-ink border px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-colors duration-200"
               >
-                Call {site.phone}
+                {w.call} {site.phone}
               </a>
               <Link
-                href={isGrow ? "/platform" : "/grow"}
+                href={href(isGrow ? "/platform" : "/grow")}
                 className="text-muted hover:text-ink self-center text-sm transition-colors duration-200"
               >
-                {isGrow
-                  ? "I need software instead"
-                  : "I need a website instead"}
+                {w.switchTo[pathId]}
               </Link>
             </div>
           </Container>
@@ -121,17 +133,11 @@ export function PathPageLayout({
         <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
           <Container>
             <Reveal>
-              <Eyebrow tone={pathId}>What you get</Eyebrow>
+              <Eyebrow tone={pathId}>{w.getEyebrow}</Eyebrow>
               <h2 className="mt-3 max-w-[20ch] text-3xl">
-                {isGrow
-                  ? "Everything that makes people call you"
-                  : "What we build"}
+                {w.getTitle[pathId]}
               </h2>
-              <p className="text-ink-2 measure mt-4">
-                Take one piece or all of it: nothing here is a package you have
-                to take whole. Every one is built for your business rather than
-                fitted from a template, so each gets its own fixed quote.
-              </p>
+              <p className="text-ink-2 measure mt-4">{w.getBody}</p>
             </Reveal>
 
             <div className="mt-10">
@@ -154,27 +160,27 @@ export function PathPageLayout({
                         than pointing at the row they already are. */}
                     {serviceForRow(pathId, service.name) ? (
                       <Link
-                        href={serviceHrefForRow(pathId, service.name)}
+                        href={href(serviceHrefForRow(pathId, service.name))}
                         className={`text-lg font-semibold tracking-tight underline decoration-[var(--rule-strong)] decoration-1 underline-offset-4 transition-colors duration-200 ${accentText} hover:decoration-current`}
                       >
-                        {service.name}
+                        {shownName(service.name)}
                       </Link>
                     ) : (
                       <span className="text-lg font-semibold tracking-tight">
-                        {service.name}
+                        {shownName(service.name)}
                       </span>
                     )}
                     {service.includedWith ? (
                       <span className="label text-muted whitespace-nowrap">
-                        {INCLUDED_LABEL}
+                        {pl ? quotePl.included : INCLUDED_LABEL}
                       </span>
                     ) : (
                       <Link
-                        href={quoteHref(service.name)}
+                        href={href(quoteHref(service.name))}
                         className={`label whitespace-nowrap transition-opacity duration-200 hover:opacity-75 ${accentText}`}
-                        aria-label={`Get a quote for ${service.name}`}
+                        aria-label={w.quoteFor(shownName(service.name))}
                       >
-                        Get a quote →
+                        {w.quote}
                       </Link>
                     )}
                   </div>
@@ -185,12 +191,9 @@ export function PathPageLayout({
             <Reveal>
               <QuoteCallout
                 tone={pathId}
+                locale={locale}
                 className="mt-10 max-w-[46rem]"
-                heading={
-                  isGrow
-                    ? "What would yours cost? Ask. It takes a minute."
-                    : "Every platform is different. So is every quote."
-                }
+                heading={w.calloutHeading[pathId]}
               />
             </Reveal>
           </Container>
@@ -230,10 +233,10 @@ export function PathPageLayout({
                     one click away rather than into the skim. */}
                 {content.featureHref && (
                   <Link
-                    href={content.featureHref}
+                    href={href(content.featureHref)}
                     className={`${accentText} mt-5 inline-block text-sm font-semibold transition-opacity duration-200 hover:opacity-80`}
                   >
-                    How this works, in full →
+                    {w.inFull}
                   </Link>
                 )}
               </Reveal>
@@ -247,9 +250,7 @@ export function PathPageLayout({
             <Reveal>
               <Eyebrow tone={pathId}>{content.processTitle}</Eyebrow>
               <h2 className="mt-3 max-w-[20ch] text-3xl">
-                {isGrow
-                  ? "Four steps, and you know where you are in all of them"
-                  : "Four steps, priced so you can stop after any of them"}
+                {w.processTitle[pathId]}
               </h2>
             </Reveal>
 
@@ -278,10 +279,8 @@ export function PathPageLayout({
         <section className="border-rule border-t py-[clamp(2.75rem,2rem+3vw,4.5rem)]">
           <Container>
             <Reveal>
-              <Eyebrow tone={pathId}>Questions people actually ask</Eyebrow>
-              <h2 className="mt-3 max-w-[20ch] text-3xl">
-                The awkward ones, answered up front
-              </h2>
+              <Eyebrow tone={pathId}>{w.faqEyebrow}</Eyebrow>
+              <h2 className="mt-3 max-w-[20ch] text-3xl">{w.faqTitle}</h2>
             </Reveal>
 
             <dl className="mt-10 max-w-[52rem]">
@@ -315,7 +314,7 @@ export function PathPageLayout({
                   </p>
                 </div>
                 <Link
-                  href="/contact"
+                  href={href("/contact")}
                   className={`px-7 py-4 text-sm font-bold whitespace-nowrap transition-opacity duration-200 hover:opacity-90 ${accentBg}`}
                 >
                   {content.ctaLabel} →
@@ -326,7 +325,7 @@ export function PathPageLayout({
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter locale={locale} />
     </>
   );
 }

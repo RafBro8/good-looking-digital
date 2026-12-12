@@ -166,7 +166,7 @@ test("a phone menu that does not fit puts the rest under More", async ({
     "Rozwój",
     "Platformy",
     "Realizacje",
-    "Cennik",
+    "Wycena",
     "O nas",
   ]) {
     await expect(

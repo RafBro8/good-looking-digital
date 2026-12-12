@@ -30,7 +30,7 @@ const nav = [
   { label: { en: "Grow", pl: "Rozwój" }, href: "/grow" },
   { label: { en: "Platform", pl: "Platformy" }, href: "/platform" },
   { label: { en: "Showcase", pl: "Realizacje" }, href: "/work" },
-  { label: { en: "Pricing", pl: "Cennik" }, href: "/pricing" },
+  { label: { en: "Pricing", pl: "Wycena" }, href: "/pricing" },
   { label: { en: "About", pl: "O nas" }, href: "/about" },
 ];
 

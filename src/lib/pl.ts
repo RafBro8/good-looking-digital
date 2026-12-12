@@ -259,6 +259,14 @@ const projectCopy: Record<string, Pick<WorkProject, "kind" | "hook">> = {
     kind: "Jakość danych",
     hook: "Na chwilę, gdy ktoś daje Ci plik CSV i przysięga, że jest czysty.",
   },
+  claritas: {
+    kind: "Testy automatyczne",
+    hook: "Testy end-to-end dla ludzi, którzy nie mieszkają w terminalu.",
+  },
+  "release-sentinel": {
+    kind: "Bramka jakości wydań",
+    hook: "Odpowiada na pytanie „czy możemy to wydać?” i pokazuje, jak do tego doszła.",
+  },
   // The four below appear on the town pages rather than the home page.
   "good-build": {
     kind: "Budownictwo mieszkaniowe",
@@ -282,3 +290,13 @@ const projectCopy: Record<string, Pick<WorkProject, "kind" | "hook">> = {
 export function projectPl(project: WorkProject): WorkProject {
   return { ...project, ...must(projectCopy, project.id, "project") };
 }
+
+/** quote.ts's words, in Polish. Same promise, same three terms. */
+export const quotePl = {
+  included: "W cenie strony internetowej",
+  smallJobs:
+    "Od prostej strony typu one-page po pełną platformę - każdą wycenę dopasowujemy do zlecenia.",
+  promise:
+    "Powiedz nam, czego potrzebujesz. W ciągu jednego dnia roboczego dostaniesz stałą wycenę, bez zobowiązań.",
+  terms: ["Stała cena", "W jeden dzień roboczy", "Bez zobowiązań"],
+};

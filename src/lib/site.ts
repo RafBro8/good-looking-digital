@@ -420,6 +420,15 @@ export const testRun = {
     },
     { name: "a Polish town page keeps the reader in Polish", ms: "1.0s" },
     { name: "no two Polish town pages say the same thing", ms: "18ms" },
+    {
+      name: "Grow, Platform, the showcase, pricing and about each have a Polish twin that points back",
+      ms: "3.2s",
+    },
+    { name: "every link in the Polish menu stays in Polish", ms: "624ms" },
+    {
+      name: "the Polish showcase opens the Polish case study, and Polish quote links still name the service",
+      ms: "3.2s",
+    },
     { name: "the row you clicked is the row that gets marked", ms: "1.4s" },
     { name: "a service row links to the page that describes it", ms: "2.1s" },
     { name: "a row with no page of its own is not a link", ms: "449ms" },
