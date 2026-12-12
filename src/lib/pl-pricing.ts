@@ -185,7 +185,7 @@ export const pricingWords = {
     heroEyebrow: "Stałe wyceny, a nie cennik",
     heroTitle: "Cena dla Twojej firmy, a nie pakiet z półki.",
     heroLede: `Każdą stronę i aplikację budujemy od zera dla konkretnej firmy, a nie wrzucamy do szablonu. Dlatego zamiast cennika dostajesz stałą cenę za swoje zlecenie. ${quotePl.smallJobs}`,
-    quoteCta: "Poproś o stałą wycenę →",
+    quoteCta: "Zapytaj o stałą wycenę →",
     call: "Zadzwoń",
     howEyebrow: "Jak to działa",
     howTitle: "Trzy rzeczy, które warto wiedzieć",
@@ -211,7 +211,7 @@ export const pricingWords = {
     ],
     includes: "Co obejmuje →",
     quote: "Wycena →",
-    quoteFor: (name: string) => `Poproś o wycenę: ${name}`,
+    quoteFor: (name: string) => `Zapytaj o wycenę: ${name}`,
     careEyebrow: "Opieka miesięczna",
     careTitle: "To, co sprawia, że strona działa po starcie",
     careBody:

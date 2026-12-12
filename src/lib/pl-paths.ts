@@ -184,7 +184,7 @@ export const pathLayoutWords = {
     getBody:
       "Weź jeden element albo wszystkie: nic tutaj nie jest pakietem, który trzeba brać w całości. Każdy budujemy pod Twoją firmę, a nie dopasowujemy z szablonu, więc każdy dostaje własną stałą wycenę.",
     quote: "Wycena →",
-    quoteFor: (name: string) => `Poproś o wycenę: ${name}`,
+    quoteFor: (name: string) => `Zapytaj o wycenę: ${name}`,
     calloutHeading: {
       grow: "Ile by to u Ciebie kosztowało? Zapytaj. To zajmie minutę.",
       platform: "Każda platforma jest inna. Każda wycena też.",

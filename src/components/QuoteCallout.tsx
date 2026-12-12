@@ -15,7 +15,7 @@ const words = {
   pl: {
     body: `${quotePl.smallJobs} ${quotePl.promise}`,
     terms: quotePl.terms,
-    cta: "Poproś o stałą wycenę →",
+    cta: "Zapytaj o stałą wycenę →",
     call: "Albo zadzwoń",
   },
 };

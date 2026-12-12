@@ -135,12 +135,12 @@ test("the Polish showcase opens the Polish case study, and Polish quote links st
   await page.goto("/pl/wycena");
   await expect(
     page.locator("main").getByRole("link", {
-      name: "Poproś o wycenę: Logo i identyfikacja marki",
+      name: "Zapytaj o wycenę: Logo i identyfikacja marki",
     }),
   ).toHaveCount(0);
   await expect(
     page.locator("main").getByRole("link", {
-      name: "Poproś o wycenę: Profile firmy w internecie",
+      name: "Zapytaj o wycenę: Profile firmy w internecie",
     }),
   ).toHaveAttribute("href", /service=business-listings-setup/);
 });
@@ -191,7 +191,7 @@ test("a Polish town page keeps the reader in Polish", async ({ page }) => {
   // The quote link still names the service, so the form opens on it.
   await page.goto(polishServicePath("lead-capture"));
   await expect(
-    page.locator("main").getByRole("link", { name: /Poproś o stałą wycenę/ }),
+    page.locator("main").getByRole("link", { name: /Zapytaj o stałą wycenę/ }),
   ).toHaveAttribute("href", /service=lead-capture/);
 });
 
