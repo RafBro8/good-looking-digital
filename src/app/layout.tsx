@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Fraunces, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { HtmlLang } from "@/components/HtmlLang";
 import { RememberArrival } from "@/components/RememberArrival";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -87,6 +88,7 @@ export default function RootLayout({
       className={`${fraunces.variable} ${archivo.variable} ${jetbrains.variable}`}
     >
       <body>
+        <HtmlLang />
         <Script
           id="gld-boot"
           strategy="beforeInteractive"

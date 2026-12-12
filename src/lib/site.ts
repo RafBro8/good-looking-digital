@@ -410,6 +410,16 @@ export const testRun = {
       name: "a phone menu that does not fit puts the rest under More",
       ms: "1.0s",
     },
+    {
+      name: "every service and town page has a Polish twin, and each points at the other",
+      ms: "8.7s",
+    },
+    {
+      name: "the switch on a service page goes to the same service in Polish",
+      ms: "2.3s",
+    },
+    { name: "a Polish town page keeps the reader in Polish", ms: "1.0s" },
+    { name: "no two Polish town pages say the same thing", ms: "18ms" },
     { name: "the row you clicked is the row that gets marked", ms: "1.4s" },
     { name: "a service row links to the page that describes it", ms: "2.1s" },
     { name: "a row with no page of its own is not a link", ms: "449ms" },

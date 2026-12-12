@@ -25,6 +25,8 @@
  * kept in localStorage, like the theme, and is never sent to us.
  */
 
+import { PL_SERVICES_BASE, servicePlSlugs, townPlSlugs } from "@/lib/pl-slugs";
+
 export type Locale = "en" | "pl";
 
 /** localStorage key for the language a visitor chose with the switch. */
@@ -33,6 +35,15 @@ export const LANG_STORAGE_KEY = "gld-lang";
 /** English path -> Polish path, for every page that has been translated. */
 export const polishPaths: Readonly<Record<string, string>> = {
   "/": "/pl",
+  ...Object.fromEntries(
+    Object.entries(servicePlSlugs).map(([en, pl]) => [
+      `/services/${en}`,
+      `${PL_SERVICES_BASE}/${pl}`,
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(townPlSlugs).map(([en, pl]) => [`/${en}`, `/pl/${pl}`]),
+  ),
 };
 
 const englishPaths: Readonly<Record<string, string>> = Object.fromEntries(
@@ -50,16 +61,18 @@ export function englishPathFor(polishPath: string): string | undefined {
 }
 
 /**
- * Where an in-site link should point on a page in this language. Fragments
- * survive the trip: `/grow#lead-capture` becomes the Polish page with the
- * same fragment once /grow has a twin, and stays English until then.
+ * Where an in-site link should point on a page in this language. A query and
+ * a fragment survive the trip: `/grow#lead-capture` becomes the Polish page
+ * with the same fragment once /grow has a twin, and stays English until then,
+ * and a quote link keeps the service it names.
  */
 export function localizedHref(href: string, locale: Locale): string {
   if (locale === "en") return href;
-  const [path, fragment] = href.split("#");
+  const match = /^([^?#]*)([?#].*)?$/.exec(href);
+  const path = match?.[1] ?? href;
+  const rest = match?.[2] ?? "";
   const polish = polishPathFor(path);
-  if (!polish) return href;
-  return fragment ? `${polish}#${fragment}` : polish;
+  return polish ? polish + rest : href;
 }
 
 /**
