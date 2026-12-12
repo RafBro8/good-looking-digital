@@ -51,6 +51,7 @@ export const pagePlPaths: Readonly<Record<string, string>> = {
   "/work": "/pl/realizacje",
   "/pricing": "/pl/wycena",
   "/about": "/pl/o-nas",
+  "/contact": "/pl/kontakt",
 };
 
 /** Where the Polish showcase lives; case studies sit under it. */

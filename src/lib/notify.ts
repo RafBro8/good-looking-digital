@@ -1,3 +1,4 @@
+import { confirmationWords } from "@/lib/pl-contact";
 import { site } from "@/lib/site";
 import type { StoredLead } from "@/lib/leads";
 import type { StoredConsent } from "@/lib/consent";
@@ -279,6 +280,10 @@ export async function notifyOwner(lead: StoredLead): Promise<boolean> {
     `Path:      ${lead.path}`,
     lead.budget ? `Budget:    ${lead.budget}` : null,
     lead.source ? `Source:    ${lead.source}` : null,
+    // Sent from a Polish page: they will expect the reply in Polish.
+    lead.locale === "pl"
+      ? "Language:  Polish (sent from the Polish site)"
+      : null,
     // What they say, next to what the page recorded. The two disagreeing is
     // informative rather than a problem: somebody who saw the truck and
     // searched a week later arrives via Google and says so themselves.
@@ -347,21 +352,18 @@ export function greetingName(name: string): string | null {
  * and a sending reputation that pays for it.
  */
 export async function confirmToSender(lead: StoredLead): Promise<boolean> {
-  const first = greetingName(lead.name);
+  const words = confirmationWords[lead.locale === "pl" ? "pl" : "en"];
   const text = [
-    first ? `Hi ${first},` : "Hi there,",
+    words.hi(greetingName(lead.name)),
     "",
-    "Thanks for getting in touch - your message reached us and it is not sitting in a queue somewhere.",
-    "",
-    "You will get a real reply from a person, usually within one business day. If it is urgent, just reply to this email and it comes straight back to us.",
-    "",
+    ...words.lines.flatMap((line) => [line, ""]),
     "- Good Looking Digital",
-    site.url,
+    lead.locale === "pl" ? `${site.url}/pl` : site.url,
   ].join("\n");
 
   return send({
     to: lead.email,
-    subject: "We got your message - Good Looking Digital",
+    subject: words.subject,
     text,
   });
 }

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { polishPathFor } from "@/lib/i18n";
 import { aboutPl } from "@/lib/pl-about";
+import { contactWords, formWords, notFoundWords } from "@/lib/pl-contact";
 import { pathContentPl } from "@/lib/pl-paths";
 import { pricingWords } from "@/lib/pl-pricing";
 import { polishServicePath, servicePlFor } from "@/lib/pl-services";
@@ -12,9 +13,12 @@ import { site } from "@/lib/site";
 import { towns } from "@/lib/towns";
 import { caseStudyProjects } from "@/lib/work";
 
+import { uniqueEmail, withDb } from "./support/db";
+
 /**
  * The Polish pages beyond the home page: services and towns (stage 2), and
- * Grow, Platform, the showcase, its case studies, pricing and about (stage 3).
+ * Grow, Platform, the showcase, its case studies, pricing and about (stage 3),
+ * and the contact page, its quote form and the 404 page (stage 4a).
  *
  * Each English page has a Polish twin at a Polish address, and the two have
  * to find each other: through the switch for a visitor, and through hreflang
@@ -60,20 +64,21 @@ test("every service and town page has a Polish twin, and each points at the othe
   }
 });
 
-/** The stage 3 pages, each with the heading its Polish twin should show. */
+/** The stage 3 and 4a pages, each with the heading its Polish twin should show. */
 const singlePages = [
   { english: "/grow", heading: pathContentPl.grow.heroTitle },
   { english: "/platform", heading: pathContentPl.platform.heroTitle },
   { english: "/work", heading: workMetaPl.title },
   { english: "/pricing", heading: pricingWords.pl.heroTitle },
   { english: "/about", heading: aboutPl.heroTitle },
+  { english: "/contact", heading: contactWords.pl.title },
   ...caseStudyProjects.map((project) => ({
     english: `/work/${project.caseStudy.slug}`,
     heading: workProjectPl(project).caseStudy!.title,
   })),
 ];
 
-test("Grow, Platform, the showcase, pricing and about each have a Polish twin that points back", async ({
+test("Grow, Platform, the showcase, pricing, about and contact each have a Polish twin that points back", async ({
   page,
 }) => {
   for (const { english, heading } of singlePages) {
@@ -231,5 +236,71 @@ test("no two Polish town pages say the same thing", () => {
         `${a.name} and ${b.name} share too much Polish phrasing`,
       ).toBeLessThan(0.1);
     }
+  }
+});
+
+test("the Polish quote form answers in Polish, and the enquiry arrives marked Polish", async ({
+  page,
+}) => {
+  // Same bucket as the lead-capture specs: five submissions an hour per
+  // client, so it is emptied first rather than shared by luck.
+  await withDb((db) => db.collection("rate_limits").deleteMany({}));
+  const w = formWords.pl;
+  const email = uniqueEmail("polish");
+
+  await page.goto("/pl/kontakt?service=hosting-and-care#quote");
+  await expect(page.getByText(w.quoteForBody)).toBeVisible();
+  const message = page.locator("#message");
+  await expect(message).toHaveValue(w.prefill("Hosting i opieka"));
+
+  await page.locator("#name").fill("Anna Wiśniewska");
+  await page.locator("#email").fill("nie-adres");
+  await message.fill(
+    `${w.prefill("Hosting i opieka")}Mamy salon w Mokenie i stronę, której nikt nie aktualizuje.`,
+  );
+  await page.getByRole("button", { name: w.send }).click();
+  await expect(page.getByRole("alert").first()).toHaveText(
+    "To nie wygląda na adres e-mail.",
+  );
+
+  await page.locator("#email").fill(email);
+  await page.getByRole("button", { name: w.send }).click();
+  await expect(page.getByRole("status")).toContainText(w.sentTitle, {
+    timeout: 20_000,
+  });
+  // The whole thank-you, read as a sentence: Polish puts a comma before "a".
+  await expect(page.getByRole("status")).toContainText(w.sentSaved);
+  await expect(page.getByRole("status")).toContainText(
+    `${w.wantInWriting} ${w.emailWord} ${site.email}, ${w.samePlace}`,
+  );
+
+  // The owner reads the stored lead: values stay English so they sort and
+  // filter the same as every other lead, and the language says how to reply.
+  const stored = await withDb((db) =>
+    db.collection("leads").findOne({ email }),
+  );
+  expect(stored?.locale).toBe("pl");
+  expect(stored?.path).toBe("grow");
+  expect(stored?.message).toMatch(/^Proszę o wycenę: Hosting i opieka\./);
+});
+
+test("an address that does not exist gets the not-found page in its own language", async ({
+  page,
+}) => {
+  for (const [address, locale] of [
+    ["/pl/nie-ma-takiej-strony", "pl"],
+    ["/pl/realizacje/nie-ma", "pl"],
+    ["/no-such-page", "en"],
+  ] as const) {
+    const response = await page.goto(address);
+    expect(response?.status(), address).toBe(404);
+    await expect(page.locator("html"), address).toHaveAttribute("lang", locale);
+    await expect(page.locator("h1"), address).toHaveText(
+      notFoundWords[locale].title,
+    );
+    await expect(
+      page.getByRole("link", { name: notFoundWords[locale].home }),
+      address,
+    ).toHaveAttribute("href", locale === "pl" ? "/pl" : "/");
   }
 });

@@ -6,6 +6,8 @@
  * validation is a courtesy; the server copy is the one that matters.
  */
 
+import { leadMessages } from "@/lib/pl-contact";
+
 export const PATH_OPTIONS = ["grow", "platform", "not sure"] as const;
 export type LeadPath = (typeof PATH_OPTIONS)[number];
 
@@ -58,6 +60,17 @@ export interface LeadInput {
   heardFrom?: LeadHeardFrom;
   /** Their own words, and only meaningful when heardFrom is "Other". */
   heardFromOther?: string;
+  /**
+   * The language of the page the form was sent from. Decides the language of
+   * the error messages and of the confirmation email, and tells the owner to
+   * reply in Polish. Anything other than "pl" means English.
+   */
+  locale?: "en" | "pl";
+}
+
+/** The language a lead is handled in: Polish only when it says so. */
+export function leadLocale(input: { locale?: unknown }): "en" | "pl" {
+  return input.locale === "pl" ? "pl" : "en";
 }
 
 export type FieldErrors = Partial<Record<keyof LeadInput, string>>;
@@ -92,32 +105,29 @@ export function looksLikeEmail(value: string): boolean {
 
 export function validateLead(input: Partial<LeadInput>): FieldErrors {
   const errors: FieldErrors = {};
+  const say = leadMessages[leadLocale(input)];
 
   const name = (input.name ?? "").trim();
-  if (!name) errors.name = "Please tell us your name.";
-  else if (name.length > MAX.name) errors.name = "That name is too long.";
+  if (!name) errors.name = say.nameMissing;
+  else if (name.length > MAX.name) errors.name = say.nameLong;
 
   const email = (input.email ?? "").trim();
-  if (!email) errors.email = "We need an email address to reply to.";
-  else if (!looksLikeEmail(email))
-    errors.email = "That does not look like an email address.";
+  if (!email) errors.email = say.emailMissing;
+  else if (!looksLikeEmail(email)) errors.email = say.emailBad;
 
   const phone = (input.phone ?? "").trim();
-  if (phone.length > MAX.phone) errors.phone = "That phone number is too long.";
+  if (phone.length > MAX.phone) errors.phone = say.phoneLong;
 
   const business = (input.business ?? "").trim();
-  if (business.length > MAX.business)
-    errors.business = "That business name is too long.";
+  if (business.length > MAX.business) errors.business = say.businessLong;
 
   const message = (input.message ?? "").trim();
-  if (!message) errors.message = "Tell us a little about the project.";
-  else if (message.length < 10)
-    errors.message = "A sentence or two would help - what needs doing?";
-  else if (message.length > MAX.message)
-    errors.message = "That is longer than we can accept. Trim it a little.";
+  if (!message) errors.message = say.messageMissing;
+  else if (message.length < 10) errors.message = say.messageShort;
+  else if (message.length > MAX.message) errors.message = say.messageLong;
 
   if (input.path && !PATH_OPTIONS.includes(input.path))
-    errors.path = "Pick one of the options.";
+    errors.path = say.pickOne;
 
   /**
    * Note what is deliberately absent: choosing "Other" and typing nothing is
@@ -126,11 +136,11 @@ export function validateLead(input: Partial<LeadInput>): FieldErrors {
    * detail still says "none of the channels I know about", which is useful.
    */
   if (input.heardFrom && !HEARD_FROM_OPTIONS.includes(input.heardFrom))
-    errors.heardFrom = "Pick one of the options.";
+    errors.heardFrom = say.pickOne;
 
   const heardFromOther = (input.heardFromOther ?? "").trim();
   if (heardFromOther.length > MAX.heardFromOther)
-    errors.heardFromOther = "Keep that one short.";
+    errors.heardFromOther = say.keepShort;
 
   return errors;
 }
@@ -184,5 +194,7 @@ export function normalizeLead(
       input.heardFrom === "Other"
         ? clamp(input.heardFromOther, MAX.heardFromOther)
         : undefined,
+    // Absent for English, like every other field nobody set.
+    locale: leadLocale(input) === "pl" ? "pl" : undefined,
   };
 }

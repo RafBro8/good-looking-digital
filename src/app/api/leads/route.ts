@@ -3,12 +3,14 @@ import { NextResponse } from "next/server";
 import { ensureIndexes, getDb, isDatabaseConfigured } from "@/lib/db";
 import {
   hasErrors,
+  leadLocale,
   looksLikeSpam,
   normalizeLead,
   validateLead,
   type LeadInput,
   type StoredLead,
 } from "@/lib/leads";
+import { leadMessages } from "@/lib/pl-contact";
 import { overRateLimit } from "@/lib/rate-limit";
 import {
   confirmToSender,
@@ -39,7 +41,7 @@ export async function POST(request: Request) {
     body = await request.json();
   } catch {
     return NextResponse.json(
-      { ok: false, message: "That request could not be read." },
+      { ok: false, message: leadMessages.en.unreadable },
       { status: 400 },
     );
   }
@@ -50,6 +52,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  const say = leadMessages[leadLocale(body)];
   const errors = validateLead(body);
   if (hasErrors(errors)) {
     return NextResponse.json({ ok: false, errors }, { status: 422 });
@@ -60,8 +63,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message:
-          "We could not save your message just now. Please email us directly and it will reach us.",
+        message: say.notSaved,
       },
       { status: 503 },
     );
@@ -71,8 +73,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message:
-          "That is a few messages in a short time. Give it an hour, or email us directly.",
+        message: say.tooMany,
       },
       { status: 429 },
     );
@@ -92,8 +93,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message:
-          "We could not save your message just now. Please email us directly and it will reach us.",
+        message: say.notSaved,
       },
       { status: 503 },
     );
