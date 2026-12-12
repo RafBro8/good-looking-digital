@@ -2,9 +2,36 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui";
 import { SocialLinks } from "@/components/SocialLinks";
+import { localizedHref, type Locale } from "@/lib/i18n";
+import { servicePl, sitePl } from "@/lib/pl";
 import { serviceHrefForRow } from "@/lib/services";
 import { townHref } from "@/lib/towns";
 import { paths, serviceArea, site } from "@/lib/site";
+
+const words = {
+  en: {
+    grow: "Grow",
+    platform: "Platform",
+    serving: "Serving",
+    pricing: "Pricing",
+    about: "About",
+    sign: "Sign a document",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+    builtHere: "Built and tested in-house",
+  },
+  pl: {
+    grow: "Rozwój",
+    platform: "Platformy",
+    serving: "Obsługujemy",
+    pricing: "Cennik",
+    about: "O nas",
+    sign: "Podpisz dokument",
+    privacy: "Polityka prywatności",
+    terms: "Regulamin",
+    builtHere: "Zbudowane i przetestowane u nas",
+  },
+} as const;
 
 /**
  * Both service columns come from paths[] rather than from a hand-written list
@@ -20,25 +47,34 @@ import { paths, serviceArea, site } from "@/lib/site";
  * falls back to the row only for the two services that deliberately have no
  * page of their own.
  */
-function ServiceColumn({ pathId }: { pathId: "grow" | "platform" }) {
+function ServiceColumn({
+  pathId,
+  locale,
+}: {
+  pathId: "grow" | "platform";
+  locale: Locale;
+}) {
   const path = paths.find((p) => p.id === pathId)!;
   const hover = pathId === "grow" ? "hover:text-grow" : "hover:text-platform";
 
   return (
     <div>
-      <p className="label text-muted">
-        {pathId === "grow" ? "Grow" : "Platform"}
-      </p>
+      <p className="label text-muted">{words[locale][pathId]}</p>
       <ul className="mt-3 flex flex-col gap-2 text-sm">
         {path.services
           .filter((service) => service.footerLabel)
           .map((service) => (
             <li key={service.name}>
               <Link
-                href={serviceHrefForRow(pathId, service.name)}
+                href={localizedHref(
+                  serviceHrefForRow(pathId, service.name),
+                  locale,
+                )}
                 className={`text-ink-2 ${hover} transition-colors duration-200`}
               >
-                {service.footerLabel}
+                {locale === "pl"
+                  ? servicePl(service.name).footerLabel
+                  : service.footerLabel}
               </Link>
             </li>
           ))}
@@ -47,7 +83,9 @@ function ServiceColumn({ pathId }: { pathId: "grow" | "platform" }) {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
+  const w = words[locale];
+  const href = (path: string) => localizedHref(path, locale);
   return (
     <footer className="border-rule border-t">
       <Container>
@@ -57,7 +95,7 @@ export function SiteFooter() {
               Good Looking <span className="text-grow">Digital</span>
             </p>
             <p className="text-muted mt-2 max-w-[28ch] text-sm">
-              {site.tagline}
+              {locale === "pl" ? sitePl.tagline : site.tagline}
             </p>
             {/* Under the wordmark rather than in the bottom bar: this column
                 is the one that says who we are, and a profile link is the
@@ -65,12 +103,12 @@ export function SiteFooter() {
             <SocialLinks className="mt-3" />
           </div>
 
-          <ServiceColumn pathId="grow" />
+          <ServiceColumn pathId="grow" locale={locale} />
 
-          <ServiceColumn pathId="platform" />
+          <ServiceColumn pathId="platform" locale={locale} />
 
           <div>
-            <p className="label text-muted">Serving</p>
+            <p className="label text-muted">{w.serving}</p>
             {/* Towns with a page of their own link to it. Lockport is
                 served and named here like the rest, and has no page, so it
                 stays plain text rather than pointing at a 404. */}
@@ -82,7 +120,7 @@ export function SiteFooter() {
                     {i > 0 && " · "}
                     {href ? (
                       <Link
-                        href={href}
+                        href={localizedHref(href, locale)}
                         className="hover:text-grow transition-colors duration-200"
                       >
                         {town}
@@ -93,7 +131,7 @@ export function SiteFooter() {
                   </span>
                 );
               })}{" "}
-              - {site.reach}.
+              - {locale === "pl" ? sitePl.reach : site.reach}.
             </p>
             <a
               href={site.phoneHref}
@@ -116,38 +154,38 @@ export function SiteFooter() {
             </a>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
               <Link
-                href="/pricing"
+                href={href("/pricing")}
                 className="text-ink-2 hover:text-ink text-sm transition-colors duration-200"
               >
-                Pricing
+                {w.pricing}
               </Link>
               <Link
-                href="/about"
+                href={href("/about")}
                 className="text-ink-2 hover:text-ink text-sm transition-colors duration-200"
               >
-                About
+                {w.about}
               </Link>
               <Link
-                href="/sign"
+                href={href("/sign")}
                 className="text-ink-2 hover:text-ink text-sm transition-colors duration-200"
               >
-                Sign a document
+                {w.sign}
               </Link>
               <Link
-                href="/privacy"
+                href={href("/privacy")}
                 className="text-ink-2 hover:text-ink text-sm transition-colors duration-200"
               >
-                Privacy Policy
+                {w.privacy}
               </Link>
               {/* Linked from the footer because the A2P campaign names this
                   page as the programme's terms, and a carrier reviewing it
                   should be able to find it from any page rather than only
                   from a url pasted into a form. */}
               <Link
-                href="/terms"
+                href={href("/terms")}
                 className="text-ink-2 hover:text-ink text-sm transition-colors duration-200"
               >
-                Terms of Service
+                {w.terms}
               </Link>
             </div>
           </div>
@@ -157,7 +195,7 @@ export function SiteFooter() {
           <p className="label text-muted">
             © {new Date().getFullYear()} {site.legalName} - {site.base}
           </p>
-          <p className="label text-muted">Built and tested in-house</p>
+          <p className="label text-muted">{w.builtHere}</p>
         </div>
       </Container>
     </footer>

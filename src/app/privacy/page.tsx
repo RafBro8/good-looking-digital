@@ -468,9 +468,10 @@ export default function PrivacyPage() {
               <div className="grid max-w-[62ch] gap-4">
                 <p className="text-ink-2">
                   Two small things, and neither is a cookie. If you use the
-                  light and dark switch, we remember which you chose so the site
-                  does not change under you on your next visit. It is never sent
-                  to us, and clearing your browser data removes it.
+                  light and dark switch or the English and Polish switch, we
+                  remember which you chose so the site does not change under you
+                  on your next visit. It is never sent to us, and clearing your
+                  browser data removes it.
                 </p>
                 <p className="text-ink-2">
                   If you arrive from a link on GoodToLoad, our free data

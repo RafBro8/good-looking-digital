@@ -550,9 +550,15 @@ export const featuredProjects: WorkProject[] = FEATURED_IDS.map((id) => {
   return found;
 });
 
-/** Which group a project belongs to, so the home row can colour it correctly. */
+/**
+ * Which group a project belongs to, so the home row can colour it correctly.
+ * Matched by id rather than by reference: the Polish home page passes a copy
+ * with its card lines translated, and a copy is never the same object.
+ */
 export function audienceOf(project: WorkProject): WorkAudience {
-  const group = workGroups.find((g) => g.projects.includes(project));
+  const group = workGroups.find((g) =>
+    g.projects.some((p) => p.id === project.id),
+  );
   return group ? group.id : "grow";
 }
 

@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 
+import { polishPaths } from "@/lib/i18n";
 import { services } from "@/lib/services";
 import { towns } from "@/lib/towns";
 import { caseStudyProjects } from "@/lib/work";
@@ -34,6 +35,9 @@ const PUBLIC_PAGES = [
   ...services.map((service) => `/services/${service.slug}`),
   ...caseStudyProjects.map((project) => `/work/${project.caseStudy.slug}`),
   ...towns.map((town) => `/${town.slug}`),
+  // The Polish pages, from the same map the sitemap reads. Each one is
+  // listed alongside its English twin.
+  ...Object.values(polishPaths),
 ];
 
 test.describe("what search engines are told", () => {

@@ -267,6 +267,61 @@ export const capabilities: Capability[] = [
   },
 ];
 
+/**
+ * The home page's own words: everything on it that is not a list kept above.
+ * Kept here rather than in the page so the English and Polish pages can share
+ * one layout, with the Polish set in pl.ts held to this exact shape.
+ *
+ * The two headings are split around their emphasised words, which the page
+ * sets in the brand colour. The arrows on the buttons belong to the layout.
+ */
+export const home = {
+  regionLine: `${site.region} - and anywhere with a browser`,
+  heading: { lead: "Looks good. Works", emphasis: "even better", tail: "." },
+  intro:
+    "Websites and branding for small businesses. Applications, portals and automated testing for companies that outgrew their website.",
+  growCta: "Grow my business",
+  platformCta: "Build my platform",
+  /** The industries and systems we build for, in the moving strip. */
+  ticker: [
+    "Roofers",
+    "Landscapers",
+    "Salons",
+    "Electricians",
+    "Dentists",
+    "Trucking companies",
+    "Contractors",
+    "HVAC",
+    "Realtors",
+    "Restaurants",
+    "Attorneys",
+    "Customer portals",
+    "Booking systems",
+    "Staff dashboards",
+  ],
+  pathsTitle: "Two kinds of client. One standard of work.",
+  pathsLabel: "Choose your side",
+  capabilitiesEyebrow: "What we do",
+  capabilitiesTitle: "Everything between an idea and a customer calling you",
+  proofEyebrow: "Why it keeps working",
+  proofTitle: "Every site we ship gets tested like software",
+  proofBody: [
+    "Most agencies hand over a website and hope. We write automated tests over the parts that lose you money when they break - then run them on every change, so a broken booking form is caught by us rather than reported by your customer.",
+    "We do this on applications we did not build, too.",
+  ],
+  proofLink: "Explore platform work",
+  closingTitle: {
+    lead: "Tell us what your business needs to",
+    emphasis: "do",
+    tail: ".",
+  },
+  closingBody:
+    "Describe the work and who you want calling you. You will get a plan and a fixed price within one business day, with no obligation.",
+  closingCta: "Start a project",
+};
+
+export type HomeCopy = typeof home;
+
 export interface WorkItem {
   title: string;
   tag: string;
@@ -343,6 +398,10 @@ export const testRun = {
     { name: "a linked row is not hidden under the sticky header", ms: "497ms" },
     { name: "arriving cold on a fragment marks the row too", ms: "790ms" },
     { name: "the about page shows who you will be talking to", ms: "2.3s" },
+    { name: "the Polish home page is in Polish", ms: "722ms" },
+    { name: "the language switch keeps you on the same page", ms: "1.8s" },
+    { name: "a visitor who chose Polish comes back to Polish", ms: "1.9s" },
+    { name: "the Polish page fits a 320px phone too", ms: "564ms" },
     { name: "the row you clicked is the row that gets marked", ms: "1.4s" },
     { name: "a service row links to the page that describes it", ms: "2.1s" },
     { name: "a row with no page of its own is not a link", ms: "449ms" },

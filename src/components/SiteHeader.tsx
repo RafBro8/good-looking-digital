@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 import { BrandMark } from "@/components/BrandMark";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Container } from "@/components/ui";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { localizedHref, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 /**
@@ -23,14 +25,22 @@ import { site } from "@/lib/site";
  * and one who does know wants to see the work before the price.
  */
 const nav = [
-  { label: "Grow", href: "/grow" },
-  { label: "Platform", href: "/platform" },
-  { label: "Showcase", href: "/work" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
+  { label: { en: "Grow", pl: "Rozwój" }, href: "/grow" },
+  { label: { en: "Platform", pl: "Platformy" }, href: "/platform" },
+  { label: { en: "Showcase", pl: "Realizacje" }, href: "/work" },
+  { label: { en: "Pricing", pl: "Cennik" }, href: "/pricing" },
+  { label: { en: "About", pl: "O nas" }, href: "/about" },
 ];
 
-export function SiteHeader() {
+const bookCall = { en: "Book a call", pl: "Umów rozmowę" } as const;
+
+/**
+ * On a Polish page every link goes to the Polish twin where one exists and to
+ * the English page where it does not yet (see i18n.ts), so the header never
+ * needs editing as pages are translated.
+ */
+export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
+  const href = (path: string) => localizedHref(path, locale);
   return (
     <header className="border-rule/70 bg-paper/80 sticky top-0 z-50 border-b backdrop-blur-md">
       {/* The two paths, declared before a single word is read. Lives inside the
@@ -56,7 +66,7 @@ export function SiteHeader() {
               where the font renders wider. min-w-0 plus truncate is the part
               that holds whatever the metrics turn out to be. */}
           <Link
-            href="/"
+            href={href("/")}
             className="text-ink flex min-w-0 items-center gap-2 sm:gap-2.5"
           >
             <BrandMark className="w-[2.5rem] shrink-0 min-[360px]:w-[3.1rem] sm:w-[3.6rem]" />
@@ -69,10 +79,10 @@ export function SiteHeader() {
             {nav.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={href(item.href)}
                 className="text-ink-2 hover:text-ink text-sm transition-colors duration-200"
               >
-                {item.label}
+                {item.label[locale]}
               </Link>
             ))}
           </nav>
@@ -89,14 +99,15 @@ export function SiteHeader() {
                 by class order, so hidden on the component itself loses.
                 Below lg the toggle lives in the compact row instead, so
                 exactly one is on screen at any width. */}
-            <span className="hidden lg:inline-flex">
-              <ThemeToggle />
+            <span className="hidden items-center gap-2.5 lg:inline-flex">
+              <LanguageSwitch locale={locale} />
+              <ThemeToggle locale={locale} />
             </span>
             <Link
-              href="/contact"
-              className="bg-ink text-paper hover:bg-ink-2 hidden px-4 py-2 text-sm font-semibold transition-colors duration-200 sm:inline-block"
+              href={href("/contact")}
+              className="bg-ink text-paper hover:bg-ink-2 hidden px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200 sm:inline-block"
             >
-              Book a call
+              {bookCall[locale]}
             </Link>
           </div>
         </div>
@@ -124,14 +135,19 @@ export function SiteHeader() {
             {nav.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={href(item.href)}
                 className="text-ink-2 hover:text-ink shrink-0 py-3 text-sm transition-colors duration-200"
               >
-                {item.label}
+                {item.label[locale]}
               </Link>
             ))}
           </nav>
-          <ThemeToggle className="shrink-0 py-3" />
+          {/* The language switch joins the toggle on the side that may never
+              be pushed off screen; the nav is the part allowed to scroll. */}
+          <div className="flex shrink-0 items-center gap-2">
+            <LanguageSwitch locale={locale} className="[&_a]:py-3" />
+            <ThemeToggle className="shrink-0 py-3" locale={locale} />
+          </div>
         </div>
       </Container>
     </header>
