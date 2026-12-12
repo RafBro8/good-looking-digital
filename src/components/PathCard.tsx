@@ -1,19 +1,40 @@
 import Link from "next/link";
 
 import { Eyebrow } from "@/components/ui";
+import { localizedHref, type Locale } from "@/lib/i18n";
 import { QUOTE_TERMS } from "@/lib/quote";
 import type { ServicePath } from "@/lib/site";
+
+const words = {
+  en: {
+    included: "Included",
+    sized: "Every quote sized to the job.",
+    terms: QUOTE_TERMS,
+  },
+  pl: {
+    included: "W cenie",
+    sized: "Każda wycena dopasowana do zakresu prac.",
+    terms: ["Stała cena", "W ciągu jednego dnia roboczego", "Bez zobowiązań"],
+  },
+} as const;
 
 /**
  * One of the two doors from concept A, wearing concept B's typography.
  * The whole card is the click target; the accent colour identifies the path.
  */
-export function PathCard({ path }: { path: ServicePath }) {
+export function PathCard({
+  path,
+  locale = "en",
+}: {
+  path: ServicePath;
+  locale?: Locale;
+}) {
   const isGrow = path.id === "grow";
+  const w = words[locale];
 
   return (
     <Link
-      href={path.href}
+      href={localizedHref(path.href, locale)}
       className={`group bg-surface flex h-full flex-col gap-5 p-[clamp(1.5rem,1rem+2vw,2.75rem)] transition-colors duration-200 ${
         isGrow ? "hover:bg-grow-soft" : "hover:bg-platform-soft"
       }`}
@@ -33,7 +54,7 @@ export function PathCard({ path }: { path: ServicePath }) {
             <span className="text-ink-2">{service.name}</span>
             {service.includedWith && (
               <span className="label text-muted whitespace-nowrap">
-                Included
+                {w.included}
               </span>
             )}
           </li>
@@ -42,9 +63,9 @@ export function PathCard({ path }: { path: ServicePath }) {
 
       {/* Where the prices used to be: the promise that replaces them. */}
       <p className="text-muted text-sm">
-        Every quote sized to the job.{" "}
+        {w.sized}{" "}
         <span className={isGrow ? "text-grow" : "text-platform"}>
-          {QUOTE_TERMS.join(" · ")}.
+          {w.terms.join(" · ")}.
         </span>
       </p>
 

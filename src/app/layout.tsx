@@ -63,8 +63,15 @@ export const metadata: Metadata = {
  * <html> is served with data-theme="dark", and only a choice the visitor made
  * with the switch, kept in localStorage, overrides it. Served in the HTML
  * rather than set here so it holds even with scripts blocked.
+ *
+ * It also does the two language jobs that cannot wait for hydration (see
+ * i18n.ts). A visitor who chose Polish with the switch and comes back to the
+ * root is sent to the Polish home page before anything paints; only the root,
+ * so an English page someone linked to stays the page they were sent. And a
+ * page under /pl gets lang="pl" on <html>, which the server cannot set from a
+ * single root layout.
  */
-const boot = `(function(){try{var t=localStorage.getItem('gld-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}document.documentElement.setAttribute('data-js','true');})();`;
+const boot = `(function(){var d=document.documentElement,p=location.pathname;try{if(p==='/'&&localStorage.getItem('gld-lang')==='pl'){location.replace('/pl'+location.search+location.hash);return;}}catch(e){}if(p==='/pl'||p.indexOf('/pl/')===0){d.setAttribute('lang','pl');}try{var t=localStorage.getItem('gld-theme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}}catch(e){}d.setAttribute('data-js','true');})();`;
 
 export default function RootLayout({
   children,

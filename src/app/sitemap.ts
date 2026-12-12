@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { polishPathFor } from "@/lib/i18n";
 import { services } from "@/lib/services";
 import { towns } from "@/lib/towns";
 import { site } from "@/lib/site";
@@ -84,5 +85,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...fixed, ...servicePages, ...caseStudyPages, ...townPages];
+  // Every page with a Polish twin is listed in both languages, and both
+  // entries name each other, which is how Google pairs them. A page without
+  // a twin is left exactly as it was.
+  const english = [...fixed, ...servicePages, ...caseStudyPages, ...townPages];
+  return english.flatMap((entry) => {
+    const path = entry.url.slice(site.url.length) || "/";
+    const polishPath = polishPathFor(path);
+    if (!polishPath) return [entry];
+    const languages = {
+      en: entry.url,
+      pl: `${site.url}${polishPath}`,
+    };
+    return [
+      { ...entry, alternates: { languages } },
+      { ...entry, url: languages.pl, alternates: { languages } },
+    ];
+  });
 }

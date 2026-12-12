@@ -1,3 +1,4 @@
+import type { Locale } from "@/lib/i18n";
 import { audienceOf, type WorkProject } from "@/lib/work";
 
 /**
@@ -8,14 +9,25 @@ import { audienceOf, type WorkProject } from "@/lib/work";
  * portfolio of links asks to be checked while a portfolio of pictures asks to
  * be believed.
  */
-export function WorkCard({ project }: { project: WorkProject }) {
+export function WorkCard({
+  project,
+  locale = "en",
+}: {
+  project: WorkProject;
+  /** Only the label changes here; pass a project whose lines are translated. */
+  locale?: Locale;
+}) {
   const isGrow = audienceOf(project) === "grow";
+  const opens =
+    locale === "pl"
+      ? `Otwiera ${project.host} w nowej karcie.`
+      : `Opens ${project.host} in a new tab.`;
   return (
     <a
       href={project.url}
       target="_blank"
       rel="noopener"
-      aria-label={`${project.name}, ${project.kind}. Opens ${project.host} in a new tab.`}
+      aria-label={`${project.name}, ${project.kind}. ${opens}`}
       /* Same reason as the rows on /work: a phone never fires hover, so the
          pressed state has to carry the signal. */
       className={`group -m-3 block rounded-sm p-3 transition-colors duration-200 ${
