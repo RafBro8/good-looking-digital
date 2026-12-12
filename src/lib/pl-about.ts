@@ -2,7 +2,8 @@
  * The About page in both languages.
  *
  * The English bio stays in site.ts. The Polish one is first person and
- * masculine, because it is Raf speaking about himself, as the English is.
+ * masculine, because it is Rafał speaking about himself, as the English is.
+ * The Polish page uses his full name, Rafał; the English one says Raf.
  * The page's own headings, which used to sit in the page file, are here.
  */
 
@@ -14,9 +15,9 @@ export const aboutPl: Widen<typeof about> = {
     src: about.portrait.src,
     width: about.portrait.width,
     height: about.portrait.height,
-    alt: "Raf, założyciel Good Looking Digital, w szarym garniturze, uśmiechnięty, z założonymi rękami",
-    greeting: "Cześć, jestem Raf.",
-    tagline: "Dobrze mają wyglądać strony, nie ja.",
+    alt: "Rafał, założyciel Good Looking Digital, w szarym garniturze, uśmiechnięty, z założonymi rękami",
+    greeting: "Cześć, jestem Rafał.",
+    tagline: "„Good Looking” w nazwie to o stronach. Sprawdzałem.",
     role: "Założyciel, Good Looking Digital",
   },
   metaTitle: "O nas",
