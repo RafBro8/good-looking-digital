@@ -29,8 +29,8 @@ const words = {
     start: "Start a project →",
   },
   pl: {
-    websiteQuote: "Poproś o wycenę strony →",
-    fixedQuote: "Poproś o stałą wycenę →",
+    websiteQuote: "Zapytaj o wycenę strony →",
+    fixedQuote: "Zapytaj o stałą wycenę →",
     beside: "Zobacz na tle pozostałych usług →",
     included: "W cenie budowy strony",
     uses: "Kiedy warto",

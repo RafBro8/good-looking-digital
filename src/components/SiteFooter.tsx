@@ -24,7 +24,7 @@ const words = {
     grow: "Rozwój",
     platform: "Platformy",
     serving: "Obsługujemy",
-    pricing: "Cennik",
+    pricing: "Wycena",
     about: "O nas",
     sign: "Podpisz dokument",
     privacy: "Polityka prywatności",

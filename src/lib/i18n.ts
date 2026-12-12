@@ -25,7 +25,14 @@
  * kept in localStorage, like the theme, and is never sent to us.
  */
 
-import { PL_SERVICES_BASE, servicePlSlugs, townPlSlugs } from "@/lib/pl-slugs";
+import {
+  caseStudyPlSlugs,
+  pagePlPaths,
+  PL_SERVICES_BASE,
+  PL_WORK_BASE,
+  servicePlSlugs,
+  townPlSlugs,
+} from "@/lib/pl-slugs";
 
 export type Locale = "en" | "pl";
 
@@ -43,6 +50,13 @@ export const polishPaths: Readonly<Record<string, string>> = {
   ),
   ...Object.fromEntries(
     Object.entries(townPlSlugs).map(([en, pl]) => [`/${en}`, `/pl/${pl}`]),
+  ),
+  ...pagePlPaths,
+  ...Object.fromEntries(
+    caseStudyPlSlugs.map((slug) => [
+      `/work/${slug}`,
+      `${PL_WORK_BASE}/${slug}`,
+    ]),
   ),
 };
 

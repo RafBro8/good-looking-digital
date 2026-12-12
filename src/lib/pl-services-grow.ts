@@ -468,7 +468,7 @@ export const growServicesPl: Record<string, ServiceCopy> = {
     faqs: [
       {
         q: "Jakie są plany?",
-        a: "Trzy, a to, co obejmuje każdy z nich, jest na stronie z cennikiem. Cenę miesięczną dostajesz ustaloną razem z wyceną. W skrócie: Essential utrzymuje stronę w działaniu i aktualną, Growth zmienia ją razem z firmą, a Care+ jest dla strony albo aplikacji, która codziennie wykonuje prawdziwą pracę.",
+        a: "Trzy, a to, co obejmuje każdy z nich, opisujemy na stronie Wycena. Cenę miesięczną dostajesz ustaloną razem z wyceną. W skrócie: Essential utrzymuje stronę w działaniu i aktualną, Growth zmienia ją razem z firmą, a Care+ jest dla strony albo aplikacji, która codziennie wykonuje prawdziwą pracę.",
       },
       {
         q: "Czy musisz brać plan opieki?",

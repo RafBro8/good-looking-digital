@@ -1,13 +1,20 @@
 import { expect, test } from "@playwright/test";
 
+import { polishPathFor } from "@/lib/i18n";
+import { aboutPl } from "@/lib/pl-about";
+import { pathContentPl } from "@/lib/pl-paths";
+import { pricingWords } from "@/lib/pl-pricing";
 import { polishServicePath, servicePlFor } from "@/lib/pl-services";
 import { polishTownPath, townPlFor } from "@/lib/pl-towns";
+import { workMetaPl, workProjectPl } from "@/lib/pl-work";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { towns } from "@/lib/towns";
+import { caseStudyProjects } from "@/lib/work";
 
 /**
- * The Polish service and town pages.
+ * The Polish pages beyond the home page: services and towns (stage 2), and
+ * Grow, Platform, the showcase, its case studies, pricing and about (stage 3).
  *
  * Each English page has a Polish twin at a Polish address, and the two have
  * to find each other: through the switch for a visitor, and through hreflang
@@ -51,6 +58,91 @@ test("every service and town page has a Polish twin, and each points at the othe
       english,
     ).toHaveAttribute("href", `${site.url}${polish}`);
   }
+});
+
+/** The stage 3 pages, each with the heading its Polish twin should show. */
+const singlePages = [
+  { english: "/grow", heading: pathContentPl.grow.heroTitle },
+  { english: "/platform", heading: pathContentPl.platform.heroTitle },
+  { english: "/work", heading: workMetaPl.title },
+  { english: "/pricing", heading: pricingWords.pl.heroTitle },
+  { english: "/about", heading: aboutPl.heroTitle },
+  ...caseStudyProjects.map((project) => ({
+    english: `/work/${project.caseStudy.slug}`,
+    heading: workProjectPl(project).caseStudy!.title,
+  })),
+];
+
+test("Grow, Platform, the showcase, pricing and about each have a Polish twin that points back", async ({
+  page,
+}) => {
+  for (const { english, heading } of singlePages) {
+    const polish = polishPathFor(english)!;
+    expect(polish, english).toMatch(/^\/pl\//);
+
+    await page.goto(polish);
+    await expect(page.locator("html"), polish).toHaveAttribute("lang", "pl");
+    await expect(page.locator("h1"), polish).toHaveText(heading);
+    await expect(page.locator('link[rel="canonical"]'), polish).toHaveAttribute(
+      "href",
+      `${site.url}${polish}`,
+    );
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="en"]'),
+      polish,
+    ).toHaveAttribute("href", `${site.url}${english}`);
+
+    await page.goto(english);
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="pl"]'),
+      english,
+    ).toHaveAttribute("href", `${site.url}${polish}`);
+  }
+});
+
+test("every link in the Polish menu stays in Polish", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/pl");
+  const nav = page.locator("header nav").first();
+  const links = await nav
+    .getByRole("link")
+    .evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+
+  expect(links).toEqual([
+    "/pl/rozwoj",
+    "/pl/platformy",
+    "/pl/realizacje",
+    "/pl/wycena",
+    "/pl/o-nas",
+  ]);
+});
+
+test("the Polish showcase opens the Polish case study, and Polish quote links still name the service", async ({
+  page,
+}) => {
+  await page.goto("/pl/realizacje");
+  await page
+    .locator("main")
+    .getByRole("link", { name: "Przeczytaj case study" })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/pl\/realizacje\/the-good-build-co$/);
+  await expect(
+    page.locator("main").getByRole("link", { name: /Wszystkie jedenaście/ }),
+  ).toHaveAttribute("href", "/pl/realizacje");
+
+  // The form is still English until stage 4, and it has to know the service.
+  await page.goto("/pl/wycena");
+  await expect(
+    page.locator("main").getByRole("link", {
+      name: "Zapytaj o wycenę: Logo i identyfikacja marki",
+    }),
+  ).toHaveCount(0);
+  await expect(
+    page.locator("main").getByRole("link", {
+      name: "Zapytaj o wycenę: Profile firmy w internecie",
+    }),
+  ).toHaveAttribute("href", /service=business-listings-setup/);
 });
 
 test("the switch on a service page goes to the same service in Polish", async ({
@@ -99,7 +191,7 @@ test("a Polish town page keeps the reader in Polish", async ({ page }) => {
   // The quote link still names the service, so the form opens on it.
   await page.goto(polishServicePath("lead-capture"));
   await expect(
-    page.locator("main").getByRole("link", { name: /Poproś o stałą wycenę/ }),
+    page.locator("main").getByRole("link", { name: /Zapytaj o stałą wycenę/ }),
   ).toHaveAttribute("href", /service=lead-capture/);
 });
 
