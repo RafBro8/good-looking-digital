@@ -1,5 +1,3 @@
-import { HtmlLang } from "@/components/HtmlLang";
-
 /**
  * Every Polish page. See i18n.ts for why this is a nested layout marking its
  * content lang="pl" rather than a second root layout.
@@ -12,7 +10,6 @@ export default function PolishLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div lang="pl" className="contents">
-      <HtmlLang lang="pl" />
       {children}
     </div>
   );

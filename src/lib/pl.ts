@@ -259,6 +259,23 @@ const projectCopy: Record<string, Pick<WorkProject, "kind" | "hook">> = {
     kind: "Jakość danych",
     hook: "Na chwilę, gdy ktoś daje Ci plik CSV i przysięga, że jest czysty.",
   },
+  // The four below appear on the town pages rather than the home page.
+  "good-build": {
+    kind: "Budownictwo mieszkaniowe",
+    hook: "Strona firmy budowlanej, która nie zaczyna się od stockowego zdjęcia kasku na biurku.",
+  },
+  "front-yard-famous": {
+    kind: "Dekoracje na uroczystości",
+    hook: "Ogromne litery na trawniku, porządnie sprzedawane.",
+  },
+  provisio: {
+    kind: "Rezerwacja wizyt",
+    hook: "Rezerwacje dla ludzi, którzy sprzedają swój czas, a nie rzeczy.",
+  },
+  certaops: {
+    kind: "Panel operacyjny",
+    hook: "Każde zapytanie, od pierwszego dzwonka do ostatniej faktury.",
+  },
 };
 
 /** A project with its card lines in Polish. */
