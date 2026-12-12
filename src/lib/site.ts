@@ -898,9 +898,9 @@ export const about = {
    * joke leans on the name: the claim is made for the work, not the founder.
    */
   portrait: {
-    src: "/about/raf-full.webp",
+    src: "/about/raf.webp",
     width: 1024,
-    height: 1536,
+    height: 1280,
     alt: "Raf, founder of Good Looking Digital, in a grey suit, smiling with his arms crossed",
     greeting: "Hi, I'm Raf.",
     tagline: "The good-looking part is the websites.",
