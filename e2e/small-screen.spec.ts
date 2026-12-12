@@ -26,13 +26,18 @@ test("it works on a five-year-old phone", async ({ page }) => {
   );
   expect(overflow, "the page scrolls sideways").toBeLessThanOrEqual(0);
 
-  // Navigation has to be reachable without hunting for it.
+  // Navigation has to be reachable without hunting for it: every link is
+  // either in the row or one tap away under More, never scrolled out of
+  // sight.
   const header = page.locator("header");
-  for (const label of ["Grow", "Platform", "Pricing", "About"]) {
+  const more = header.getByRole("button", { name: /More/ });
+  if ((await more.count()) > 0) await more.click();
+  for (const label of ["Grow", "Platform", "Showcase", "Pricing", "About"]) {
     await expect(
       header.getByRole("link", { name: label, exact: true }),
     ).toBeVisible();
   }
+  if ((await more.count()) > 0) await page.keyboard.press("Escape");
 
   // And the theme is the visitor's choice, not ours.
   await expect(
