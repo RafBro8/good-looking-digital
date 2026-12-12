@@ -399,9 +399,17 @@ export const testRun = {
     { name: "arriving cold on a fragment marks the row too", ms: "790ms" },
     { name: "the about page shows who you will be talking to", ms: "2.3s" },
     { name: "the Polish home page is in Polish", ms: "722ms" },
+    {
+      name: "a first visit is in English, unless the phone is set to Polish",
+      ms: "1.6s",
+    },
     { name: "the language switch keeps you on the same page", ms: "1.8s" },
     { name: "a visitor who chose Polish comes back to Polish", ms: "1.9s" },
     { name: "the Polish page fits a 320px phone too", ms: "564ms" },
+    {
+      name: "a phone menu that does not fit puts the rest under More",
+      ms: "1.0s",
+    },
     { name: "the row you clicked is the row that gets marked", ms: "1.4s" },
     { name: "a service row links to the page that describes it", ms: "2.1s" },
     { name: "a row with no page of its own is not a link", ms: "449ms" },

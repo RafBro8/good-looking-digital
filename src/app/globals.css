@@ -418,3 +418,43 @@ html[data-js="true"] .rise {
     transform: none !important;
   }
 }
+
+/*
+ * The phone menu (PhoneNav). phone-nav-script.ts sets data-nav-fit on <html>
+ * to how many links fit in the row, or "all". Links past that number are
+ * hidden in the row and shown in the More list; the ones in the row are
+ * hidden from the list. More only shows when something did not fit.
+ *
+ * Without the script nothing is measured: every link stays in the row and
+ * the row scrolls, which is how it worked before More existed.
+ */
+.phone-nav-more {
+  display: none;
+}
+html[data-nav-fit]:not([data-nav-fit="all"]) .phone-nav-more {
+  display: block;
+}
+html:not([data-nav-fit]) #phone-nav {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+html:not([data-nav-fit]) #phone-nav::-webkit-scrollbar {
+  display: none;
+}
+html[data-nav-fit="0"] .phone-nav-item:nth-child(n + 1),
+html[data-nav-fit="1"] .phone-nav-item:nth-child(n + 2),
+html[data-nav-fit="2"] .phone-nav-item:nth-child(n + 3),
+html[data-nav-fit="3"] .phone-nav-item:nth-child(n + 4),
+html[data-nav-fit="4"] .phone-nav-item:nth-child(n + 5),
+html[data-nav-fit="5"] .phone-nav-item:nth-child(n + 6),
+html[data-nav-fit="6"] .phone-nav-item:nth-child(n + 7) {
+  display: none;
+}
+html[data-nav-fit="1"] .phone-nav-extra:nth-child(-n + 1),
+html[data-nav-fit="2"] .phone-nav-extra:nth-child(-n + 2),
+html[data-nav-fit="3"] .phone-nav-extra:nth-child(-n + 3),
+html[data-nav-fit="4"] .phone-nav-extra:nth-child(-n + 4),
+html[data-nav-fit="5"] .phone-nav-extra:nth-child(-n + 5),
+html[data-nav-fit="6"] .phone-nav-extra:nth-child(-n + 6) {
+  display: none;
+}

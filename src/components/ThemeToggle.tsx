@@ -25,11 +25,15 @@ const words = {
 export function ThemeToggle({
   className,
   locale = "en",
+  iconOnly = false,
 }: {
   className?: string;
   locale?: Locale;
+  /** Just the symbol, for the phone row where every pixel goes to the menu. */
+  iconOnly?: boolean;
 }) {
   const w = words[locale];
+  const word = iconOnly ? "hidden" : "max-[359px]:hidden";
 
   function toggle() {
     const root = document.documentElement;
@@ -72,11 +76,11 @@ export function ThemeToggle({
       */}
       <span className="theme-label-dark inline-flex items-center gap-2">
         <span aria-hidden="true">◑</span>
-        <span className="max-[359px]:hidden">{w.dark}</span>
+        <span className={word}>{w.dark}</span>
       </span>
       <span className="theme-label-light inline-flex items-center gap-2">
         <span aria-hidden="true">◐</span>
-        <span className="max-[359px]:hidden">{w.light}</span>
+        <span className={word}>{w.light}</span>
       </span>
     </button>
   );

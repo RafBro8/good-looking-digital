@@ -2,9 +2,11 @@ import Link from "next/link";
 
 import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { PhoneNav } from "@/components/PhoneNav";
 import { Container } from "@/components/ui";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { localizedHref, type Locale } from "@/lib/i18n";
+import { phoneNavScript } from "@/lib/phone-nav-script";
 import { site } from "@/lib/site";
 
 /**
@@ -129,24 +131,23 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
           {/* The fifth link put the theme toggle 7px past the viewport at 320.
               Sizing the gap to buy those pixels back is what failed last time:
               it held locally and lost on CI, where the same text renders wider.
-              So the layout decides instead. The nav may scroll, the toggle may
-              never be pushed, and no width can break the row. */}
-          <nav className="flex min-w-0 [scrollbar-width:none] items-center gap-3 overflow-x-auto [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={href(item.href)}
-                className="text-ink-2 hover:text-ink shrink-0 py-3 text-sm transition-colors duration-200"
-              >
-                {item.label[locale]}
-              </Link>
-            ))}
-          </nav>
+              So the layout decides instead: PhoneNav shows the links that fit
+              on this screen and puts the rest under More, and the controls
+              beside it are never pushed. */}
+          <PhoneNav
+            locale={locale}
+            items={nav.map((item) => ({
+              href: href(item.href),
+              label: item.label[locale],
+            }))}
+          />
+          {/* Straight after the menu, so it is measured before first paint. */}
+          <script dangerouslySetInnerHTML={{ __html: phoneNavScript }} />
           {/* The language switch joins the toggle on the side that may never
-              be pushed off screen; the nav is the part allowed to scroll. */}
+              be pushed off screen; the nav is the part that gives way. */}
           <div className="flex shrink-0 items-center gap-2">
             <LanguageSwitch locale={locale} className="[&_a]:py-3" />
-            <ThemeToggle className="shrink-0 py-3" locale={locale} />
+            <ThemeToggle className="shrink-0 py-3" locale={locale} iconOnly />
           </div>
         </div>
       </Container>

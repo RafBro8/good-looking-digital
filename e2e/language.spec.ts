@@ -29,6 +29,43 @@ test("the Polish home page is in Polish", async ({ page }) => {
   }
 });
 
+test("a first visit is in English, unless the phone is set to Polish", async ({
+  browser,
+}) => {
+  // English for everyone by default...
+  const english = await browser.newContext({ locale: "en-US" });
+  const first = await english.newPage();
+  await first.goto("/");
+  await expect(first).toHaveURL(/\/$/);
+  await expect(first.locator("html")).toHaveAttribute("lang", "en");
+  await english.close();
+
+  // ...and Polish for a phone whose first language is Polish.
+  const polish = await browser.newContext({ locale: "pl-PL" });
+  const page = await polish.newPage();
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/pl$/);
+  await expect(page.locator("h1")).toHaveText(
+    "Dobrze wygląda. Działa jeszcze lepiej.",
+  );
+
+  // Choosing English on that phone is remembered over the phone's setting.
+  await page
+    .locator("header")
+    .getByRole("link", { name: "EN", exact: true })
+    .first()
+    .click();
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+  // And a link to an English page is never redirected, Polish phone or not.
+  await page.evaluate(() => localStorage.clear());
+  await page.goto("/about");
+  await expect(page).toHaveURL(/\/about$/);
+  await polish.close();
+});
+
 test("the language switch keeps you on the same page", async ({ page }) => {
   await page.goto("/");
   const header = page.locator("header");
@@ -78,4 +115,62 @@ test("the Polish page fits a 320px phone too", async ({ page }) => {
     .boundingBox();
   expect(box, "the language switch is not rendered").not.toBeNull();
   expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+});
+
+test("a phone menu that does not fit puts the rest under More", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/pl");
+  const row = page
+    .locator("header nav")
+    .filter({ has: page.getByRole("button") });
+
+  // Not all five fit beside the switches at 375px, so some sit under More...
+  const more = row.getByRole("button", { name: /Więcej/ });
+  await expect(more).toBeVisible();
+  await expect(
+    row.getByRole("link", { name: "O nas", exact: true }),
+  ).toHaveCount(0);
+
+  // ...one tap away, and gone again on Escape.
+  await more.click();
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  await expect(
+    row.getByRole("link", { name: "O nas", exact: true }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(more).toHaveAttribute("aria-expanded", "false");
+
+  // And it is right before the page's JavaScript arrives, not after: with
+  // React's scripts blocked, the row is still measured and More is there.
+  // Waiting for hydration left the menu wrong for a moment on every load.
+  const bare = await page.context().newPage();
+  await bare.setViewportSize({ width: 375, height: 667 });
+  await bare.route(/\/_next\/static\/chunks\/.*\.js/, (route) => route.abort());
+  await bare.goto("/pl", { waitUntil: "domcontentloaded" });
+  await expect(
+    bare.locator("header").getByRole("button", { name: /Więcej/ }),
+  ).toBeVisible();
+  await expect(
+    bare.locator("header").getByRole("link", { name: "O nas", exact: true }),
+  ).toHaveCount(0);
+  await bare.close();
+
+  // Where everything fits, there is no More at all.
+  await page.setViewportSize({ width: 800, height: 667 });
+  await expect(
+    page.locator("header").getByRole("button", { name: /Więcej/ }),
+  ).toHaveCount(0);
+  for (const label of [
+    "Rozwój",
+    "Platformy",
+    "Realizacje",
+    "Cennik",
+    "O nas",
+  ]) {
+    await expect(
+      page.locator("header").getByRole("link", { name: label, exact: true }),
+    ).toBeVisible();
+  }
 });
