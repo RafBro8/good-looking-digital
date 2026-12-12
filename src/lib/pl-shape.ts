@@ -53,6 +53,14 @@ export function sameShape(en: unknown, pl: unknown, where: string): void {
     return;
   }
 
+  // A sentence that takes a value (a service name, a town) is a function in
+  // both languages; only its presence can be checked here.
+  if (typeof en === "function") {
+    if (typeof pl !== "function")
+      throw new Error(`${where}: expected a function in Polish`);
+    return;
+  }
+
   if (typeof en === "string") {
     if (typeof pl !== "string" || pl.trim() === "")
       throw new Error(`${where}: missing Polish text`);
