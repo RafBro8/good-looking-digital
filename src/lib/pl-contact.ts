@@ -1,6 +1,6 @@
 /**
- * The contact page, the quote form, its messages, the confirmation email and
- * the "page not found" page, in both languages.
+ * The contact page, the quote form, its messages and the confirmation email,
+ * in both languages.
  *
  * English lives here too, next to its Polish, so a change to one is made with
  * the other in view. Values the form submits (path, budget, how they heard)
@@ -294,29 +294,8 @@ export const confirmationWords = {
   },
 };
 
-/** The page shown for an address that does not exist. */
-export const notFoundWords = {
-  en: {
-    eyebrow: "404",
-    title: "This page is not here.",
-    body: "The address may be mistyped, or the page may have moved. Everything else is still where it was.",
-    home: "Go to the home page →",
-    work: "See the work",
-    contact: "Get in touch",
-  },
-  pl: {
-    eyebrow: "404",
-    title: "Tej strony tu nie ma.",
-    body: "Adres może mieć literówkę albo strona została przeniesiona. Cała reszta jest tam, gdzie była.",
-    home: "Przejdź na stronę główną →",
-    work: "Zobacz realizacje",
-    contact: "Napisz do nas",
-  },
-};
-
 // Build-time: every Polish text has the same keys and list lengths as the
 // English.
 sameShape(contactWords.en, contactWords.pl, "contactWords");
 sameShape(leadMessages.en, leadMessages.pl, "leadMessages");
 sameShape(confirmationWords.en, confirmationWords.pl, "confirmationWords");
-sameShape(notFoundWords.en, notFoundWords.pl, "notFoundWords");

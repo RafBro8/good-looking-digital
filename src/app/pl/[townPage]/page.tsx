@@ -11,15 +11,11 @@ import { towns } from "@/lib/towns";
 /**
  * The town pages in Polish, at /pl/strony-internetowe-<town>. Same layout as
  * the English pages, with the words from pl-towns-copy.ts. The other pages
- * under /pl are static segments and win over this one, and anything that is
- * not a town is the Polish 404.
+ * under /pl are static segments and win over this one, and dynamicParams is
+ * false, so anything that is not a town is a 404.
  */
 
-// True on purpose: an unknown address then reaches notFound() below, inside
-// the Polish layout, and gets the Polish 404 (app/pl/not-found.tsx) rendered
-// on the server. With false it was turned away before any Polish code ran,
-// and the top-level 404 had to guess the language in the browser.
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return towns.map((town) => ({ townPage: townPlSlugs[town.slug] }));
@@ -32,7 +28,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { townPage } = await params;
   const english = townByPolishSlug(townPage);
-  if (!english) return { title: "404" };
+  if (!english) return {};
 
   const town = townPlFor(english);
   const path = polishTownPath(english.slug);
