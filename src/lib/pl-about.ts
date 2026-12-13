@@ -24,7 +24,7 @@ export const aboutPl: Widen<typeof about> = {
   metaTitle: "O nas",
   metaDescription:
     "Blisko dwadzieścia lat w branży technologicznej, ostatnie dziesięć przy budowie oprogramowania full-stack dla dużych firm, w tym dla firmy z listy Fortune 5. Teraz strony i aplikacje dla firm z Mokeny, całego Chicagoland i każdego miejsca, gdzie jest przeglądarka.",
-  heroTitle: "Inżynier, któremu zależy na tym, jak to wygląda.",
+  heroTitle: "Inżynier, któremu zależy na tym, jak strona wygląda i działa.",
   heroLede:
     "Blisko dwadzieścia lat w branży technologicznej. Ostatnie dziesięć przy budowie oprogramowania full-stack dla dużych amerykańskich firm, w tym dla firmy z listy Fortune 5. Siedziba w Illinois, praca w całym Chicagoland - i wszędzie tam, gdzie jest przeglądarka.",
   story: [

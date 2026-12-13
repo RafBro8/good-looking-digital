@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container, Eyebrow } from "@/components/ui";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { languageAlternates } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,7 +15,10 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "What Good Looking Digital collects when you use this site, why, who processes it, and what we never do with it. No cookies, no tracking scripts, and nothing loaded from a third party.",
-  alternates: { canonical: "/privacy" },
+  alternates: {
+    canonical: "/privacy",
+    languages: languageAlternates("/privacy"),
+  },
 };
 
 /**

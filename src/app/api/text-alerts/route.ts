@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 
 import {
+  consentLocale,
+  consentMessages,
   hasConsentErrors,
   looksLikeConsentSpam,
   normalizeConsent,
@@ -46,6 +48,9 @@ export async function POST(request: Request) {
   }
 
   const errors = validateConsent(body);
+  // The reply speaks the language of the page that sent it. An unreadable
+  // body above has no page to go by, so that one stays English.
+  const m = consentMessages[consentLocale(body)];
   if (hasConsentErrors(errors)) {
     return NextResponse.json({ ok: false, errors }, { status: 422 });
   }
@@ -55,8 +60,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message:
-          "We could not record that just now, and we will not turn the alerts on without a record of you asking. Please email us and we will sort it out.",
+        message: m.notSaved,
       },
       { status: 503 },
     );
@@ -68,8 +72,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message:
-          "That is a few attempts in a short time. Give it an hour, or just email us.",
+        message: m.tooMany,
       },
       { status: 429 },
     );
@@ -89,8 +92,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message:
-          "We could not record that just now, and we will not turn the alerts on without a record of you asking. Please email us and we will sort it out.",
+        message: m.notSaved,
       },
       { status: 503 },
     );

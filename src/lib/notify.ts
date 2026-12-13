@@ -207,7 +207,7 @@ export async function notifyOwnerOfConsent(
   const { to } = config();
 
   const lines = [
-    `A client opted in to text alerts via ${site.url}/text-alerts`,
+    `A client opted in to text alerts via ${site.url}${consent.translation ? "/pl/powiadomienia-sms" : "/text-alerts"}`,
     "",
     `Name:      ${consent.name}`,
     consent.business ? `Business:  ${consent.business}` : null,
@@ -215,6 +215,9 @@ export async function notifyOwnerOfConsent(
     `Digits:    ${consent.phone}`,
     `At:        ${consent.at.toISOString()}`,
     `Wording:   version ${consent.version}`,
+    consent.translation
+      ? "Language:  Polish page (English wording ticked)"
+      : null,
     "",
     "They ticked",
     "----------",
@@ -224,6 +227,16 @@ export async function notifyOwnerOfConsent(
     "-----------",
     consent.disclosure,
     "",
+    ...(consent.translation
+      ? [
+          "On the Polish page, with this translation underneath",
+          "----------------------------------------------------",
+          consent.translation.label,
+          "",
+          consent.translation.disclosure,
+          "",
+        ]
+      : []),
     "Nothing has been turned on automatically. Add the number to LEAD_SMS_TO",
     "once you have checked it against the signed agreement.",
   ].filter(Boolean);

@@ -403,6 +403,10 @@ export const testRun = {
       name: "a first visit is in English, unless the phone is set to Polish",
       ms: "1.6s",
     },
+    {
+      name: "nobody whose first language is not Polish is sent to Polish",
+      ms: "3.9s",
+    },
     { name: "the language switch keeps you on the same page", ms: "1.8s" },
     { name: "a visitor who chose Polish comes back to Polish", ms: "1.9s" },
     { name: "the Polish page fits a 320px phone too", ms: "564ms" },
@@ -421,8 +425,8 @@ export const testRun = {
     { name: "a Polish town page keeps the reader in Polish", ms: "1.0s" },
     { name: "no two Polish town pages say the same thing", ms: "18ms" },
     {
-      name: "Grow, Platform, the showcase, pricing, about and contact each have a Polish twin that points back",
-      ms: "3.3s",
+      name: "every single page has a Polish twin that points back",
+      ms: "6.2s",
     },
     { name: "every link in the Polish menu stays in Polish", ms: "624ms" },
     {
@@ -436,6 +440,14 @@ export const testRun = {
     {
       name: "an address that does not exist gets the English not-found page, Polish ones too",
       ms: "977ms",
+    },
+    {
+      name: "the Polish legal pages say the English is binding, and link to it",
+      ms: "1.2s",
+    },
+    {
+      name: "the Polish text alert form records the English wording and the translation shown under it",
+      ms: "861ms",
     },
     { name: "the row you clicked is the row that gets marked", ms: "1.4s" },
     { name: "a service row links to the page that describes it", ms: "2.1s" },
@@ -1003,7 +1015,7 @@ export const about = {
   metaTitle: "About",
   metaDescription:
     "Close to twenty years in technology, the last ten building full-stack software for enterprise clients including a Fortune 5 company. Now building websites and applications for businesses in Mokena, across Chicagoland, and anywhere else with a browser.",
-  heroTitle: "An engineer who cares what it looks like.",
+  heroTitle: "An engineer who cares what it looks like and how it performs.",
   heroLede:
     "Close to twenty years in technology. The last ten building full-stack software for large American companies, including a Fortune 5. Based in Illinois, working across Chicagoland - and anywhere else with a browser.",
   /**

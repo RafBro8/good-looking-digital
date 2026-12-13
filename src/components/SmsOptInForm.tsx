@@ -5,15 +5,79 @@ import { cloneElement, isValidElement, useRef, useState } from "react";
 
 import {
   CONSENT_DISCLOSURE,
+  CONSENT_DISCLOSURE_PL,
   CONSENT_LABEL,
+  CONSENT_LABEL_PL,
   hasConsentErrors,
   validateConsent,
   type ConsentErrors,
   type ConsentInput,
 } from "@/lib/consent";
+import { localizedHref, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
+
+/**
+ * The form's own words. Not the consent: the label and disclosure beside the
+ * box are the registered English in every language, and the Polish page adds
+ * its translation underneath (consent.ts).
+ */
+const formWords = {
+  en: {
+    name: "Your name",
+    business: "Business name",
+    phone: "Mobile number for the alerts",
+    required: "required",
+    optional: "optional",
+    consentLegend: "Your consent",
+    englishNote: null as string | null,
+    inPolish: null as string | null,
+    terms: "Terms of Service",
+    and: " and ",
+    privacy: "Privacy Policy",
+    send: "Turn the alerts on",
+    sending: "Saving...",
+    checked: "Nothing is sent to your phone until a person has checked this.",
+    sentTitle: "Recorded.",
+    sentBody:
+      "We have your number and a copy of exactly what you agreed to. A person checks it against your account before the alerts start, so give it a day rather than expecting a test message now.",
+    changed:
+      "Changed your mind in the meantime? Reply STOP to any message, or email",
+    changedEnd: "and it is off.",
+    failed: "Something went wrong at our end.",
+    unreachable: "We could not reach the server. Your connection, or ours.",
+    alwaysEmail: "You can always email",
+  },
+  pl: {
+    name: "Imię i nazwisko",
+    business: "Nazwa firmy",
+    phone: "Numer komórkowy do powiadomień",
+    required: "wymagane",
+    optional: "opcjonalne",
+    consentLegend: "Twoja zgoda",
+    englishNote:
+      "Zgoda jest po angielsku, bo w tym brzmieniu program jest zarejestrowany u operatorów komórkowych i to ją zapisujemy. Pod spodem jest tłumaczenie.",
+    inPolish: "Po polsku",
+    terms: "Regulamin",
+    and: " i ",
+    privacy: "Polityka prywatności",
+    send: "Włącz powiadomienia",
+    sending: "Zapisywanie...",
+    checked:
+      "Nic nie zostanie wysłane na Twój telefon, dopóki człowiek tego nie sprawdzi.",
+    sentTitle: "Zapisane.",
+    sentBody:
+      "Mamy Twój numer i kopię dokładnie tego, na co się zgodzono. Zanim powiadomienia ruszą, ktoś sprawdzi to z Twoim kontem, więc daj nam dzień i nie czekaj od razu na testowego SMS-a.",
+    changed:
+      "Zmiana zdania w międzyczasie? Odpowiedz STOP na dowolną wiadomość albo napisz na",
+    changedEnd: "i wyłączymy je.",
+    failed: "Coś poszło nie tak po naszej stronie.",
+    unreachable:
+      "Nie udało się połączyć z serwerem. Twoje połączenie albo nasze.",
+    alwaysEmail: "Zawsze możesz napisać na",
+  },
+} satisfies Record<Locale, Record<string, string | null>>;
 
 const field =
   "border-rule bg-surface text-ink focus:border-ink w-full border px-3 py-2.5 text-base transition-colors duration-200 outline-none";
@@ -35,7 +99,8 @@ const field =
  *   plainly that not filling this in costs the client nothing. Consent has to
  *   be refusable to be consent.
  */
-export function SmsOptInForm() {
+export function SmsOptInForm({ locale = "en" }: { locale?: Locale }) {
+  const w = formWords[locale];
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ConsentErrors>({});
   const [message, setMessage] = useState<string | null>(null);
@@ -51,6 +116,7 @@ export function SmsOptInForm() {
       phone: String(data.get("phone") ?? ""),
       consent: data.get("consent") === "yes",
       website: String(data.get("website") ?? ""),
+      ...(locale === "pl" ? { locale } : {}),
     };
 
     const clientErrors = validateConsent(input);
@@ -88,10 +154,10 @@ export function SmsOptInForm() {
       }
 
       setStatus("error");
-      setMessage(payload.message ?? "Something went wrong at our end.");
+      setMessage(payload.message ?? w.failed);
     } catch {
       setStatus("error");
-      setMessage("We could not reach the server. Your connection, or ours.");
+      setMessage(w.unreachable);
     }
   }
 
@@ -102,18 +168,14 @@ export function SmsOptInForm() {
         role="status"
         aria-live="polite"
       >
-        <h3 className="text-2xl">Recorded.</h3>
-        <p className="text-ink-2 mt-3 max-w-[48ch]">
-          We have your number and a copy of exactly what you agreed to. A person
-          checks it against your account before the alerts start, so give it a
-          day rather than expecting a test message now.
-        </p>
+        <h3 className="text-2xl">{w.sentTitle}</h3>
+        <p className="text-ink-2 mt-3 max-w-[48ch]">{w.sentBody}</p>
         <p className="text-muted mt-4 text-sm">
-          Changed your mind in the meantime? Reply STOP to any message, or email{" "}
+          {w.changed}{" "}
           <a href={`mailto:${site.email}`} className="text-grow font-semibold">
             {site.email}
           </a>{" "}
-          and it is off.
+          {w.changedEnd}
         </p>
       </div>
     );
@@ -134,12 +196,13 @@ export function SmsOptInForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Your name" name="name" error={errors.name} required>
+        <Field label={w.name} w={w} name="name" error={errors.name} required>
           <input id="name" name="name" className={field} autoComplete="name" />
         </Field>
 
         <Field
-          label="Business name"
+          label={w.business}
+          w={w}
           name="business"
           error={errors.business}
           optional
@@ -148,12 +211,7 @@ export function SmsOptInForm() {
         </Field>
       </div>
 
-      <Field
-        label="Mobile number for the alerts"
-        name="phone"
-        error={errors.phone}
-        required
-      >
+      <Field label={w.phone} w={w} name="phone" error={errors.phone} required>
         <input
           id="phone"
           name="phone"
@@ -169,9 +227,15 @@ export function SmsOptInForm() {
           whose terms are further down the page than the button. */}
       <fieldset className="border-rule-strong mt-2 border-l-2 pl-5">
         <legend className="label text-muted">
-          Your consent
-          <span className="text-muted ml-2">optional</span>
+          {w.consentLegend}
+          <span className="text-muted ml-2">{w.optional}</span>
         </legend>
+
+        {w.englishNote && (
+          <p className="text-muted mt-3 max-w-[62ch] text-sm">
+            {w.englishNote}
+          </p>
+        )}
 
         <label
           htmlFor="consent"
@@ -186,10 +250,15 @@ export function SmsOptInForm() {
             aria-describedby={errors.consent ? "consent-error" : undefined}
             className="accent-grow mt-1 h-5 w-5 shrink-0"
           />
-          <span className="text-ink text-base font-semibold">
+          <span lang="en" className="text-ink text-base font-semibold">
             {CONSENT_LABEL}
           </span>
         </label>
+        {w.inPolish && (
+          <p className="text-muted mt-1 pl-8 text-sm">
+            {w.inPolish}: {CONSENT_LABEL_PL}
+          </p>
+        )}
 
         {errors.consent && (
           <p id="consent-error" className="text-fail mt-2 text-sm" role="alert">
@@ -197,17 +266,31 @@ export function SmsOptInForm() {
           </p>
         )}
 
-        <p className="text-ink-2 mt-4 max-w-[62ch] text-sm leading-relaxed">
+        <p
+          lang="en"
+          className="text-ink-2 mt-4 max-w-[62ch] text-sm leading-relaxed"
+        >
           {CONSENT_DISCLOSURE}
         </p>
+        {w.inPolish && (
+          <p className="text-muted mt-3 max-w-[62ch] text-sm leading-relaxed">
+            {w.inPolish}: {CONSENT_DISCLOSURE_PL}
+          </p>
+        )}
 
         <p className="text-muted mt-3 text-sm">
-          <Link href="/terms" className="hover:text-ink underline">
-            Terms of Service
+          <Link
+            href={localizedHref("/terms", locale)}
+            className="hover:text-ink underline"
+          >
+            {w.terms}
           </Link>
-          {" and "}
-          <Link href="/privacy" className="hover:text-ink underline">
-            Privacy Policy
+          {w.and}
+          <Link
+            href={localizedHref("/privacy", locale)}
+            className="hover:text-ink underline"
+          >
+            {w.privacy}
           </Link>
           .
         </p>
@@ -218,7 +301,7 @@ export function SmsOptInForm() {
           className="border-fail text-ink border-l-2 py-2 pl-4 text-sm"
           role="alert"
         >
-          {message} You can always email{" "}
+          {message} {w.alwaysEmail}{" "}
           <a href={`mailto:${site.email}`} className="font-semibold underline">
             {site.email}
           </a>
@@ -232,11 +315,9 @@ export function SmsOptInForm() {
           disabled={status === "sending"}
           className="bg-grow text-grow-ink px-7 py-3.5 text-sm font-bold transition-opacity duration-200 hover:opacity-90 disabled:opacity-60"
         >
-          {status === "sending" ? "Saving..." : "Turn the alerts on"}
+          {status === "sending" ? w.sending : w.send}
         </button>
-        <p className="text-muted text-sm">
-          Nothing is sent to your phone until a person has checked this.
-        </p>
+        <p className="text-muted text-sm">{w.checked}</p>
       </div>
     </form>
   );
@@ -253,6 +334,7 @@ export function SmsOptInForm() {
  */
 function Field({
   label,
+  w,
   name,
   error,
   required,
@@ -260,6 +342,7 @@ function Field({
   children,
 }: {
   label: string;
+  w: { required: string; optional: string };
   name: string;
   error?: string;
   required?: boolean;
@@ -280,8 +363,8 @@ function Field({
     <div className="grid gap-1.5">
       <label htmlFor={name} className="label text-muted flex gap-2">
         {label}
-        {required && <span className="text-grow">required</span>}
-        {optional && <span className="text-muted">optional</span>}
+        {required && <span className="text-grow">{w.required}</span>}
+        {optional && <span className="text-muted">{w.optional}</span>}
       </label>
       {control}
       {error && (

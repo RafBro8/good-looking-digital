@@ -40,7 +40,7 @@ export const townPlSlugs: Readonly<Record<string, string>> = {
 export const PL_SERVICES_BASE = "/pl/uslugi";
 
 /**
- * The single pages translated in stage 3, English path to Polish path. The
+ * The single pages, English path to Polish path. The
  * case studies keep their English slugs under the Polish showcase, because
  * each one is a project's name rather than a word to translate. pl-work.ts
  * checks at build time that every case study is listed.
@@ -52,6 +52,12 @@ export const pagePlPaths: Readonly<Record<string, string>> = {
   "/pricing": "/pl/wycena",
   "/about": "/pl/o-nas",
   "/contact": "/pl/kontakt",
+  // Stage 4b. The two legal pages are translations to read; the English ones
+  // stay binding, and each Polish page says so at the top.
+  "/sign": "/pl/podpis",
+  "/privacy": "/pl/prywatnosc",
+  "/terms": "/pl/regulamin",
+  "/text-alerts": "/pl/powiadomienia-sms",
 };
 
 /** Where the Polish showcase lives; case studies sit under it. */

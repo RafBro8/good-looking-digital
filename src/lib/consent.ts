@@ -23,6 +23,8 @@
  * junk row and nothing else.
  */
 
+import type { Locale } from "@/lib/i18n";
+
 /**
  * The words beside the checkbox, and the words stored with the record.
  *
@@ -49,6 +51,57 @@ export const CONSENT_DISCLOSURE = [
  */
 export const CONSENT_VERSION = "2026-10-14";
 
+/**
+ * The Polish page's reading aid, shown under the English wording above.
+ *
+ * The English is what the box is ticked against and what the campaign is
+ * registered with, so it stays on the Polish page word for word. This is a
+ * translation beneath it, and a record made on the Polish page stores it as
+ * well, because it was on the screen too.
+ */
+export const CONSENT_LABEL_PL =
+  "Tak, wyślij mi SMS, gdy na mojej stronie pojawi się zapytanie.";
+
+export const CONSENT_DISCLOSURE_PL = [
+  "Good Looking Digital LLC wyśle SMS na podany wyżej numer komórkowy za każdym razem, gdy ktoś wyśle formularz na Twojej stronie. Jedna wiadomość na zapytanie, co w większości firm oznacza kilka tygodniowo. Bez marketingu, bez harmonogramu, bez zestawień.",
+  "Zgoda nie jest warunkiem zakupu ani żadnej usługi, którą świadczymy. Twój plan, cena i strona są dokładnie takie same, niezależnie od tego, czy to zaznaczysz.",
+  "Częstotliwość wiadomości jest różna. Mogą obowiązywać opłaty za wiadomości i transmisję danych. Odpowiedz STOP, aby zrezygnować, HELP, aby uzyskać pomoc.",
+].join(" ");
+
+/** The form's own messages, in the language of the page it was sent from. */
+export const consentMessages = {
+  en: {
+    nameMissing: "We need a name to match this to your account.",
+    tooLong: "That is longer than we can store.",
+    phoneMissing: "The alerts need a mobile number to go to.",
+    phoneLong: "That is longer than a phone number.",
+    phoneBad: "Ten digits, including the area code.",
+    consentMissing: "Tick the box if you want the alerts turned on.",
+    notSaved:
+      "We could not record that just now, and we will not turn the alerts on without a record of you asking. Please email us and we will sort it out.",
+    tooMany:
+      "That is a few attempts in a short time. Give it an hour, or just email us.",
+  },
+  pl: {
+    nameMissing:
+      "Potrzebujemy imienia i nazwiska, żeby dopasować to do Twojego konta.",
+    tooLong: "To więcej, niż możemy zapisać.",
+    phoneMissing: "Powiadomienia potrzebują numeru komórkowego.",
+    phoneLong: "To za długie jak na numer telefonu.",
+    phoneBad: "Dziesięć cyfr, razem z numerem kierunkowym.",
+    consentMissing: "Zaznacz pole, jeśli chcesz włączyć powiadomienia.",
+    notSaved:
+      "Nie udało się tego teraz zapisać, a bez zapisu Twojej prośby nie włączymy powiadomień. Napisz do nas e-mail, a wszystko załatwimy.",
+    tooMany:
+      "Sporo prób w krótkim czasie. Spróbuj za godzinę albo po prostu napisz do nas e-mail.",
+  },
+} as const;
+
+/** Polish only when the Polish page says so; anything else is English. */
+export function consentLocale(input: Partial<ConsentInput>): Locale {
+  return input.locale === "pl" ? "pl" : "en";
+}
+
 export interface ConsentInput {
   name: string;
   business?: string;
@@ -57,6 +110,8 @@ export interface ConsentInput {
   consent?: boolean;
   /** Honeypot, same as the lead form. Real people never see it. */
   website?: string;
+  /** Which page it was sent from. Absent means the English one. */
+  locale?: Locale;
 }
 
 export interface StoredConsent {
@@ -71,6 +126,11 @@ export interface StoredConsent {
   label: string;
   disclosure: string;
   version: string;
+  /**
+   * Only on a record made on the Polish page: the translation that sat under
+   * the English wording. The English above is still what was ticked.
+   */
+  translation?: { locale: "pl"; label: string; disclosure: string };
   at: Date;
   userAgent?: string;
 }
@@ -92,33 +152,34 @@ function looksLikeUsMobile(value: string): boolean {
 
 export function validateConsent(input: Partial<ConsentInput>): ConsentErrors {
   const errors: ConsentErrors = {};
+  const m = consentMessages[consentLocale(input)];
 
   const name = (input.name ?? "").trim();
   if (name.length < 2) {
-    errors.name = "We need a name to match this to your account.";
+    errors.name = m.nameMissing;
   } else if (name.length > MAX.name) {
-    errors.name = "That is longer than we can store.";
+    errors.name = m.tooLong;
   }
 
   const business = (input.business ?? "").trim();
   if (business.length > MAX.business) {
-    errors.business = "That is longer than we can store.";
+    errors.business = m.tooLong;
   }
 
   const phone = (input.phone ?? "").trim();
   if (!phone) {
-    errors.phone = "The alerts need a mobile number to go to.";
+    errors.phone = m.phoneMissing;
   } else if (phone.length > MAX.phone) {
-    errors.phone = "That is longer than a phone number.";
+    errors.phone = m.phoneLong;
   } else if (!looksLikeUsMobile(phone)) {
-    errors.phone = "Ten digits, including the area code.";
+    errors.phone = m.phoneBad;
   }
 
   // The one field that is allowed to block the form. Submitting this page
   // with the box empty is not a decision we should record either way: there
   // is nothing to store and nothing to turn on.
   if (input.consent !== true) {
-    errors.consent = "Tick the box if you want the alerts turned on.";
+    errors.consent = m.consentMissing;
   }
 
   return errors;
@@ -146,5 +207,14 @@ export function normalizeConsent(
     label: CONSENT_LABEL,
     disclosure: CONSENT_DISCLOSURE,
     version: CONSENT_VERSION,
+    ...(consentLocale(input) === "pl"
+      ? {
+          translation: {
+            locale: "pl" as const,
+            label: CONSENT_LABEL_PL,
+            disclosure: CONSENT_DISCLOSURE_PL,
+          },
+        }
+      : {}),
   };
 }

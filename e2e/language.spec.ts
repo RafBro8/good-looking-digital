@@ -66,6 +66,61 @@ test("a first visit is in English, unless the phone is set to Polish", async ({
   await polish.close();
 });
 
+/**
+ * The owner saw Polish on an English laptop and asked for this to be
+ * triple-checked. The only thing that sends the root to Polish is a Polish
+ * first language or a click on PL, so every other setup must stay English,
+ * including the ones most likely to trip a looser check.
+ */
+test("nobody whose first language is not Polish is sent to Polish", async ({
+  browser,
+}) => {
+  const setups: { name: string; languages: string[] }[] = [
+    { name: "US English", languages: ["en-US", "en"] },
+    { name: "British English", languages: ["en-GB", "en"] },
+    {
+      name: "English first, Polish second",
+      languages: ["en-US", "pl-PL", "pl"],
+    },
+    { name: "Spanish", languages: ["es-MX", "es"] },
+    { name: "Ukrainian", languages: ["uk-UA", "uk"] },
+    { name: "no language at all", languages: [] },
+  ];
+
+  for (const { name, languages } of setups) {
+    const context = await browser.newContext({
+      locale: languages[0] ?? "en-US",
+    });
+    await context.addInitScript((list) => {
+      Object.defineProperty(navigator, "languages", { get: () => list });
+      Object.defineProperty(navigator, "language", {
+        get: () => list[0] ?? "",
+      });
+    }, languages);
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page, name).toHaveURL(/\/$/);
+    await expect(page.locator("html"), name).toHaveAttribute("lang", "en");
+    await expect(page.locator("h1"), name).toHaveText(
+      "Looks good. Works even better.",
+    );
+    await context.close();
+  }
+
+  // Reading a Polish page, say from a search result, is not a choice. Only a
+  // click on PL is, so the root stays English afterwards.
+  const context = await browser.newContext({ locale: "en-US" });
+  const page = await context.newPage();
+  await page.goto("/pl/o-nas");
+  await page.goto("/pl/kontakt");
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/$/);
+  expect(await page.evaluate(() => localStorage.getItem("gld-lang"))).toBe(
+    null,
+  );
+  await context.close();
+});
+
 test("the language switch keeps you on the same page", async ({ page }) => {
   await page.goto("/");
   const header = page.locator("header");
