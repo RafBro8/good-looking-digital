@@ -434,7 +434,7 @@ export const testRun = {
       ms: "2.1s",
     },
     {
-      name: "an address that does not exist gets the not-found page in its own language",
+      name: "an address that does not exist gets the English not-found page, Polish ones too",
       ms: "977ms",
     },
     { name: "the row you clicked is the row that gets marked", ms: "1.4s" },

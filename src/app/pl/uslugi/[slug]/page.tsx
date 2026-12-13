@@ -15,14 +15,10 @@ import { site } from "@/lib/site";
 /**
  * The service pages in Polish, at Polish addresses (pl-slugs.ts). Same
  * layout as the English pages, with the words from pl-services.ts. Static,
- * and anything not in the list is the Polish 404.
+ * and anything not in the list is a 404, exactly like the English pages.
  */
 
-// True on purpose: an unknown address then reaches notFound() below, inside
-// the Polish layout, and gets the Polish 404 (app/pl/not-found.tsx) rendered
-// on the server. With false it was turned away before any Polish code ran,
-// and the top-level 404 had to guess the language in the browser.
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: servicePlSlugs[service.slug] }));
@@ -35,7 +31,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const english = serviceByPolishSlug(slug);
-  if (!english) return { title: "404" };
+  if (!english) return {};
 
   const service = servicePlFor(english);
   const path = polishServicePath(english.slug);
