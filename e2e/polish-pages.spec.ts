@@ -319,6 +319,17 @@ test("an address that does not exist gets the English not-found page, Polish one
       page.getByRole("link", { name: notFoundWords.home }),
       address,
     ).toHaveAttribute("href", "/");
+    // No page to switch language on, so EN | PL offers the two home pages
+    // (on Vercel the pathname here is "/_not-found", which was a dead end).
+    const header = page.locator("header");
+    await expect(
+      header.locator('a[hreflang="en"]').first(),
+      address,
+    ).toHaveAttribute("href", "/");
+    await expect(
+      header.locator('a[hreflang="pl"]').first(),
+      address,
+    ).toHaveAttribute("href", "/pl");
   }
   expect(errors).toEqual([]);
 });

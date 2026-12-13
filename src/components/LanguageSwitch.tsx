@@ -23,19 +23,31 @@ import {
  * The choice is remembered in localStorage, never a cookie (the privacy
  * notice promises none), so a visitor who picked Polish lands on the Polish
  * home page next time they come back to the root.
+ *
+ * On the 404 page both sides go to the home pages. The pathname is no use
+ * there: Vercel serves a prebuilt page whose pathname is "/_not-found", and
+ * the address that was asked for does not exist in either language anyway.
  */
 export function LanguageSwitch({
   locale,
+  notFound = false,
   className,
 }: {
   locale: Locale;
+  notFound?: boolean;
   className?: string;
 }) {
   const pathname = usePathname() ?? "/";
-  const english =
-    locale === "en" ? pathname : (englishPathFor(pathname) ?? "/");
-  const polish =
-    locale === "pl" ? pathname : (polishPathFor(pathname) ?? "/pl");
+  const english = notFound
+    ? "/"
+    : locale === "en"
+      ? pathname
+      : (englishPathFor(pathname) ?? "/");
+  const polish = notFound
+    ? "/pl"
+    : locale === "pl"
+      ? pathname
+      : (polishPathFor(pathname) ?? "/pl");
 
   function remember(choice: Locale) {
     try {
