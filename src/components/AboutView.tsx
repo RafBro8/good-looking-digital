@@ -76,11 +76,7 @@ export function AboutView({ locale }: { locale: Locale }) {
                       {about.portrait.greeting}
                     </p>
                     <p className="text-ink-2 mt-1 text-lg leading-snug">
-                      {pl ? (
-                        <TaglineWithSmirk text={about.portrait.tagline} />
-                      ) : (
-                        about.portrait.tagline
-                      )}
+                      {about.portrait.tagline}
                     </p>
                     <p className="label text-muted mt-3">
                       {about.portrait.role}
@@ -266,46 +262,5 @@ export function AboutView({ locale }: { locale: Locale }) {
 
       <SiteFooter locale={locale} />
     </>
-  );
-}
-
-/** The last word and the smirk stay on one line, so the face never wraps alone. */
-function TaglineWithSmirk({ text }: { text: string }) {
-  const cut = text.lastIndexOf(" ") + 1;
-  return (
-    <>
-      {text.slice(0, cut)}
-      <span className="whitespace-nowrap">
-        {text.slice(cut)}
-        <SideEyeSmirk />
-      </span>
-    </>
-  );
-}
-
-/**
- * A small side-eye smirk drawn in the site's coral, after the Polish
- * tagline. Drawn rather than a system emoji so it looks the same on every
- * phone, and hidden from screen readers, which would otherwise announce it.
- */
-function SideEyeSmirk() {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      aria-hidden="true"
-      focusable="false"
-      className="text-grow ml-2 inline-block h-[1.3em] w-[1.3em] align-[-0.3em]"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="16" cy="16" r="13" />
-      <path d="M8.5 11.5h5M18 11.5h5" />
-      <circle cx="12.4" cy="13.6" r="1.3" fill="currentColor" stroke="none" />
-      <circle cx="21.9" cy="13.6" r="1.3" fill="currentColor" stroke="none" />
-      <path d="M11 21q5 1.5 10-2" />
-    </svg>
   );
 }

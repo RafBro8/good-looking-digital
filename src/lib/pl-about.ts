@@ -17,7 +17,8 @@ export const aboutPl: Widen<typeof about> = {
     height: about.portrait.height,
     alt: "Rafał, założyciel Good Looking Digital, w szarym garniturze, uśmiechnięty, z założonymi rękami",
     greeting: "Cześć, jestem Rafał.",
-    tagline: "„Good Looking” w nazwie to o stronach. Sprawdzałem.",
+    tagline:
+      "„Good Looking” dotyczy stron. Za wygląd właściciela firma nie odpowiada.",
     role: "Założyciel, Good Looking Digital",
   },
   metaTitle: "O nas",
