@@ -40,8 +40,17 @@ const bookCall = { en: "Book a call", pl: "Umów rozmowę" } as const;
  * On a Polish page every link goes to the Polish twin where one exists and to
  * the English page where it does not yet (see i18n.ts), so the header never
  * needs editing as pages are translated.
+ *
+ * `notFound` is for the 404 page: there is no page to switch language on, so
+ * the switch offers the two home pages instead.
  */
-export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
+export function SiteHeader({
+  locale = "en",
+  notFound = false,
+}: {
+  locale?: Locale;
+  notFound?: boolean;
+}) {
   const href = (path: string) => localizedHref(path, locale);
   return (
     <header className="border-rule/70 bg-paper/80 sticky top-0 z-50 border-b backdrop-blur-md">
@@ -102,7 +111,7 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
                 Below lg the toggle lives in the compact row instead, so
                 exactly one is on screen at any width. */}
             <span className="hidden items-center gap-2.5 lg:inline-flex">
-              <LanguageSwitch locale={locale} />
+              <LanguageSwitch locale={locale} notFound={notFound} />
               <ThemeToggle locale={locale} />
             </span>
             <Link
@@ -146,7 +155,11 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
           {/* The language switch joins the toggle on the side that may never
               be pushed off screen; the nav is the part that gives way. */}
           <div className="flex shrink-0 items-center gap-2">
-            <LanguageSwitch locale={locale} className="[&_a]:py-3" />
+            <LanguageSwitch
+              locale={locale}
+              notFound={notFound}
+              className="[&_a]:py-3"
+            />
             <ThemeToggle className="shrink-0 py-3" locale={locale} iconOnly />
           </div>
         </div>

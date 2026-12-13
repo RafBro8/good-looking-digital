@@ -34,7 +34,7 @@ export function NotFoundView() {
   const w = notFoundWords;
   return (
     <div lang="en" className="contents">
-      <SiteHeader />
+      <SiteHeader notFound />
       <main>
         <section className="py-[clamp(3.5rem,2rem+6vw,7rem)]">
           <Container>
