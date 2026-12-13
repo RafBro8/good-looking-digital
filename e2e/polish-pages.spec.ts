@@ -287,20 +287,40 @@ test("the Polish quote form answers in Polish, and the enquiry arrives marked Po
 test("an address that does not exist gets the not-found page in its own language", async ({
   page,
 }) => {
-  for (const [address, locale] of [
-    ["/pl/nie-ma-takiej-strony", "pl"],
-    ["/pl/realizacje/nie-ma", "pl"],
-    ["/no-such-page", "en"],
+  // A swap in the browser is not good enough: it flashes English and React
+  // reports a mismatch (error #418). So the server's own HTML is checked too,
+  // and a React error fails the test. Only React's: WebKit also reports the
+  // link prefetches it cancels on every page.goto, which is not this page.
+  const errors: string[] = [];
+  page.on("pageerror", (error) => {
+    if (/react|hydrat|#41[89]|#42[35]/i.test(error.message))
+      errors.push(error.message);
+  });
+
+  for (const [address, locale, fromServer] of [
+    ["/pl/nie-ma-takiej-strony", "pl", true],
+    ["/pl/uslugi/nie-ma", "pl", true],
+    ["/pl/realizacje/nie-ma", "pl", true],
+    // Deeper than any Polish page: the one case the browser has to settle.
+    ["/pl/nie/ma", "pl", false],
+    ["/no-such-page", "en", true],
   ] as const) {
     const response = await page.goto(address);
     expect(response?.status(), address).toBe(404);
+    if (fromServer) {
+      expect(await response?.text(), address).toContain(
+        notFoundWords[locale].title,
+      );
+    }
     await expect(page.locator("html"), address).toHaveAttribute("lang", locale);
     await expect(page.locator("h1"), address).toHaveText(
       notFoundWords[locale].title,
     );
+    await expect(page, address).toHaveTitle(/^404 - /);
     await expect(
       page.getByRole("link", { name: notFoundWords[locale].home }),
       address,
     ).toHaveAttribute("href", locale === "pl" ? "/pl" : "/");
   }
+  expect(errors).toEqual([]);
 });

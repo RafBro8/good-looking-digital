@@ -1,14 +1,22 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
 
 /**
- * Shows the Polish or the English version of something by the address.
+ * Shows the Polish or the English version by the address, for the top-level
+ * 404 only.
  *
- * Only for the 404 page. An unknown address is handled at the top of the app,
- * outside the Polish layout, so the server does not know which language the
- * visitor was in. Both versions are rendered on the server and passed in; the
- * address picks one, during server rendering as well as in the browser.
+ * Most unknown Polish addresses never get here: the Polish pages send them to
+ * app/pl/not-found.tsx, rendered in Polish on the server. What is left is an
+ * address with more parts than any Polish page has (/pl/a/b). That 404 is
+ * built once, ahead of time, when no address is known, so the server's copy is
+ * English, and the address can only be read in the browser.
+ *
+ * The server snapshot is "English" and the browser's is the real answer, so
+ * React hydrates the English it was sent and then swaps, instead of finding
+ * the page changed under it (the mismatch error this used to cause).
  */
 export function ByLanguage({
   en,
@@ -17,8 +25,10 @@ export function ByLanguage({
   en: React.ReactNode;
   pl: React.ReactNode;
 }) {
-  const pathname = usePathname() ?? "/";
-  const polish = pathname === "/pl" || pathname.startsWith("/pl/");
-
+  const polish = useSyncExternalStore(
+    subscribe,
+    () => /^\/pl(\/|$)/.test(window.location.pathname),
+    () => false,
+  );
   return <>{polish ? pl : en}</>;
 }
