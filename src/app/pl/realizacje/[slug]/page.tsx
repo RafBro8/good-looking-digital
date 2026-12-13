@@ -13,10 +13,15 @@ import {
 
 /**
  * The case studies in Polish. Same slugs as the English pages, under the
- * Polish showcase, with the words from pl-work.ts. Anything else is a 404.
+ * Polish showcase, with the words from pl-work.ts. Anything else is the
+ * Polish 404.
  */
 
-export const dynamicParams = false;
+// True on purpose: an unknown address then reaches notFound() below, inside
+// the Polish layout, and gets the Polish 404 (app/pl/not-found.tsx) rendered
+// on the server. With false it was turned away before any Polish code ran,
+// and the top-level 404 had to guess the language in the browser.
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return caseStudyProjects.map((project) => ({
@@ -38,7 +43,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = polishProject(slug);
-  if (!project) return {};
+  if (!project) return { title: "404" };
   return polishMetadata({
     englishPath: `/work/${slug}`,
     title: project.caseStudy.metaTitle,
