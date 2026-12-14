@@ -1029,7 +1029,7 @@ export const about = {
   story: [
     "Most of that time has been on enterprise applications used by thousands of people, at a Fortune 5 company and other large American names. Front end in React and Angular, back end in Java and Spring Boot or Node, SQL and MongoDB behind it, AWS and Google Cloud underneath, and testing at every level from unit to end-to-end.",
     "The range is deliberate. Working across all of it means a project is not passed between three companies before it is finished. It also means the person you speak to on the first call is the person writing the code, and the person who answers when something breaks two years later. Agencies tend to put a salesperson in front and someone junior behind.",
-    "The part I keep coming back to is the front end, and the person on the other side of it. Plenty of people can make something look good, and plenty can make something work. Doing both on the same project, with no handoff in the middle, is what the name means.",
+    "What I care about most is the whole product: how it looks, how well it works, and how it feels to the person on the other side of the screen. Plenty of people can make something look good, and plenty can make something work. Doing both on the same project, with no handoff in the middle, is what the name means.",
   ],
   /**
    * One real project, told plainly. No client named and no confidential
