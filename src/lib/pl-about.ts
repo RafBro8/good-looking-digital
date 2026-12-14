@@ -24,13 +24,13 @@ export const aboutPl: Widen<typeof about> = {
   metaTitle: "O nas",
   metaDescription:
     "Blisko dwadzieścia lat w branży technologicznej, ostatnie dziesięć przy budowie oprogramowania full-stack dla dużych firm, w tym dla firmy z listy Fortune 5. Teraz strony i aplikacje dla firm z Mokeny, całego Chicagoland i każdego miejsca, gdzie jest przeglądarka.",
-  heroTitle: "Inżynier, któremu zależy na tym, jak to wygląda.",
+  heroTitle: "Inżynier, któremu zależy na tym, jak strona wygląda i działa.",
   heroLede:
     "Blisko dwadzieścia lat w branży technologicznej. Ostatnie dziesięć przy budowie oprogramowania full-stack dla dużych amerykańskich firm, w tym dla firmy z listy Fortune 5. Siedziba w Illinois, praca w całym Chicagoland - i wszędzie tam, gdzie jest przeglądarka.",
   story: [
     "Większość tego czasu to aplikacje korporacyjne, z których korzystają tysiące ludzi, w firmie z listy Fortune 5 i w innych dużych amerykańskich firmach. Frontend w React i Angularze, backend w Javie i Spring Boot albo w Node, pod spodem SQL i MongoDB, AWS i Google Cloud, a do tego testy na każdym poziomie, od jednostkowych po end-to-end.",
     "Ten zakres jest celowy. Praca na wszystkich poziomach oznacza, że projekt nie przechodzi przez trzy firmy, zanim zostanie skończony. Oznacza też, że osoba, z którą rozmawiasz przy pierwszym telefonie, to ta sama osoba, która pisze kod, i ta, która odbierze, gdy coś się zepsuje dwa lata później. Agencje zwykle stawiają z przodu handlowca, a z tyłu kogoś młodszego stażem.",
-    "Najbardziej ciągnie mnie do frontendu i do człowieka po drugiej stronie ekranu. Wiele osób potrafi sprawić, że coś dobrze wygląda, i wiele potrafi sprawić, że coś działa. Robienie jednego i drugiego w tym samym projekcie, bez przekazywania pracy w połowie, to właśnie to, co oznacza nazwa.",
+    "Najbardziej zależy mi na całym produkcie: na tym, jak wygląda, jak dobrze działa i jak wygodnie korzysta z niego człowiek po drugiej stronie ekranu. Wiele osób potrafi sprawić, że coś dobrze wygląda, i wiele potrafi sprawić, że coś działa. Robienie jednego i drugiego w tym samym projekcie, bez przekazywania pracy w połowie, to właśnie to, co oznacza nazwa.",
   ],
   signature: {
     eyebrow: "Projekt, z którego jestem najbardziej zadowolony",

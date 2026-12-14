@@ -1,11 +1,19 @@
 import { expect, test } from "@playwright/test";
 
 import { polishPathFor } from "@/lib/i18n";
+import {
+  CONSENT_DISCLOSURE,
+  CONSENT_DISCLOSURE_PL,
+  CONSENT_LABEL,
+  CONSENT_LABEL_PL,
+  digitsOf,
+} from "@/lib/consent";
 import { aboutPl } from "@/lib/pl-about";
 import { notFoundWords } from "@/components/NotFoundView";
 import { contactWords, formWords } from "@/lib/pl-contact";
 import { pathContentPl } from "@/lib/pl-paths";
 import { pricingWords } from "@/lib/pl-pricing";
+import { signingPl } from "@/lib/pl-sign";
 import { polishServicePath, servicePlFor } from "@/lib/pl-services";
 import { polishTownPath, townPlFor } from "@/lib/pl-towns";
 import { workMetaPl, workProjectPl } from "@/lib/pl-work";
@@ -66,7 +74,7 @@ test("every service and town page has a Polish twin, and each points at the othe
   }
 });
 
-/** The stage 3 and 4a pages, each with the heading its Polish twin should show. */
+/** The single pages, each with the heading its Polish twin should show. */
 const singlePages = [
   { english: "/grow", heading: pathContentPl.grow.heroTitle },
   { english: "/platform", heading: pathContentPl.platform.heroTitle },
@@ -74,13 +82,20 @@ const singlePages = [
   { english: "/pricing", heading: pricingWords.pl.heroTitle },
   { english: "/about", heading: aboutPl.heroTitle },
   { english: "/contact", heading: contactWords.pl.title },
+  { english: "/sign", heading: signingPl.title },
+  {
+    english: "/privacy",
+    heading: "Co zbieramy i czego nigdy z tym nie robimy",
+  },
+  { english: "/terms", heading: "Regulamin" },
+  { english: "/text-alerts", heading: "SMS, gdy ktoś wyśle zapytanie" },
   ...caseStudyProjects.map((project) => ({
     english: `/work/${project.caseStudy.slug}`,
     heading: workProjectPl(project).caseStudy!.title,
   })),
 ];
 
-test("Grow, Platform, the showcase, pricing, about and contact each have a Polish twin that points back", async ({
+test("every single page has a Polish twin that points back", async ({
   page,
 }) => {
   for (const { english, heading } of singlePages) {
@@ -332,4 +347,89 @@ test("an address that does not exist gets the English not-found page, Polish one
     ).toHaveAttribute("href", "/pl");
   }
   expect(errors).toEqual([]);
+});
+
+test("the Polish legal pages say the English is binding, and link to it", async ({
+  page,
+}) => {
+  for (const english of ["/privacy", "/terms", "/text-alerts"]) {
+    const polish = polishPathFor(english)!;
+    await page.goto(polish);
+    const note = page.getByText("Wiążąca jest wersja angielska");
+    await expect(note, polish).toBeVisible();
+    await expect(note.getByRole("link"), polish).toHaveAttribute(
+      "href",
+      english,
+    );
+  }
+
+  // The sentences the carriers require word for word stay in English on the
+  // Polish pages too, marked as English, beside their translation.
+  await page.goto("/pl/prywatnosc");
+  await expect(
+    page.locator('[lang="en"]', {
+      hasText:
+        "We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.",
+    }),
+  ).toHaveCount(1);
+  await page.goto("/pl/regulamin");
+  await expect(
+    page.locator('[lang="en"]', {
+      hasText: "Message and data rates may apply.",
+    }),
+  ).toHaveCount(1);
+  await expect(
+    page.locator('[lang="en"]', {
+      hasText: "Lead alerts by text are optional",
+    }),
+  ).toHaveCount(1);
+});
+
+test("the Polish text alert form records the English wording and the translation shown under it", async ({
+  page,
+}) => {
+  await withDb((db) => db.collection("rate_limits").deleteMany({}));
+  const mobile = "630-555-0177";
+  await page.goto("/pl/powiadomienia-sms");
+
+  const box = page.locator("#consent");
+  await expect(box).not.toBeChecked();
+  const shown = (await page.locator("fieldset").innerText()).replace(
+    /\s+/g,
+    " ",
+  );
+  for (const words of [
+    CONSENT_LABEL,
+    CONSENT_DISCLOSURE,
+    CONSENT_LABEL_PL,
+    CONSENT_DISCLOSURE_PL,
+  ])
+    expect(shown).toContain(words);
+
+  // An unticked box is refused, in Polish.
+  await page.locator("#name").fill("Anna Nowak");
+  await page.locator("#phone").fill(mobile);
+  await page.getByRole("button", { name: "Włącz powiadomienia" }).click();
+  await expect(page.locator("#consent-error")).toHaveText(
+    "Zaznacz pole, jeśli chcesz włączyć powiadomienia.",
+  );
+
+  await box.check();
+  await page.getByRole("button", { name: "Włącz powiadomienia" }).click();
+  await expect(page.getByRole("status")).toContainText("Zapisane.", {
+    timeout: 20_000,
+  });
+
+  const record = await withDb((db) =>
+    db
+      .collection("sms_consents")
+      .findOne({ phone: digitsOf(mobile) }, { sort: { at: -1 } }),
+  );
+  expect(record?.label).toBe(CONSENT_LABEL);
+  expect(record?.disclosure).toBe(CONSENT_DISCLOSURE);
+  expect(record?.translation).toEqual({
+    locale: "pl",
+    label: CONSENT_LABEL_PL,
+    disclosure: CONSENT_DISCLOSURE_PL,
+  });
 });

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container, Eyebrow, Section } from "@/components/ui";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { languageAlternates } from "@/lib/i18n";
 import { SmsOptInForm } from "@/components/SmsOptInForm";
 import { site } from "@/lib/site";
 
@@ -32,7 +33,10 @@ export const metadata: Metadata = {
   title: "Turn on text alerts",
   description:
     "Optional text alerts for Good Looking Digital clients: a message to your phone each time someone enquires through your website. Not a condition of any service, and you can stop them at any time.",
-  alternates: { canonical: "/text-alerts" },
+  alternates: {
+    canonical: "/text-alerts",
+    languages: languageAlternates("/text-alerts"),
+  },
 };
 
 const programme = [

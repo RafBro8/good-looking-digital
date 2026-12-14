@@ -148,5 +148,7 @@ test.describe("the text alert opt-in", () => {
     expect(record?.phoneAsGiven).toBe(TEST_MOBILE);
     expect(record?.label).toBe(CONSENT_LABEL);
     expect(record?.disclosure).toBe(CONSENT_DISCLOSURE);
+    // A translation is only stored when one was on the screen.
+    expect(record?.translation).toBeUndefined();
   });
 });

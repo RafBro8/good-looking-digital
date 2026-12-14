@@ -4,7 +4,9 @@ import Link from "next/link";
 import { Container, Eyebrow, Section } from "@/components/ui";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { languageAlternates } from "@/lib/i18n";
 import { site } from "@/lib/site";
+import { CLAUSE_12_6 } from "@/lib/sms-terms";
 
 /**
  * Terms of Service.
@@ -23,25 +25,16 @@ import { site } from "@/lib/site";
  * reproduced in full, but for the opposite reason to before: the first
  * version of it granted consent, the campaign was rejected under code 30923
  * for exactly that, and the quote now exists to show a reviewer that the
- * agreement disclaims consent in its own words.
+ * agreement disclaims consent in its own words. The clause itself lives in
+ * sms-terms.ts, because the Polish terms quote it too.
  */
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "Terms for using goodlookingdigital.com, and the SMS terms of the lead alert programme: who receives messages, how often, and how to stop them.",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/terms", languages: languageAlternates("/terms") },
 };
-
-/**
- * Clause 12.6, word for word as it appears in the signed agreement.
- *
- * Reproduced here rather than summarised because its job now is to show a
- * carrier reviewer that the agreement explicitly disclaims consent. The
- * previous version granted it, which is what got the campaign rejected under
- * code 30923, so the quote has to be exact or it proves nothing.
- */
-const CLAUSE = `Lead alerts by text are optional and sit outside this agreement. Signing this does not sign you up to them, and gives us no permission to text you. If you want them, you turn them on yourself at goodlookingdigital.com/text-alerts, where you give us a mobile number and tick a box that is not ticked for you. Consent is not a condition of this agreement or of any service in it, and declining changes nothing about your fees, your deliverables or your care plan. Where you have opted in, those texts go only to you, never to the person who enquired. Message and data rates from your carrier may apply. Reply STOP to any of them and they stop, and tell us if the number changes. You can turn them off at any time by asking.`;
 
 const siteTerms = [
   {
@@ -205,10 +198,8 @@ export default function TermsPage() {
                 Client services agreement, clause 12.6
               </figcaption>
               <p className="font-display mt-4 text-lg leading-relaxed">
-                <span className="font-semibold">
-                  Text alerts, if you ask for them.
-                </span>{" "}
-                {CLAUSE}
+                <span className="font-semibold">{CLAUSE_12_6.heading}</span>{" "}
+                {CLAUSE_12_6.body}
               </p>
             </figure>
 
