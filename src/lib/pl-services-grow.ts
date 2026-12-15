@@ -287,7 +287,7 @@ export const growServicesPl: Record<string, ServiceCopy> = {
       },
       {
         title: "Profile należą do Ciebie. Hasła zostają u Ciebie.",
-        body: "Każda strona jest zakładana na Twoje konto, a hasła zostają u Ciebie. Gdzie platforma pozwala właścicielowi dodać menedżera, pracujemy w ten sposób. Gdzie nie pozwala, zakładamy wszystko razem z Tobą, więc Twój login nigdy nie wychodzi z Twoich rąk. Jeśli przestaniemy współpracować, zostają Ci strony, opinie i cała historia.",
+        body: "Każda strona jest zakładana na Twoje konto. Gdzie platforma pozwala właścicielowi dodać menedżera, pracujemy w ten sposób. Gdzie nie pozwala, zakładamy wszystko razem z Tobą, więc Twój login nigdy nie wychodzi z Twoich rąk. Jeśli przestaniemy współpracować, zostają Ci strony, opinie i cała historia.",
       },
     ],
     process: [

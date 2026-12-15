@@ -70,7 +70,7 @@ const goodBuildStudy: CaseStudy = {
     "The Good Build Co.: strona firmy budowlanej, która zostaje na krótkiej liście",
   metaDescription:
     "Jak zbudowana jest strona firmy budowlanej: najpierw proces, potem portfolio, najpierw zakres, potem liczby, i gotowa strona, którą wykonawca może kupić w całości.",
-  eyebrow: "Case study, do kupienia",
+  eyebrow: "Historia projektu, do kupienia",
   title: "Właściciele domów nie wybierają wykonawcy. Skreślają kolejnych.",
   lede: "Zanim ktoś otworzy stronę wykonawcy, ma już otwarte trzy karty i szuka powodu, żeby zamknąć dwie z nich. Ta strona jest zbudowana wokół tego faktu, dlatego zaczyna od tego, jak przebiega praca, a nie od tego, jak dobrze wygląda jej efekt.",
   brief: [
@@ -129,7 +129,7 @@ const kreworxStudy: CaseStudy = {
     "Kreworx: oprogramowanie do planowania pracy ekip w terenie dla firm usługowych",
   metaDescription:
     "Jak powstał Kreworx: cztery perspektywy tego samego poranka, przesuwanie zleceń przeciąganiem i link dla klienta, który zastępuje telefon z pytaniem „o której przyjadą”.",
-  eyebrow: "Case study",
+  eyebrow: "Historia projektu",
   title: "Ten sam poranek, widziany z czterech krzeseł",
   lede: "Oprogramowanie do planowania pracy ekip w terenie to cztery produkty pod jedną nazwą. Właściciel, dyspozytor, technik i klient potrzebują tego samego wtorku, ale każdy musi go widzieć inaczej. Kreworx jest zbudowany wokół tego, a wersja demonstracyjna pozwala usiąść na każdym z czterech krzeseł.",
   brief: [
@@ -186,7 +186,7 @@ const goodToLoadStudy: CaseStudy = {
   metaTitle: "GoodToLoad: sprawdzanie danych bez ich wysyłania",
   metaDescription:
     "Jak powstał GoodToLoad: narzędzie w Pythonie do sprawdzania danych, które działa w przeglądarce, więc pliki nie opuszczają komputera, samo dobiera kontrole do danych i pozwala zmieniać i zapisywać reguły.",
-  eyebrow: "Case study",
+  eyebrow: "Historia projektu",
   title: "Narzędzie do sprawdzania danych, które nigdy ich nie widzi",
   lede: "Ktoś daje Ci arkusz i przysięga, że jest czysty. GoodToLoad go sprawdza i wskazuje wiersz i komórkę do poprawy: zdublowane identyfikatory, adresy e-mail, na które wiadomość nie dojdzie, niemożliwe daty, ujemne ceny, zamówienia, które się nie sumują. Działa w całości w Twojej przeglądarce, więc plik nie opuszcza komputera, na którym jest.",
   brief: [
