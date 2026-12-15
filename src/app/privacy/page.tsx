@@ -44,7 +44,7 @@ export const metadata: Metadata = {
  * be able to read this page and find the programme described.
  */
 
-const UPDATED = "9 December 2026";
+const UPDATED = "14 December 2026";
 
 const collected = [
   {
@@ -472,10 +472,11 @@ export default function PrivacyPage() {
               <div className="grid max-w-[62ch] gap-4">
                 <p className="text-ink-2">
                   Two small things, and neither is a cookie. If you use the
-                  light and dark switch or the English and Polish switch, we
-                  remember which you chose so the site does not change under you
-                  on your next visit. It is never sent to us, and clearing your
-                  browser data removes it.
+                  light and dark switch, we remember which you chose so the site
+                  does not change under you on your next visit. If you use the
+                  English and Polish switch, we remember that only until you
+                  close that browser tab. Neither is ever sent to us, and
+                  clearing your browser data removes both.
                 </p>
                 <p className="text-ink-2">
                   If you arrive from a link on GoodToLoad, our free data

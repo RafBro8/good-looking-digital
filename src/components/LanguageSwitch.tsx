@@ -20,9 +20,10 @@ import {
  * is rare, and a full load lets the boot script set <html lang> before first
  * paint instead of after hydration.
  *
- * The choice is remembered in localStorage, never a cookie (the privacy
- * notice promises none), so a visitor who picked Polish lands on the Polish
- * home page next time they come back to the root.
+ * The choice is remembered in sessionStorage, never a cookie (the privacy
+ * notice promises none), so a visitor who picked Polish stays on the Polish
+ * home page for the rest of the visit. Closing the browser forgets it, and the
+ * next visit starts from the browser's own language again.
  *
  * On the 404 page both sides go to the home pages. The pathname is no use
  * there: Vercel serves a prebuilt page whose pathname is "/_not-found", and
@@ -51,7 +52,7 @@ export function LanguageSwitch({
 
   function remember(choice: Locale) {
     try {
-      localStorage.setItem(LANG_STORAGE_KEY, choice);
+      sessionStorage.setItem(LANG_STORAGE_KEY, choice);
     } catch {
       // storage blocked - the link still works, it just is not remembered
     }

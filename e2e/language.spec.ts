@@ -4,9 +4,10 @@ import { expect, test } from "@playwright/test";
  * English and Polish.
  *
  * The Polish site is only worth having if a Polish reader can get to it in
- * one click, stays in it, and comes back to it. These check the switch, the
- * page itself, and the memory of the choice, which lives in localStorage and
- * a boot script rather than a cookie (the privacy notice promises none).
+ * one click and stays in it. These check the switch, the page itself, and the
+ * memory of the choice, which lives in sessionStorage and a boot script
+ * rather than a cookie (the privacy notice promises none). It lasts for the
+ * visit: closing the tab forgets it.
  */
 
 test("the Polish home page is in Polish", async ({ page }) => {
@@ -60,7 +61,7 @@ test("a first visit is in English, unless the phone is set to Polish", async ({
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
   // And a link to an English page is never redirected, Polish phone or not.
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => sessionStorage.clear());
   await page.goto("/about");
   await expect(page).toHaveURL(/\/about$/);
   await polish.close();
@@ -115,7 +116,7 @@ test("nobody whose first language is not Polish is sent to Polish", async ({
   await page.goto("/pl/kontakt");
   await page.goto("/");
   await expect(page).toHaveURL(/\/$/);
-  expect(await page.evaluate(() => localStorage.getItem("gld-lang"))).toBe(
+  expect(await page.evaluate(() => sessionStorage.getItem("gld-lang"))).toBe(
     null,
   );
   await context.close();
@@ -134,14 +135,16 @@ test("the language switch keeps you on the same page", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
-test("a visitor who chose Polish comes back to Polish", async ({ page }) => {
+test("a visitor who chose Polish stays in Polish for the visit", async ({
+  page,
+}) => {
   await page.goto("/");
   const header = page.locator("header");
 
   await header.getByRole("link", { name: "PL", exact: true }).first().click();
   await expect(page).toHaveURL(/\/pl$/);
 
-  // A fresh visit to the root lands on the Polish home page...
+  // Going back to the root during the visit lands on the Polish home page...
   await page.goto("/");
   await expect(page).toHaveURL(/\/pl$/);
 
@@ -150,6 +153,40 @@ test("a visitor who chose Polish comes back to Polish", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("h1")).toHaveText("Looks good. Works even better.");
+});
+
+/**
+ * The owner's call (14 Dec 2026): an English laptop that once clicked PL
+ * must not keep opening in Polish. The choice is for the visit, so a new tab,
+ * and a browser closed and reopened, start from the browser's language again.
+ * An old choice left in localStorage by the previous version is ignored and
+ * cleared.
+ */
+test("closing the tab forgets the language choice", async ({ browser }) => {
+  const context = await browser.newContext({ locale: "en-US" });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page
+    .locator("header")
+    .getByRole("link", { name: "PL", exact: true })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/pl$/);
+  await page.close();
+
+  const next = await context.newPage();
+  await next.goto("/");
+  await expect(next).toHaveURL(/\/$/);
+  await expect(next.locator("html")).toHaveAttribute("lang", "en");
+
+  // A visitor whose browser still holds the old, permanent choice.
+  await next.evaluate(() => localStorage.setItem("gld-lang", "pl"));
+  await next.goto("/");
+  await expect(next).toHaveURL(/\/$/);
+  expect(await next.evaluate(() => localStorage.getItem("gld-lang"))).toBe(
+    null,
+  );
+  await context.close();
 });
 
 test("the Polish page fits a 320px phone too", async ({ page }) => {
