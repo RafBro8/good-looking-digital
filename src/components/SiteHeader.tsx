@@ -27,7 +27,7 @@ import { site } from "@/lib/site";
  * and one who does know wants to see the work before the price.
  */
 const nav = [
-  { label: { en: "Grow", pl: "Rozwój" }, href: "/grow" },
+  { label: { en: "Grow", pl: "Rozwój firmy" }, href: "/grow" },
   { label: { en: "Platform", pl: "Platformy" }, href: "/platform" },
   { label: { en: "Showcase", pl: "Realizacje" }, href: "/work" },
   { label: { en: "Pricing", pl: "Wycena" }, href: "/pricing" },

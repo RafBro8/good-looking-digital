@@ -27,12 +27,12 @@ export const signingPl: Widen<typeof signing> = {
       body: "Plik PDF albo zdjęcia papierowego dokumentu. Jeśli masz plik Word lub Pages, najpierw zapisz go jako PDF - narzędzie pokaże, jak to zrobić.",
     },
     {
-      title: "Umieść podpis i podpisz",
+      title: "Dodaj podpis i datę",
       body: "Narysuj podpis albo wybierz styl, przeciągnij go we właściwe miejsce i dodaj datę. Nic nie jest przy tym nigdzie wysyłane.",
     },
     {
       title: "Zapisz plik na swoim urządzeniu",
-      body: "Dostajesz podpisany PDF i mały plik z zapisem, który dowodzi, że dokument nie został od tego czasu zmieniony. Odeślij nam oba i gotowe.",
+      body: "Dostajesz podpisany PDF i plik do weryfikacji dokumentu, który dowodzi, że dokument nie został od tego czasu zmieniony. Odeślij nam oba i gotowe.",
     },
   ],
   install: [
@@ -100,7 +100,7 @@ export const signWords: Record<
     whyEyebrow: "Why we point you here",
     whyTitle: "Your contract is nobody else’s business.",
     whyNote:
-      "Most signing services upload your document to their servers to work. This one does not, because it does not have any. We built it that way on purpose, and we built it ourselves.",
+      "Most signing services upload your document to their servers to work. This one does not: the file is processed in your browser and is never sent to a server. We built it that way on purpose, and we built it ourselves.",
     businessEyebrow: "For businesses",
     businessTitle: "Want signing built into your own website?",
     businessBody:
@@ -125,7 +125,7 @@ export const signWords: Record<
     whyEyebrow: "Dlaczego właśnie tutaj",
     whyTitle: "Twoja umowa to wyłącznie Twoja sprawa.",
     whyNote:
-      "Większość serwisów do podpisywania wysyła Twój dokument na swoje serwery. Ten tego nie robi, bo żadnych serwerów nie ma. Zbudowaliśmy go tak celowo i zbudowaliśmy go sami.",
+      "Większość serwisów do podpisywania wysyła Twój dokument na swoje serwery. Ten tego nie robi: plik jest przetwarzany w przeglądarce i nie jest przesyłany na serwer. Zbudowaliśmy go tak celowo i zbudowaliśmy go sami.",
     businessEyebrow: "Dla firm",
     businessTitle: "Chcesz mieć podpisywanie na własnej stronie?",
     businessBody:

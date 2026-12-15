@@ -31,6 +31,8 @@ const formWords = {
     required: "required",
     optional: "optional",
     consentLegend: "Your consent",
+    consentTag: "optional" as string | null,
+    consentNote: null as string | null,
     englishNote: null as string | null,
     inPolish: null as string | null,
     terms: "Terms of Service",
@@ -56,6 +58,11 @@ const formWords = {
     required: "wymagane",
     optional: "opcjonalne",
     consentLegend: "Twoja zgoda",
+    // "opcjonalne" beside the one box the service needs read oddly in Polish,
+    // so the Polish form says it in a sentence instead.
+    consentTag: null,
+    consentNote:
+      "Powiadomienia są dobrowolne. Aby je włączyć, zaznacz pole zgody.",
     englishNote:
       "Zgoda jest po angielsku, bo w tym brzmieniu program jest zarejestrowany u operatorów komórkowych i to ją zapisujemy. Pod spodem jest tłumaczenie.",
     inPolish: "Po polsku",
@@ -228,8 +235,16 @@ export function SmsOptInForm({ locale = "en" }: { locale?: Locale }) {
       <fieldset className="border-rule-strong mt-2 border-l-2 pl-5">
         <legend className="label text-muted">
           {w.consentLegend}
-          <span className="text-muted ml-2">{w.optional}</span>
+          {w.consentTag && (
+            <span className="text-muted ml-2">{w.consentTag}</span>
+          )}
         </legend>
+
+        {w.consentNote && (
+          <p className="text-ink mt-3 max-w-[62ch] text-sm font-semibold">
+            {w.consentNote}
+          </p>
+        )}
 
         {w.englishNote && (
           <p className="text-muted mt-3 max-w-[62ch] text-sm">

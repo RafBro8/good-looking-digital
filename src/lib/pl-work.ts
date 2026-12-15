@@ -33,7 +33,7 @@ export const workMetaPl: typeof workMeta = {
   metaDescription:
     "Strony, aplikacje i projekty inżynierskie zbudowane przez Good Looking Digital, wszystkie działające i otwierane w nowej karcie.",
   eyebrow: "Realizacje",
-  title: "Jedenaście rzeczy, które możesz otworzyć od razu.",
+  title: "Jedenaście działających projektów, które możesz otworzyć od razu.",
   lede: "Nie zrzuty ekranu i nie prezentacja. Każda z nich działa w publicznym internecie, a każdy link poniżej otwiera prawdziwą rzecz. Trzy z nich są na sprzedaż w obecnej postaci.",
 };
 
@@ -126,12 +126,12 @@ const goodBuildStudy: CaseStudy = {
 const kreworxStudy: CaseStudy = {
   slug: "kreworx",
   metaTitle:
-    "Kreworx: oprogramowanie do dysponowania ekipami dla firm usługowych",
+    "Kreworx: oprogramowanie do planowania pracy ekip w terenie dla firm usługowych",
   metaDescription:
     "Jak powstał Kreworx: cztery perspektywy tego samego poranka, przesuwanie zleceń przeciąganiem i link dla klienta, który zastępuje telefon z pytaniem „o której przyjadą”.",
   eyebrow: "Case study",
   title: "Ten sam poranek, widziany z czterech krzeseł",
-  lede: "Oprogramowanie do dysponowania ekipami to cztery produkty pod jedną nazwą. Właściciel, dyspozytor, technik i klient potrzebują tego samego wtorku, ale każdy musi go widzieć inaczej. Kreworx jest zbudowany wokół tego, a wersja demonstracyjna pozwala usiąść na każdym z czterech krzeseł.",
+  lede: "Oprogramowanie do planowania pracy ekip w terenie to cztery produkty pod jedną nazwą. Właściciel, dyspozytor, technik i klient potrzebują tego samego wtorku, ale każdy musi go widzieć inaczej. Kreworx jest zbudowany wokół tego, a wersja demonstracyjna pozwala usiąść na każdym z czterech krzeseł.",
   brief: [
     {
       title: "System to grupowy czat",
@@ -364,7 +364,7 @@ export const beforeAfterPl: typeof beforeAfter = {
   badge: "Fikcyjna firma, zbudowana przez nas dwa razy",
   hook: "Ta sama firma, dwie strony. Otwórz obie na telefonie, a liczby przestaną być abstrakcyjne.",
   blurb:
-    "Zbudowaliśmy stronę, jaką wciąż ma większość lokalnych firm usługowych, potem przebudowaliśmy ją tak, jak budujemy dla klientów, i zmierzyliśmy obie w ten sam sposób. Nic na żadnej z nich nie jest prawdziwą firmą, prawdziwą ceną ani prawdziwą opinią.",
+    "Zbudowaliśmy stronę, jaką wciąż ma większość lokalnych firm usługowych, potem przebudowaliśmy ją tak, jak budujemy dla klientów, i zmierzyliśmy obie w ten sam sposób. Firma, ceny i opinie na obu stronach są fikcyjne.",
   before: {
     label: "Przed",
     url: beforeAfter.before.url,
@@ -374,19 +374,19 @@ export const beforeAfterPl: typeof beforeAfter = {
       { label: "Wynik szybkości", value: "66 na 100" },
       { label: "Zanim telefon pokaże stronę", value: "35,6 sekundy" },
       { label: "Do pobrania", value: "8,3 MB" },
-      { label: "Dotknięcia do połączenia", value: "2, z menu 3 numerów" },
+      { label: "Kliknięcia do połączenia", value: "2, z menu 3 numerów" },
     ],
   },
   after: {
     label: "Po",
     url: beforeAfter.after.url,
     host: beforeAfter.after.host,
-    see: "Zbudowana dla kogoś, komu właśnie wysiadło ogrzewanie: pomoc w diagnozie z widełkami cen, rezerwacja z oknami przyjazdu i śledzenie technika na żywo.",
+    see: "Zbudowana dla kogoś, komu właśnie wysiadło ogrzewanie: pomoc w diagnozie z widełkami cen, rezerwacja z wyborem przedziału godzinowego i śledzenie technika na żywo.",
     facts: [
       { label: "Wynik szybkości", value: "92 na 100" },
       { label: "Zanim telefon pokaże stronę", value: "2,7 sekundy" },
       { label: "Do pobrania", value: "468 KB" },
-      { label: "Dotknięcia do połączenia", value: "1" },
+      { label: "Kliknięcia do połączenia", value: "1" },
     ],
   },
   measured:
@@ -424,7 +424,7 @@ export const workWords = {
     forSale: "Na sprzedaż",
     screenshots: "Zrzuty ekranu",
     availableToBuy: "Do kupienia",
-    readStudy: "Przeczytaj case study",
+    readStudy: "Zobacz, jak powstał projekt",
     opens: (host: string) => `Otwiera ${host} w nowej karcie.`,
     openSite: (label: string, host: string) =>
       `Otwórz stronę „${label}”, ${host}, w nowej karcie`,

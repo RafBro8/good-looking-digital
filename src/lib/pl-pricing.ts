@@ -65,7 +65,7 @@ export const pricingPrinciplesPl: Widen<typeof pricingPrinciples> = [
     body: "Każdą stronę i aplikację piszemy dla konkretnej firmy, a nie wrzucamy do szablonu. Pięciostronicowa strona dla firmy ogrodniczej i dla kancelarii prawnej to nie ta sama praca, więc nie ta sama cena. Cenę dla swojej firmy dostajesz na piśmie w ciągu jednego dnia roboczego.",
   },
   {
-    title: "Bez uzależnienia",
+    title: "Strona i domena należą do Ciebie",
     body: "Plany opieki są miesięczne. Strona, domena, treści i Twoje profile w Google, na Facebooku i w innych serwisach należą do Ciebie od pierwszego dnia. Odejście to kwestia skierowania DNS gdzie indziej, a nie negocjowania, czy ktoś Cię wypuści.",
   },
 ];
@@ -198,7 +198,7 @@ export const pricingWords = {
       },
       {
         title: "Krótka, bezpłatna rozmowa",
-        body: "Mniej więcej piętnaście minut, żeby zrozumieć zlecenie. My pytamy, Ty decydujesz. Bez presji i bez sprzedawania.",
+        body: "Mniej więcej piętnaście minut, żeby zrozumieć zlecenie. My pytamy, Ty decydujesz. Bez presji i bez zobowiązań.",
       },
       {
         title: "Stała wycena w jeden dzień",

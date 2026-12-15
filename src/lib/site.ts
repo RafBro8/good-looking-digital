@@ -1177,7 +1177,7 @@ export const signing = {
     },
     {
       title: "Save it back to your device",
-      body: "You get the signed PDF and a small record file proving the document has not been altered since. Send both back to us and we are done.",
+      body: "You get the signed PDF and a verification file proving the document has not been altered since. Send both back to us and we are done.",
     },
   ],
   /** Lifted verbatim from sealmark.app so the wording cannot drift. */

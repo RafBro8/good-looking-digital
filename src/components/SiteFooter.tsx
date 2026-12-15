@@ -21,7 +21,7 @@ const words = {
     builtHere: "Built and tested in-house",
   },
   pl: {
-    grow: "Rozwój",
+    grow: "Rozwój firmy",
     platform: "Platformy",
     serving: "Obsługujemy",
     pricing: "Wycena",

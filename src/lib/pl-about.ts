@@ -107,7 +107,7 @@ export const aboutWords = {
     howEyebrow: "Jak wygląda praca",
     howTitle: "Cztery rzeczy, z których możesz nas rozliczyć",
     limitsEyebrow: "Czym to nie jest",
-    limitsTitle: "Ograniczenia, powiedziane na głos",
+    limitsTitle: "Czego się nie podejmujemy",
     limitsBody:
       "Każda agencja wypisuje, co robi. Mniej z nich wypisuje, czego się nie podejmie, a to bardziej przydatna połowa, jeśli zastanawiasz się, czy zadzwonić.",
     closingTitle: `Siedziba w ${site.state}. Praca wszędzie tam, gdzie jest przeglądarka.`,

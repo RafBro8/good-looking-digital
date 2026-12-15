@@ -58,7 +58,7 @@ const smsFacts = [
   {
     term: "Kto dostaje wiadomości",
     detail:
-      "Tylko nasi klienci i tylko ci, którzy sami wyrazili zgodę na naszej stronie powiadomień SMS. Nigdy osoby wypełniające formularz na stronie klienta i nigdy nikt, kto kontaktuje się z nami.",
+      "Tylko nasi klienci i tylko ci, którzy sami wyrazili zgodę na naszej stronie powiadomień SMS. Nigdy osoby wypełniające formularz na stronie klienta i nigdy nikt tylko dlatego, że się z nami skontaktował.",
   },
   {
     term: "Co zawierają wiadomości",
@@ -147,14 +147,17 @@ export default function PolishTermsPage() {
 
             <div className="border-grow bg-grow-soft mt-7 border-l-2 p-[clamp(1.25rem,1rem+1.5vw,2rem)]">
               <p className="text-ink-2 measure">
-                Osoba, która wysłała nam zapytanie albo wypełniła formularz na
-                stronie zbudowanej przez nas dla kogoś innego,{" "}
+                Osoba, która wypełniła formularz na stronie zbudowanej przez nas
+                dla kogoś innego,{" "}
                 <span className="text-ink font-semibold">
                   nigdy nie dostanie od nas SMS-a.
                 </span>{" "}
-                Ten program wysyła wiadomości tylko w jedną stronę: od{" "}
-                {site.legalName} do właściciela firmy, w sprawie jego własnych
-                zapytań, bo właściciel sam o to poprosił na naszej stronie.
+                Osoba, która wysłała nam zapytanie, nie jest zapisywana do tego
+                programu, choć jeśli podała numer, możemy sami, jako ludzie,
+                napisać do niej SMS w sprawie zapytania. Ten program wysyła
+                wiadomości tylko w jedną stronę: od {site.legalName} do
+                właściciela firmy, w sprawie jego własnych zapytań, bo
+                właściciel sam o to poprosił na naszej stronie.
               </p>
             </div>
 
