@@ -60,7 +60,7 @@ const collected = [
   {
     field: "Phone number",
     required: false,
-    why: "Only if you would rather be called than emailed.",
+    why: "Only if you would like a call or a text about your enquiry, not just email.",
   },
   {
     field: "Business name",
@@ -98,12 +98,12 @@ const processors = [
     role: "Delivers the notification to us, the confirmation to you, and our own follow-up reminder to us.",
   },
   {
-    name: "Google Workspace",
-    role: "Our email. Your message ends up in an inbox there once we are notified.",
+    name: "Google",
+    role: "Our email (Google Workspace) and our business phone number (Google Voice). Your message ends up in an inbox there once we are notified, and any calls or texts with you go through that number.",
   },
   {
     name: "Twilio",
-    role: "Sends the text alerts, and only to clients who have opted in to them themselves. Nobody who contacts us through this site is ever texted.",
+    role: "Sends the automated text alerts, and only to clients who have opted in to them themselves. Contacting us through this site never puts anyone on those alerts.",
   },
 ];
 
@@ -235,6 +235,13 @@ export default function PrivacyPage() {
             </div>
 
             <p className="text-ink-2 measure mt-8">
+              If you give us your phone number, we may call or text you about
+              your enquiry, and about your project if we work together, from our
+              business number, {site.phone}. That is a person writing to you,
+              not an automated programme, and it is never marketing. Tell us if
+              you would rather we only email, and we will.
+            </p>
+            <p className="text-ink-2 measure mt-4">
               Once your enquiry is here, we add two notes of our own:{" "}
               <strong>whether it has been answered</strong> and{" "}
               <strong>whether we have reminded ourselves to answer it</strong>.
@@ -295,7 +302,7 @@ export default function PrivacyPage() {
                   "We do not sell, rent, or trade your information.",
                   "We do not add you to a newsletter or a marketing sequence.",
                   "We do not build a profile of you, or track you between visits.",
-                  "We never text you.",
+                  "We never send marketing texts, and contacting us never puts you on our automated alerts.",
                 ].map((line) => (
                   <li
                     key={line}
@@ -388,8 +395,8 @@ export default function PrivacyPage() {
                   <Link href="/text-alerts" className="underline">
                     text alerts page
                   </Link>
-                  . Signing our agreement does not opt you in. Nobody who sends
-                  us an enquiry through this site is ever texted.
+                  . Signing our agreement does not opt you in, and neither does
+                  sending us an enquiry through this site.
                 </p>
                 <p className="text-ink-2">
                   Where it applies, we hold one mobile number, yours, and use it
@@ -552,6 +559,13 @@ export default function PrivacyPage() {
                   If this notice changes we will change the date at the top. If
                   a change actually affects what happens to your information, we
                   will say what changed rather than quietly reissue the page.
+                </p>
+                <p className="text-ink-2">
+                  <strong>What changed on 14 December 2026:</strong> if you give
+                  us your phone number, we may now call or text you about your
+                  enquiry or project from our business number. The automated
+                  text alerts are unchanged. And the English and Polish switch
+                  now remembers your choice only until you close the tab.
                 </p>
               </div>
 

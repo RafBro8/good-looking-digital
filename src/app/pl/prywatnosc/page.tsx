@@ -44,7 +44,7 @@ const collected = [
   {
     field: "Telefon",
     required: false,
-    why: "Tylko jeśli wolisz telefon niż e-mail.",
+    why: "Tylko jeśli chcesz, żebyśmy w sprawie zapytania zadzwonili albo napisali SMS, a nie tylko e-mail.",
   },
   {
     field: "Nazwa firmy",
@@ -62,7 +62,7 @@ const collected = [
     why: "Żeby wiedzieć, które z naszych działań naprawdę docierają do ludzi. Pytamy, bo wolimy nie ustalać tego, chodząc za Tobą krok w krok.",
   },
   {
-    field: "O projekcie",
+    field: "Opis projektu",
     required: true,
     why: "To jest właśnie zapytanie.",
   },
@@ -82,12 +82,12 @@ const processors = [
     role: "Dostarcza powiadomienie do nas, potwierdzenie do Ciebie i nasze własne przypomnienie do nas.",
   },
   {
-    name: "Google Workspace",
-    role: "Nasza poczta. Gdy dostaniemy powiadomienie, Twoja wiadomość trafia tam do skrzynki.",
+    name: "Google",
+    role: "Nasza poczta (Google Workspace) i nasz firmowy numer telefonu (Google Voice). Gdy dostaniemy powiadomienie, Twoja wiadomość trafia tam do skrzynki, a rozmowy i SMS-y z Tobą przechodzą przez ten numer.",
   },
   {
     name: "Twilio",
-    role: "Wysyła powiadomienia SMS, i to tylko do klientów, którzy sami się na nie zgodzili. Nikt, kto kontaktuje się z nami przez tę stronę, nigdy nie dostaje SMS-a.",
+    role: "Wysyła automatyczne powiadomienia SMS, i to tylko do klientów, którzy sami się na nie zgodzili. Kontakt z nami przez tę stronę nikogo do nich nie zapisuje.",
   },
 ];
 
@@ -223,6 +223,13 @@ export default function PolishPrivacyPage() {
             </div>
 
             <p className="text-ink-2 measure mt-8">
+              Jeśli podasz nam numer telefonu, możemy zadzwonić albo napisać SMS
+              w sprawie Twojego zapytania, a jeśli będziemy razem pracować,
+              także w sprawie projektu, z naszego firmowego numeru {site.phone}.
+              Pisze do Ciebie człowiek, a nie automatyczny program, i nigdy nie
+              jest to marketing. Jeśli wolisz tylko e-mail, daj nam znać.
+            </p>
+            <p className="text-ink-2 measure mt-4">
               Kiedy Twoje zapytanie do nas trafi, dodajemy do niego dwie własne
               notatki: <strong>czy na nie odpowiedzieliśmy</strong> i{" "}
               <strong>czy przypomnieliśmy sobie, żeby odpowiedzieć</strong>. Nic
@@ -283,7 +290,7 @@ export default function PolishPrivacyPage() {
                   "Nie sprzedajemy, nie wynajmujemy i nie wymieniamy Twoich danych.",
                   "Nie zapisujemy Cię do newslettera ani do żadnej wysyłki marketingowej.",
                   "Nie budujemy Twojego profilu i nie śledzimy Cię między wizytami.",
-                  "Nigdy nie wysyłamy Ci SMS-ów.",
+                  "Nigdy nie wysyłamy SMS-ów marketingowych, a kontakt z nami nie zapisuje Cię na automatyczne powiadomienia.",
                 ].map((line) => (
                   <li
                     key={line}
@@ -377,8 +384,8 @@ export default function PolishPrivacyPage() {
                   <Link href="/pl/powiadomienia-sms" className="underline">
                     stronie powiadomień SMS
                   </Link>
-                  . Podpisanie naszej umowy nie zapisuje Cię na nie. Nikt, kto
-                  wysyła nam zapytanie przez tę stronę, nigdy nie dostaje SMS-a.
+                  . Nie zapisuje Cię na nie ani podpisanie naszej umowy, ani
+                  wysłanie nam zapytania przez tę stronę.
                 </p>
                 <p className="text-ink-2">
                   Jeśli to Cię dotyczy, przechowujemy jeden numer komórkowy,
@@ -546,6 +553,13 @@ export default function PolishPrivacyPage() {
                   Jeśli ta polityka się zmieni, zmienimy datę na górze. Jeśli
                   zmiana faktycznie wpływa na to, co dzieje się z Twoimi danymi,
                   powiemy, co się zmieniło, zamiast po cichu podmieniać stronę.
+                </p>
+                <p className="text-ink-2">
+                  <strong>Co zmieniło się 14 grudnia 2026:</strong> jeśli podasz
+                  nam numer telefonu, możemy teraz zadzwonić albo napisać SMS w
+                  sprawie zapytania lub projektu z naszego firmowego numeru.
+                  Automatyczne powiadomienia SMS się nie zmieniły. Przełącznik
+                  języka pamięta Twój wybór już tylko do zamknięcia karty.
                 </p>
               </div>
 

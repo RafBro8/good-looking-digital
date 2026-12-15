@@ -145,7 +145,7 @@ test("the Polish showcase opens the Polish case study, and Polish quote links st
   await page.goto("/pl/realizacje");
   await page
     .locator("main")
-    .getByRole("link", { name: "Przeczytaj case study" })
+    .getByRole("link", { name: "Zobacz, jak powstał projekt" })
     .first()
     .click();
   await expect(page).toHaveURL(/\/pl\/realizacje\/the-good-build-co$/);

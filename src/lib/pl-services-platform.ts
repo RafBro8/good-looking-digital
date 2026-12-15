@@ -76,7 +76,7 @@ export const platformServicesPl: Record<string, ServiceCopy> = {
     included: [
       {
         title: "Przenoszenie danych między systemami, których już używasz",
-        body: "Dwa narzędzia, które oba trzymają listę Twoich klientów, utrzymywane w zgodzie. Zamówienie przyjęte w jednym miejscu pojawia się w drugim bez przepisywania.",
+        body: "Synchronizujemy dane klientów między narzędziami, których już używasz. Zamówienie przyjęte w jednym miejscu pojawia się w drugim bez przepisywania.",
       },
       {
         title: "Uruchamianie rzeczy, które zależą od czyjejś pamięci",
@@ -112,7 +112,7 @@ export const platformServicesPl: Record<string, ServiceCopy> = {
     ],
     related: {
       title: "Łączysz systemy, które oba trzymają Twoich klientów?",
-      body: "Integracja kopiuje wszystko, co dostanie, łącznie z duplikatami i nieaktualnymi adresami. Najpierw sprawdzamy i czyścimy dane, żeby to, co jest utrzymywane w zgodzie, było poprawne.",
+      body: "Integracja kopiuje wszystko, co dostanie, łącznie z duplikatami i nieaktualnymi adresami. Najpierw sprawdzamy i czyścimy dane, żeby to, co synchronizujemy, było poprawne.",
       linkText: "Zobacz kontrolę jakości danych →",
     },
     ctaTitle: "Opisz to, co ktoś robi każdego ranka.",
@@ -141,7 +141,7 @@ export const platformServicesPl: Record<string, ServiceCopy> = {
       },
       {
         title: "Raport, który da się przeczytać",
-        body: "Prostym językiem, z plikiem, wierszem i komórką każdego problemu, od najpoważniejszych.",
+        body: "Prostym językiem, od najpoważniejszych problemów. Przy każdym problemie wskazujemy plik, wiersz i komórkę.",
       },
       {
         title: "Poprawki, jeśli ich chcesz",

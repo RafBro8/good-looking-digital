@@ -175,11 +175,11 @@ export const growServicesPl: Record<string, ServiceCopy> = {
   },
 
   "lead-capture": {
-    metaTitle: "Pozyskiwanie zapytań i odpowiedzi",
+    metaTitle: "Obsługa zapytań i przypomnienia",
     metaDescription:
       "Baza danych za Twoim formularzem kontaktowym, SMS, który dociera do Ciebie w kilka sekund, potwierdzenie dla klienta i przypomnienie, jeśli nikt nie oddzwonił. Działa na tej stronie już dziś.",
-    eyebrow: "Pozyskiwanie zapytań",
-    title: "Pozyskiwanie zapytań i odpowiedzi",
+    eyebrow: "Obsługa zapytań",
+    title: "Obsługa zapytań i przypomnienia",
     lede: "Najdroższe zapytanie to to, które przyszło i na które nikt nie odpowiedział. Reklama była już opłacona, klient był już zainteresowany, a potem wiadomość trafiła do spamu albo została przeczytana na telefonie między zleceniami i zapomniana. To wszystko, co dzieje się po tym, jak ktoś postanowi się z Tobą skontaktować.",
     included: [
       {
@@ -286,7 +286,7 @@ export const growServicesPl: Record<string, ServiceCopy> = {
         body: "Do profili z prawdziwymi zdjęciami ludzie zgłaszają się częściej niż do tych bez zdjęć. Podpowiemy, które zdjęcia warto zrobić i mniej więcej skąd, co zwykle jest mniejszym wysiłkiem, niż się wydaje.",
       },
       {
-        title: "Na Ciebie, z Twoimi hasłami",
+        title: "Profile należą do Ciebie. Hasła zostają u Ciebie.",
         body: "Każda strona jest zakładana na Twoje konto, a hasła zostają u Ciebie. Gdzie platforma pozwala właścicielowi dodać menedżera, pracujemy w ten sposób. Gdzie nie pozwala, zakładamy wszystko razem z Tobą, więc Twój login nigdy nie wychodzi z Twoich rąk. Jeśli przestaniemy współpracować, zostają Ci strony, opinie i cała historia.",
       },
     ],
@@ -440,11 +440,11 @@ export const growServicesPl: Record<string, ServiceCopy> = {
         body: "Strona serwowana z sieci rozproszonej, blisko osoby, która ją otwiera, z certyfikatem, który odnawia się sam. Nie tani serwer współdzielony trzy stany dalej z czterystoma innymi stronami.",
       },
       {
-        title: "Natychmiastowy powrót",
+        title: "Natychmiastowe przywrócenie poprzedniej wersji",
         body: "Jeśli aktualizacja coś zepsuje, poprzednia wersja wraca w niecałą minutę. To wynika ze sposobu, w jaki strona jest wdrażana, a nie z obietnicy szybkiej pracy pod presją.",
       },
       {
-        title: "Pilnowana z zewnątrz",
+        title: "Monitorowanie dostępności strony",
         body: "Sprawdzana co kilka minut z miejsca, które nie jest nami, bo strona raportująca o własnym zdrowiu to stróż śpiący przy biurku. Jeśli przestanie odpowiadać, dowiemy się o tym przed Tobą.",
       },
       {

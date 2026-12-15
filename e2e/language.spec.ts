@@ -255,7 +255,7 @@ test("a phone menu that does not fit puts the rest under More", async ({
     page.locator("header").getByRole("button", { name: /Więcej/ }),
   ).toHaveCount(0);
   for (const label of [
-    "Rozwój",
+    "Rozwój firmy",
     "Platformy",
     "Realizacje",
     "Wycena",

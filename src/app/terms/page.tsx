@@ -68,7 +68,7 @@ const smsFacts = [
   {
     term: "Who gets messages",
     detail:
-      "Only our own clients, and only those who have opted in themselves on our text alerts page. Never the people who fill in a form on a client's website, and never anyone who contacts us.",
+      "Only our own clients, and only those who have opted in themselves on our text alerts page. Never the people who fill in a form on a client's website, and never anyone just because they contacted us.",
   },
   {
     term: "What the messages say",
@@ -152,14 +152,16 @@ export default function TermsPage() {
 
             <div className="border-grow bg-grow-soft mt-7 border-l-2 p-[clamp(1.25rem,1rem+1.5vw,2rem)]">
               <p className="text-ink-2 measure">
-                If you have sent us an enquiry, or filled in a form on a site we
-                built for somebody else,{" "}
+                If you filled in a form on a site we built for somebody else,{" "}
                 <span className="text-ink font-semibold">
                   you will never be texted by us.
                 </span>{" "}
-                This programme sends messages in one direction only: from{" "}
-                {site.legalName} to a business owner, about their own enquiries,
-                because that owner went to a page and asked us to.
+                If you sent us an enquiry, you are not added to this programme,
+                though if you gave us your number we may text you ourselves, as
+                a person, about your enquiry. This programme sends messages in
+                one direction only: from {site.legalName} to a business owner,
+                about their own enquiries, because that owner went to a page and
+                asked us to.
               </p>
             </div>
 

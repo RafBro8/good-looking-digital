@@ -111,7 +111,7 @@ export const pathContentPl: Record<PathId, PathPage> = {
     featurePoints: [
       "Automatyczne testy Playwright dla najważniejszych funkcji - logowania, płatności, rezerwacji i uprawnień",
       "Na wielu przeglądarkach: Chromium, Firefox i WebKit",
-      "Podpięte pod CI, więc uruchamiają się przy każdym pushu",
+      "Testy uruchamiają się automatycznie po każdej zmianie w kodzie",
       "Także w aplikacjach, których nie zbudowaliśmy",
     ],
     faqs: [
@@ -182,7 +182,7 @@ export const pathLayoutWords = {
       platform: "Co budujemy",
     },
     getBody:
-      "Weź jeden element albo wszystkie: nic tutaj nie jest pakietem, który trzeba brać w całości. Każdy budujemy pod Twoją firmę, a nie dopasowujemy z szablonu, więc każdy dostaje własną stałą wycenę.",
+      "Możesz zamówić jedną usługę albo połączyć kilka: nic tutaj nie jest pakietem, który trzeba brać w całości. Każdy budujemy pod Twoją firmę, a nie dopasowujemy z szablonu, więc każdy dostaje własną stałą wycenę.",
     quote: "Wycena →",
     quoteFor: (name: string) => `Zapytaj o wycenę: ${name}`,
     calloutHeading: {

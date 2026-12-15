@@ -104,7 +104,7 @@ const capabilityCopy: Record<string, Omit<Capability, "path">> = {
       "Google, Facebook, Instagram, Yelp i Nextdoor ustawione spójnie z Twoją stroną, żeby ludzie z Twojej okolicy znajdowali Cię wszędzie, gdzie szukają.",
   },
   "Lead capture": {
-    name: "Pozyskiwanie zapytań",
+    name: "Obsługa zapytań",
     description:
       "Formularz, baza danych za nim, powiadomienie, które dociera do Ciebie w kilka sekund, i potwierdzenie dla klienta. Nie kupujemy reklam - zajmujemy się tym, co dzieje się, gdy ktoś jest już zainteresowany.",
   },
@@ -145,8 +145,8 @@ const serviceCopy: Record<string, { name: string; footerLabel?: string }> = {
     footerLabel: "Profile firmy",
   },
   "Lead capture & follow-up": {
-    name: "Pozyskiwanie zapytań i odpowiedzi",
-    footerLabel: "Pozyskiwanie zapytań",
+    name: "Obsługa zapytań i przypomnienia",
+    footerLabel: "Obsługa zapytań",
   },
   "QR codes and landing pages": {
     name: "Kody QR i strony docelowe",
@@ -265,7 +265,7 @@ const projectCopy: Record<string, Pick<WorkProject, "kind" | "hook">> = {
   },
   "release-sentinel": {
     kind: "Bramka jakości wydań",
-    hook: "Odpowiada na pytanie „czy możemy to wydać?” i pokazuje, jak do tego doszła.",
+    hook: "Ocenia, czy wersję można wdrożyć, i uzasadnia werdykt.",
   },
   // The four below appear on the town pages rather than the home page.
   "good-build": {
