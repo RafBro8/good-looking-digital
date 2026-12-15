@@ -70,7 +70,7 @@ const groupStarts = workGroups.reduce<number[]>((acc, group, i) => {
 /**
  * One project, as a full-width row rather than a card.
  *
- * A card grid would make eleven projects read as eleven equivalent tiles, which is
+ * A card grid would make twelve projects read as twelve equivalent tiles, which is
  * exactly the undifferentiated wall we are trying not to build. A row gives the
  * hook enough width to land as a sentence, and the hairline between rows does
  * the work a border would otherwise do on every side.

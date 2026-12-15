@@ -150,7 +150,7 @@ test("the Polish showcase opens the Polish case study, and Polish quote links st
     .click();
   await expect(page).toHaveURL(/\/pl\/realizacje\/the-good-build-co$/);
   await expect(
-    page.locator("main").getByRole("link", { name: /Wszystkie jedenaście/ }),
+    page.locator("main").getByRole("link", { name: /Wszystkie dwanaście/ }),
   ).toHaveAttribute("href", "/pl/realizacje");
 
   // The form is still English until stage 4, and it has to know the service.

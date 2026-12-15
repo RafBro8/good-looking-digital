@@ -33,7 +33,7 @@ export const workMetaPl: typeof workMeta = {
   metaDescription:
     "Strony, aplikacje i projekty inżynierskie zbudowane przez Good Looking Digital, wszystkie działające i otwierane w nowej karcie.",
   eyebrow: "Realizacje",
-  title: "Jedenaście działających projektów, które możesz otworzyć od razu.",
+  title: "Dwanaście działających projektów, które możesz otworzyć od razu.",
   lede: "Nie zrzuty ekranu i nie prezentacja. Każda z nich działa w publicznym internecie, a każdy link poniżej otwiera prawdziwą rzecz. Trzy z nich są na sprzedaż w obecnej postaci.",
 };
 
@@ -252,6 +252,10 @@ const projectDetailPl: Record<
     blurb:
       "Pełna strona salonu i day spa, z rezerwacją, którą można przejść od początku do końca, i kartami podarunkowymi do kupienia. Salony, które ukrywają ceny, tracą rezerwacje na rzecz salonu za rogiem, który tego nie robi, więc ten stawia cenę obok zabiegu i nie robi z tego problemu.",
   },
+  "blush-hour": {
+    blurb:
+      "Studio makijażu i fryzur zbudowane wokół poranka ślubu. Planer pyta, na którą wszyscy mają być gotowi i kto potrzebuje makijażu albo fryzury, a potem rozpisuje cały poranek fotel po fotelu, z wyceną i linkiem do wysłania druhnom. Kolor szminki można przymierzyć na własnej twarzy w przeglądarce, a zdjęcie nie opuszcza urządzenia. Zapisane makijaże i wybrane kolory trafiają razem z rezerwacją, a każda strona jest po angielsku i po polsku.",
+  },
   "front-yard-famous": {
     blurb:
       "Dekoracje na urodziny i uroczystości, rezerwowane według daty, bo towar jest fizyczny, a data to cały produkt. Sezonowa, bardzo lokalna firma dokładnie tego rodzaju, którego uniwersalny szablon nie obsłuży bez walki.",
@@ -444,7 +448,7 @@ export const caseStudyWords = {
     openAria: (name: string, host: string) =>
       `Open ${name} at ${host} in a new tab.`,
     open: "Open",
-    all: "All eleven projects",
+    all: "All twelve projects",
     brief: "What it is for",
     decisions: "Decisions, and why",
     decisionsBody:
@@ -457,7 +461,7 @@ export const caseStudyWords = {
     openAria: (name: string, host: string) =>
       `Otwórz ${name} pod adresem ${host} w nowej karcie.`,
     open: "Otwórz",
-    all: "Wszystkie jedenaście projektów",
+    all: "Wszystkie dwanaście projektów",
     brief: "Do czego służy",
     decisions: "Decyzje i ich powody",
     decisionsBody:
