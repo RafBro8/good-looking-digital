@@ -95,7 +95,7 @@ export const workMeta = {
   metaDescription:
     "Websites, applications and engineering projects built by Good Looking Digital, all live and open in a new tab.",
   eyebrow: "Showcase",
-  title: "Eleven things you can open right now.",
+  title: "Twelve things you can open right now.",
   lede: "Not screenshots, and not a slide deck. Every one of these is live on the public internet, and every link below opens the real thing. Three of them are for sale as they stand.",
 };
 
@@ -181,6 +181,17 @@ const localBusiness: WorkProject[] = [
       "A full salon and day spa, with a booking flow you can walk end to end and gift cards you can buy. Salons that hide their prices lose bookings to the one down the road that does not, so this one puts the number next to the treatment and gets on with it.",
     built: ["Static HTML", "No framework", "No backend"],
     forSale: true,
+  },
+  {
+    id: "blush-hour",
+    name: "Blush Hour",
+    kind: "Makeup and hair studio",
+    url: "https://blush-hour.vercel.app",
+    host: "blush-hour.vercel.app",
+    hook: "A wedding morning, planned to the minute.",
+    blurb:
+      "A makeup and hair studio built around the wedding morning. The planner asks when everyone has to be ready and who needs makeup or hair, then lays out the whole morning chair by chair, with an estimate and a link to send the bridesmaids. You can try a lip colour on your own face in the browser, and the photo never leaves the device. Saved looks and chosen colours go with the booking, and every page is in English and Polish.",
+    built: ["Next.js", "Tailwind", "MediaPipe", "Playwright", "CI"],
   },
   {
     id: "front-yard-famous",
@@ -564,7 +575,7 @@ export function audienceOf(project: WorkProject): WorkAudience {
 
 export const workTeaser = {
   eyebrow: "Showcase",
-  title: "Eleven live projects, not eleven screenshots",
+  title: "Twelve live projects, not twelve screenshots",
   lede: `Every site and application we have built is on the public internet, and every one of them opens in a new tab from here. ${forSaleCount} are finished sites you can buy outright, business name included.`,
-  cta: "See all eleven",
+  cta: "See all twelve",
 };

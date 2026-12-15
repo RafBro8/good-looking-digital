@@ -236,9 +236,9 @@ export const proofPointsPl = proofPoints.map((p) =>
 
 export const workTeaserPl = {
   eyebrow: "Realizacje",
-  title: "Jedenaście działających projektów, a nie jedenaście zrzutów ekranu",
+  title: "Dwanaście działających projektów, a nie dwanaście zrzutów ekranu",
   lede: `Każda strona i aplikacja, którą zbudowaliśmy, działa w internecie i każdą otworzysz stąd w nowej karcie. ${forSaleCount} z nich to gotowe strony, które możesz kupić w całości, razem z nazwą firmy.`,
-  cta: "Zobacz wszystkie jedenaście",
+  cta: "Zobacz wszystkie dwanaście",
 };
 
 /** The two lines of a project card, by project id. Names stay as they are. */
@@ -283,6 +283,11 @@ const projectCopy: Record<string, Pick<WorkProject, "kind" | "hook">> = {
   certaops: {
     kind: "Panel operacyjny",
     hook: "Każde zapytanie, od pierwszego dzwonka do ostatniej faktury.",
+  },
+  // Showcase page only.
+  "blush-hour": {
+    kind: "Studio makijażu i fryzur",
+    hook: "Poranek ślubu zaplanowany co do minuty.",
   },
 };
 
