@@ -40,7 +40,7 @@ const siteTerms = [
   {
     term: "This site is information, not an offer",
     detail:
-      "Prices and descriptions here tell you what we do and roughly what it costs. They are not a quote and not a contract. A quote is a written Statement of Work, and nothing is agreed until both of us have signed one.",
+      "Descriptions here tell you what we do. They are not a quote and not a contract. A quote is a written Statement of Work, and nothing is agreed until both of us have signed one.",
   },
   {
     term: "Sending an enquiry does not hire us",

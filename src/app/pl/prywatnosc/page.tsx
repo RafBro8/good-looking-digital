@@ -28,7 +28,7 @@ export const metadata = polishMetadata({
  * the translation under it.
  */
 
-const UPDATED = "9 grudnia 2026";
+const UPDATED = "14 grudnia 2026";
 
 const collected = [
   {
@@ -462,11 +462,12 @@ export default function PolishPrivacyPage() {
               <div className="grid max-w-[62ch] gap-4">
                 <p className="text-ink-2">
                   Dwie drobne rzeczy i żadna z nich nie jest plikiem cookie.
-                  Jeśli użyjesz przełącznika jasnego i ciemnego motywu albo
-                  przełącznika języka, zapamiętujemy Twój wybór, żeby strona nie
-                  zmieniła się przy następnej wizycie. Ta informacja nigdy nie
-                  jest do nas wysyłana, a wyczyszczenie danych przeglądarki ją
-                  usuwa.
+                  Jeśli użyjesz przełącznika jasnego i ciemnego motywu,
+                  zapamiętujemy Twój wybór, żeby strona nie zmieniła się przy
+                  następnej wizycie. Jeśli użyjesz przełącznika języka,
+                  pamiętamy go tylko do zamknięcia tej karty przeglądarki. Żadna
+                  z tych informacji nigdy nie jest do nas wysyłana, a
+                  wyczyszczenie danych przeglądarki usuwa obie.
                 </p>
                 <p className="text-ink-2">
                   Jeśli trafisz tu z linku w GoodToLoad, naszym bezpłatnym

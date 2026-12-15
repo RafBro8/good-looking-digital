@@ -30,7 +30,7 @@ const siteTerms = [
   {
     term: "Ta strona to informacja, nie oferta",
     detail:
-      "Ceny i opisy na tej stronie mówią, czym się zajmujemy i mniej więcej ile to kosztuje. Nie są wyceną ani umową. Wycena to pisemny zakres prac (Statement of Work) i nic nie jest uzgodnione, dopóki obie strony go nie podpiszą.",
+      "Opisy na tej stronie mówią, czym się zajmujemy. Nie są wyceną ani umową. Wycena to pisemny zakres prac (Statement of Work) i nic nie jest uzgodnione, dopóki obie strony go nie podpiszą.",
   },
   {
     term: "Wysłanie zapytania nie jest zleceniem",

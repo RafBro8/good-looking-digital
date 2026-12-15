@@ -36,7 +36,10 @@ import {
 
 export type Locale = "en" | "pl";
 
-/** localStorage key for the language a visitor chose with the switch. */
+/**
+ * sessionStorage key for the language a visitor chose with the switch. Kept
+ * for the visit only; layout.tsx also clears an old localStorage copy.
+ */
 export const LANG_STORAGE_KEY = "gld-lang";
 
 /** English path -> Polish path, for every page that has been translated. */

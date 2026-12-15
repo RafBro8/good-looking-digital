@@ -408,7 +408,11 @@ export const testRun = {
       ms: "3.9s",
     },
     { name: "the language switch keeps you on the same page", ms: "1.8s" },
-    { name: "a visitor who chose Polish comes back to Polish", ms: "1.9s" },
+    {
+      name: "a visitor who chose Polish stays in Polish for the visit",
+      ms: "1.9s",
+    },
+    { name: "closing the tab forgets the language choice", ms: "2.2s" },
     { name: "the Polish page fits a 320px phone too", ms: "564ms" },
     {
       name: "a phone menu that does not fit puts the rest under More",
