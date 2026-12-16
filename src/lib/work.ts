@@ -16,10 +16,10 @@ export type WorkAudience = "grow" | "platform";
 /**
  * How the ready-made offer is priced, in words. Since 28 Nov 2026 the site
  * publishes no prices (see quote.ts); the ready-made sites are a fixed offer,
- * one price whichever of the three, given with the quote.
+ * one price whichever of the four, given with the quote.
  */
 export const READY_MADE_PRICE_NOTE =
-  "One fixed price, whichever of the three you take, and it costs less than a custom build. Ask and you will have it within one business day. Half to start, half when you approve it.";
+  "One fixed price, whichever of the four you take, and it costs less than a custom build. Ask and you will have it within one business day. Half to start, half when you approve it.";
 
 export type CaseStudySection = { title: string; body: string };
 
@@ -96,10 +96,22 @@ export const workMeta = {
     "Websites, applications and engineering projects built by Good Looking Digital, all live and open in a new tab.",
   eyebrow: "Showcase",
   title: "Twelve things you can open right now.",
-  lede: "Not screenshots, and not a slide deck. Every one of these is live on the public internet, and every link below opens the real thing. Three of them are for sale as they stand.",
+  lede: "Not screenshots, and not a slide deck. Every one of these is live on the public internet, and every link below opens the real thing. Four of them are for sale as they stand.",
 };
 
 const localBusiness: WorkProject[] = [
+  {
+    id: "blush-hour",
+    name: "Blush Hour",
+    kind: "Makeup and hair studio",
+    url: "https://blush-hour.vercel.app",
+    host: "blush-hour.vercel.app",
+    hook: "A wedding morning, planned to the minute.",
+    blurb:
+      "A makeup and hair studio built around the wedding morning. The planner asks when everyone has to be ready and who needs makeup or hair, then lays out the whole morning chair by chair, with an estimate and a link to send the bridesmaids. You can try a lip colour on your own face in the browser, and the photo never leaves the device. Saved looks and chosen colours go with the booking, and every page is in English and Polish.",
+    built: ["Next.js", "Tailwind", "MediaPipe", "Playwright", "CI"],
+    forSale: true,
+  },
   {
     id: "good-build",
     name: "The Good Build Co.",
@@ -164,7 +176,7 @@ const localBusiness: WorkProject[] = [
         "The photography is stock, so it is somebody else's work. A real contractor supplies their own, which is the one part of this nobody else can do for them.",
         "The Good Build Co. is not a real company, and the site carries a demo notice and a noindex tag. Both come off at handover.",
       ],
-      standing: `This is one of three finished sites available to buy outright, for less than a custom build, with the business name and the .com included. You are not commissioning a design, you are buying one that already exists and having it turned into your business.`,
+      standing: `This is one of four finished sites available to buy outright, for less than a custom build, with the business name and the .com included. You are not commissioning a design, you are buying one that already exists and having it turned into your business.`,
       ctaTitle: "Want this one, with your name on it?",
       ctaBody:
         "The name comes with it, the domain transfers to you, and your services, prices and photographs replace the demo content before anything goes live. Roughly a week from yes to live.",
@@ -181,17 +193,6 @@ const localBusiness: WorkProject[] = [
       "A full salon and day spa, with a booking flow you can walk end to end and gift cards you can buy. Salons that hide their prices lose bookings to the one down the road that does not, so this one puts the number next to the treatment and gets on with it.",
     built: ["Static HTML", "No framework", "No backend"],
     forSale: true,
-  },
-  {
-    id: "blush-hour",
-    name: "Blush Hour",
-    kind: "Makeup and hair studio",
-    url: "https://blush-hour.vercel.app",
-    host: "blush-hour.vercel.app",
-    hook: "A wedding morning, planned to the minute.",
-    blurb:
-      "A makeup and hair studio built around the wedding morning. The planner asks when everyone has to be ready and who needs makeup or hair, then lays out the whole morning chair by chair, with an estimate and a link to send the bridesmaids. You can try a lip colour on your own face in the browser, and the photo never leaves the device. Saved looks and chosen colours go with the booking, and every page is in English and Polish.",
-    built: ["Next.js", "Tailwind", "MediaPipe", "Playwright", "CI"],
   },
   {
     id: "front-yard-famous",
@@ -409,7 +410,7 @@ const technical: WorkProject[] = [
 export const readyMade = {
   eyebrow: "Ready to buy",
   title: "A finished site, made yours, live in a week",
-  lede: "Three of the sites above are built, tested and waiting. You are not commissioning a design, you are buying one that already exists and having it turned into your business.",
+  lede: "Four of the sites above are built, tested and waiting. You are not commissioning a design, you are buying one that already exists and having it turned into your business.",
   priceHeading: "Less than a custom build",
   priceNote: READY_MADE_PRICE_NOTE,
   includes: [
@@ -507,7 +508,7 @@ export const workGroups: WorkGroup[] = [
     id: "grow",
     eyebrow: "For local business",
     title: "Websites and software that make the phone ring",
-    lede: "Built for the person who owns the business, not for a design award. Three of these are finished sites available to buy outright, business name included.",
+    lede: "Built for the person who owns the business, not for a design award. Four of these are finished sites available to buy outright, business name included.",
     projects: localBusiness,
   },
   {
