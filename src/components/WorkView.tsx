@@ -347,7 +347,7 @@ function BeforeAfterCard({ index, locale }: { index: number; locale: Locale }) {
 /**
  * The offer behind the "Available to buy" badges.
  *
- * Sits immediately after the local-business group, while the three badged rows
+ * Sits immediately after the local-business group, while the four badged rows
  * are still on screen, rather than at the foot of the page where it would be
  * answering a question the reader has already given up on.
  */

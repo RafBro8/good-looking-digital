@@ -34,7 +34,7 @@ export const workMetaPl: typeof workMeta = {
     "Strony, aplikacje i projekty inżynierskie zbudowane przez Good Looking Digital, wszystkie działające i otwierane w nowej karcie.",
   eyebrow: "Realizacje",
   title: "Dwanaście działających projektów, które możesz otworzyć od razu.",
-  lede: "Nie zrzuty ekranu i nie prezentacja. Każda z nich działa w publicznym internecie, a każdy link poniżej otwiera prawdziwą rzecz. Trzy z nich są na sprzedaż w obecnej postaci.",
+  lede: "Nie zrzuty ekranu i nie prezentacja. Każda z nich działa w publicznym internecie, a każdy link poniżej otwiera prawdziwą rzecz. Cztery z nich są na sprzedaż w obecnej postaci.",
 };
 
 const groupCopy: Record<
@@ -44,7 +44,7 @@ const groupCopy: Record<
   grow: {
     eyebrow: "Dla lokalnych firm",
     title: "Strony i oprogramowanie, dzięki którym dzwoni telefon",
-    lede: "Zbudowane dla właściciela firmy, a nie dla jury konkursu. Trzy z nich to gotowe strony, które można kupić w całości, razem z nazwą firmy.",
+    lede: "Zbudowane dla właściciela firmy, a nie dla jury konkursu. Cztery z nich to gotowe strony, które można kupić w całości, razem z nazwą firmy.",
   },
   platform: {
     eyebrow: "Dla zespołów technicznych",
@@ -117,7 +117,7 @@ const goodBuildStudy: CaseStudy = {
     "The Good Build Co. nie jest prawdziwą firmą, a strona ma informację o wersji demonstracyjnej i znacznik noindex. Jedno i drugie znika przy przekazaniu.",
   ],
   standing:
-    "To jedna z trzech gotowych stron, które można kupić w całości, taniej niż stronę budowaną od zera, z nazwą firmy i domeną .com w cenie. Nie zamawiasz projektu, tylko kupujesz taki, który już istnieje, a my zamieniamy go w Twoją firmę.",
+    "To jedna z czterech gotowych stron, które można kupić w całości, taniej niż stronę budowaną od zera, z nazwą firmy i domeną .com w cenie. Nie zamawiasz projektu, tylko kupujesz taki, który już istnieje, a my zamieniamy go w Twoją firmę.",
   ctaTitle: "Chcesz, żeby ta strona była Twoja?",
   ctaBody:
     "Nazwa jest w cenie, domena przechodzi na Ciebie, a Twoje usługi, ceny i zdjęcia zastępują treści demonstracyjne, zanim cokolwiek trafi do sieci. Mniej więcej tydzień od decyzji do startu.",
@@ -330,10 +330,10 @@ export const workGroupsPl: WorkGroup[] = workGroups.map((group) => ({
 export const readyMadePl: typeof readyMade = {
   eyebrow: "Gotowe do kupienia",
   title: "Gotowa strona z Twoimi treściami, w sieci w tydzień",
-  lede: "Trzy z powyższych stron są zbudowane, przetestowane i czekają. Nie zamawiasz projektu, tylko kupujesz taki, który już istnieje, a my zamieniamy go w Twoją firmę.",
+  lede: "Cztery z powyższych stron są zbudowane, przetestowane i czekają. Nie zamawiasz projektu, tylko kupujesz taki, który już istnieje, a my zamieniamy go w Twoją firmę.",
   priceHeading: "Taniej niż strona od zera",
   priceNote:
-    "Jedna stała cena, niezależnie od tego, którą z trzech wybierzesz, i niższa niż za stronę budowaną od zera. Zapytaj, a dostaniesz ją w ciągu jednego dnia roboczego. Połowa na start, połowa po Twojej akceptacji.",
+    "Jedna stała cena, niezależnie od tego, którą z czterech wybierzesz, i niższa niż za stronę budowaną od zera. Zapytaj, a dostaniesz ją w ciągu jednego dnia roboczego. Połowa na start, połowa po Twojej akceptacji.",
   includes: [
     {
       title: "Nazwa i domena .com",
