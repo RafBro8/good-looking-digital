@@ -1,6 +1,6 @@
 /**
  * Where a visitor came from, when one of our own sites says so in its link
- * (?from=goodtoload). Remembered for the browser tab, so an enquiry still
+ * (?from=goodtoload or ?from=goodtofind). Remembered for the browser tab, so an enquiry still
  * says where it began after the visitor has read a page or two first: the
  * GoodToLoad "How it works" link lands on the service page, not the form.
  *
@@ -10,7 +10,7 @@
  */
 
 /** Our other sites whose links say where a visitor came from. */
-export const LINKED_FROM = ["goodtoload"] as const;
+export const LINKED_FROM = ["goodtoload", "goodtofind"] as const;
 
 const KEY = "gld-from";
 

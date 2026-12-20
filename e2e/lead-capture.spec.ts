@@ -321,6 +321,11 @@ test.describe("lead capture", () => {
     expect((await send(page, "goodtoload", "from-gtl"))?.source).toBe(
       "goodtoload",
     );
+    // GoodToFind's report buttons carry from=goodtofind the same way.
+    const fromGtf = await context.newPage();
+    expect((await send(fromGtf, "goodtofind", "from-gtf"))?.source).toBe(
+      "goodtofind",
+    );
     // A made-up value is ignored rather than stored. A new tab, because the
     // first one now remembers that its visit began at GoodToLoad.
     const fresh = await context.newPage();
