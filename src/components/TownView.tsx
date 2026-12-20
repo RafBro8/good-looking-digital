@@ -8,7 +8,7 @@ import { WorkCard } from "@/components/WorkCard";
 import { localizedHref, polishPathFor, type Locale } from "@/lib/i18n";
 import { projectPl, sitePl, workTeaserPl } from "@/lib/pl";
 import { growServiceLinksPl, townHrefPl } from "@/lib/pl-towns";
-import { site } from "@/lib/site";
+import { openingHours, site } from "@/lib/site";
 import {
   growServiceLinks,
   townHref,
@@ -97,6 +97,7 @@ export function TownView({
     url: `${site.url}${pagePath}`,
     telephone: site.phone,
     email: site.email,
+    openingHoursSpecification: openingHours,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Mokena",

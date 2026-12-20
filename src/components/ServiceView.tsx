@@ -12,7 +12,7 @@ import {
   serviceRowHref,
   type ServiceDetail,
 } from "@/lib/services";
-import { site } from "@/lib/site";
+import { openingHours, site } from "@/lib/site";
 
 /** The words the layout itself carries, in both languages. */
 const words = {
@@ -85,6 +85,7 @@ export function ServiceView({
       url: site.url,
       telephone: site.phone,
       email: site.email,
+      openingHoursSpecification: openingHours,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Mokena",

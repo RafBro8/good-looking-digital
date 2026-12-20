@@ -244,6 +244,11 @@ test.describe("town pages", () => {
         areaServed: { name: string }[];
         aggregateRating?: unknown;
         review?: unknown;
+        openingHoursSpecification?: {
+          dayOfWeek: string | string[];
+          opens: string;
+          closes: string;
+        }[];
       };
       const faq = blocks.find((b) => b["@type"] === "FAQPage") as
         { mainEntity: { name: string }[] } | undefined;
@@ -261,6 +266,23 @@ test.describe("town pages", () => {
       expect(served, `${town.name} is in its own areaServed`).toContain(
         town.name,
       );
+
+      // Hours match the Google Business Profile, so assistants have one source.
+      expect(
+        data.openingHoursSpecification,
+        `${town.name} states opening hours`,
+      ).toEqual([
+        expect.objectContaining({
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "21:00",
+        }),
+        expect.objectContaining({
+          dayOfWeek: "Saturday",
+          opens: "10:00",
+          closes: "17:00",
+        }),
+      ]);
 
       expect(data.aggregateRating, "no invented ratings").toBeUndefined();
       expect(data.review, "no invented reviews").toBeUndefined();

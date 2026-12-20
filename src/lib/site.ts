@@ -5,6 +5,27 @@
  * a sitemap and structured data.
  */
 
+/**
+ * Opening hours, in schema.org form for the structured data on every page that
+ * describes the business. Must match the Google Business Profile (Mon-Fri 9am-9pm,
+ * Sat 10am-5pm, Sunday closed): one consistent source stops AI assistants guessing.
+ * Sunday is left out, which is how schema.org says "closed".
+ */
+export const openingHours = [
+  {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "21:00",
+  },
+  {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: "Saturday",
+    opens: "10:00",
+    closes: "17:00",
+  },
+] as const;
+
 export const site = {
   name: "Good Looking Digital",
   /**
