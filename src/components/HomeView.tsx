@@ -18,6 +18,7 @@ import {
 import {
   capabilities,
   home,
+  openingHours,
   paths,
   proofPoints,
   serviceArea,
@@ -52,6 +53,7 @@ function jsonLdFor(locale: Locale) {
     knowsLanguage: ["en", "pl"],
     telephone: site.phone,
     email: site.email,
+    openingHoursSpecification: openingHours,
     image: `${site.url}/brand/og-default.png`,
     logo: `${site.url}/brand/mark-1024.png`,
     address: {

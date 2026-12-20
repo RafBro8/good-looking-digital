@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { localizedHref, polishPathFor, type Locale } from "@/lib/i18n";
 import { caseStudyWords } from "@/lib/pl-work";
-import { site } from "@/lib/site";
+import { openingHours, site } from "@/lib/site";
 import { audienceOf, type CaseStudy, type WorkProject } from "@/lib/work";
 
 /**
@@ -55,6 +55,7 @@ export function CaseStudyView({
       url: site.url,
       telephone: site.phone,
       email: site.email,
+      openingHoursSpecification: openingHours,
     },
   };
 
