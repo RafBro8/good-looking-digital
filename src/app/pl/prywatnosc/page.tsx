@@ -478,11 +478,13 @@ export default function PolishPrivacyPage() {
                 </p>
                 <p className="text-ink-2">
                   Jeśli trafisz tu z linku w GoodToLoad, naszym bezpłatnym
-                  narzędziu do sprawdzania danych, karta przeglądarki
-                  zapamiętuje słowo &bdquo;goodtoload&rdquo; do czasu jej
-                  zamknięcia. Dociera ono do nas tylko wtedy, gdy wyślesz
-                  zapytanie - wtedy widać, że przyszło stamtąd, i wiemy, które z
-                  naszych projektów naprawdę przyprowadzają tu ludzi.
+                  narzędziu do sprawdzania danych, lub w GoodToFind, naszym
+                  bezpłatnym teście widoczności w AI, karta przeglądarki
+                  zapamiętuje słowo &bdquo;goodtoload&rdquo; lub
+                  &bdquo;goodtofind&rdquo; do czasu jej zamknięcia. Dociera ono
+                  do nas tylko wtedy, gdy wyślesz zapytanie - wtedy widać, że
+                  przyszło stamtąd, i wiemy, które z naszych projektów naprawdę
+                  przyprowadzają tu ludzi.
                 </p>
               </div>
             </div>

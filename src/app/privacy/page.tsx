@@ -487,8 +487,9 @@ export default function PrivacyPage() {
                 </p>
                 <p className="text-ink-2">
                   If you arrive from a link on GoodToLoad, our free data
-                  checker, the browser tab remembers the word
-                  &ldquo;goodtoload&rdquo; until you close it. It reaches us
+                  checker, or GoodToFind, our free AI check, the browser tab
+                  remembers the word &ldquo;goodtoload&rdquo; or
+                  &ldquo;goodtofind&rdquo; until you close it. It reaches us
                   only if you send an enquiry, which then says it came from
                   there, so we can tell which of the things we make actually
                   bring people here.
