@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Fraunces, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { HtmlLang } from "@/components/HtmlLang";
 import { RememberArrival } from "@/components/RememberArrival";
 import { site } from "@/lib/site";
@@ -100,6 +101,8 @@ export default function RootLayout({
         />
         <RememberArrival />
         {children}
+        {/* Anonymous visit counts, no cookies: described on the privacy page. */}
+        <Analytics />
       </body>
     </html>
   );

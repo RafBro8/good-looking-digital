@@ -11,7 +11,7 @@ export const metadata = polishMetadata({
   englishPath: "/privacy",
   title: "Polityka prywatności",
   description:
-    "Co Good Looking Digital zbiera, gdy korzystasz z tej strony, po co, kto to przetwarza i czego nigdy z tym nie robimy. Bez plików cookie, bez skryptów śledzących i bez niczego ładowanego od innych firm.",
+    "Co Good Looking Digital zbiera, gdy korzystasz z tej strony, po co, kto to przetwarza i czego nigdy z tym nie robimy. Bez plików cookie, bez reklam i śledzenia między stronami, i bez niczego ładowanego od innych firm.",
 });
 
 /**
@@ -28,7 +28,7 @@ export const metadata = polishMetadata({
  * the translation under it.
  */
 
-const UPDATED = "14 grudnia 2026";
+const UPDATED = "22 grudnia 2026";
 
 const collected = [
   {
@@ -71,7 +71,7 @@ const collected = [
 const processors = [
   {
     name: "Vercel",
-    role: "Hostuje tę stronę i uruchamia kod, który odbiera Twoje zapytanie.",
+    role: "Hostuje tę stronę, uruchamia kod, który odbiera Twoje zapytanie, i anonimowo liczy wizyty (Vercel Web Analytics).",
   },
   {
     name: "MongoDB Atlas",
@@ -138,7 +138,7 @@ export default function PolishPrivacyPage() {
                   "Zbieramy to, co wpiszesz w formularz kontaktowy, oraz zwykłe dane techniczne, które otrzymuje każda strona internetowa.",
                   "Używamy tego, żeby Ci odpowiedzieć. To jedyny cel.",
                   "Nigdy tego nie sprzedajemy, nie wynajmujemy ani nie udostępniamy do cudzego marketingu.",
-                  "Na tej stronie nie ma plików cookie ani skryptów śledzących.",
+                  "Na tej stronie nie ma plików cookie ani skryptów reklamowych czy śledzących. Wizyty liczymy anonimowo i na tym koniec.",
                   "Zapytaj, co o Tobie przechowujemy, a powiemy. Poproś o usunięcie, a usuniemy.",
                 ].map((line) => (
                   <li
@@ -259,8 +259,18 @@ export default function PolishPrivacyPage() {
               który prowadzi zwykły rejestr żądań - jaka strona, kiedy, z
               jakiego adresu sieciowego i z jakiej przeglądarki. Widzimy te
               zapisy i mówią nam mniej więcej, jaki ruch jest na stronie. Nie
-              używamy ich, żeby ustalić, kim jesteś, nie łączymy ich z Twoim
-              zapytaniem i nie uruchamiamy na nich żadnej usługi analitycznej.
+              używamy ich, żeby ustalić, kim jesteś, i nie łączymy ich z Twoim
+              zapytaniem.
+            </p>
+            <p className="text-ink-2 measure mt-4">
+              Wizyty liczymy też anonimowo za pomocą{" "}
+              <strong>Vercel Web Analytics</strong>, usługi naszego dostawcy
+              hostingu. Nie używa plików cookie, nie śledzi Cię na innych
+              stronach i nie może ustalić, kim jesteś. Żeby policzyć
+              odwiedzającego raz dziennie, używa tymczasowego kodu, który jest
+              usuwany w ciągu doby. Widzimy tylko sumy: odwiedzane strony, kraj
+              i stronę, z której przychodzisz, oraz to, czy korzystasz z
+              telefonu, czy z komputera.
             </p>
           </Container>
         </section>
@@ -284,7 +294,7 @@ export default function PolishPrivacyPage() {
               <ul className="border-rule-strong border-t-2 pt-4">
                 {[
                   "Nie ustawiamy żadnych plików cookie. Ani jednego, żadnego rodzaju.",
-                  "Nie korzystamy z żadnej usługi analitycznej ani z żadnych skryptów śledzących.",
+                  "Nie używamy skryptów reklamowych ani śledzących. Wizyty liczymy wyłącznie anonimowo, bez niczego, co śledzi Cię na innych stronach.",
                   "Nie ma pikseli reklamowych ani przycisków portali społecznościowych, które coś raportują.",
                   "Nie ładujemy skryptów, czcionek ani obrazów od innych firm.",
                   "Nie sprzedajemy, nie wynajmujemy i nie wymieniamy Twoich danych.",
@@ -455,6 +465,14 @@ export default function PolishPrivacyPage() {
                   formularzu kontaktowym, adres sieciowy, z którego przyszło
                   zgłoszenie, jest zapisywany na godzinę, żeby zapobiec
                   nadużyciom, a potem usuwany.
+                </p>
+                <p className="text-ink-2">
+                  goodtoload.com liczy wizyty anonimowo tak samo jak ta strona,
+                  za pomocą Vercel Web Analytics: bez plików cookie, tylko sumy
+                  odwiedzanych stron, krajów, źródeł wizyt oraz tego, czy
+                  korzystasz z telefonu, czy z komputera.{" "}
+                  <strong>Nigdy nie widzi Twoich plików ani wyników</strong>,
+                  które zostają w Twojej przeglądarce.
                 </p>
               </div>
             </div>

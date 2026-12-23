@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   // contact form keep working.
   title: "Privacy Policy",
   description:
-    "What Good Looking Digital collects when you use this site, why, who processes it, and what we never do with it. No cookies, no tracking scripts, and nothing loaded from a third party.",
+    "What Good Looking Digital collects when you use this site, why, who processes it, and what we never do with it. No cookies, no advertising or cross-site tracking, and nothing loaded from a third party.",
   alternates: {
     canonical: "/privacy",
     languages: languageAlternates("/privacy"),
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
  * be able to read this page and find the programme described.
  */
 
-const UPDATED = "14 December 2026";
+const UPDATED = "22 December 2026";
 
 const collected = [
   {
@@ -87,7 +87,7 @@ const collected = [
 const processors = [
   {
     name: "Vercel",
-    role: "Hosts this website and runs the code that receives your enquiry.",
+    role: "Hosts this website, runs the code that receives your enquiry, and counts visits anonymously (Vercel Web Analytics).",
   },
   {
     name: "MongoDB Atlas",
@@ -151,7 +151,7 @@ export default function PrivacyPage() {
                   "We collect what you type into the contact form, plus the ordinary technical details every website receives.",
                   "We use it to reply to you. That is the whole purpose.",
                   "We never sell it, rent it, or share it for anyone else's marketing.",
-                  "There are no cookies and no tracking scripts on this site.",
+                  "There are no cookies and no advertising or tracking scripts on this site. We count visits anonymously, and that is all.",
                   "Ask us what we hold and we will tell you. Ask us to delete it and we will.",
                 ].map((line) => (
                   <li
@@ -271,8 +271,17 @@ export default function PrivacyPage() {
               keeps an ordinary record of requests - which page, when, from
               which network address, and which browser. We can see those
               records, and they tell us roughly how busy the site is. We do not
-              use them to work out who you are, we do not connect them to your
-              enquiry, and we do not run any analytics service on top of them.
+              use them to work out who you are, and we do not connect them to
+              your enquiry.
+            </p>
+            <p className="text-ink-2 measure mt-4">
+              We also count visits anonymously with{" "}
+              <strong>Vercel Web Analytics</strong>, which our hosting provider
+              runs. It uses no cookies, does not follow you to other websites,
+              and cannot identify you. To count a visitor once a day it uses a
+              temporary code that is thrown away within a day. We see only
+              totals: pages viewed, the country and the website you came from,
+              and whether you used a phone or a computer.
             </p>
           </Container>
         </section>
@@ -296,7 +305,7 @@ export default function PrivacyPage() {
               <ul className="border-rule-strong border-t-2 pt-4">
                 {[
                   "We set no cookies. Not one, of any kind.",
-                  "We run no analytics service, and no tracking scripts of any kind.",
+                  "We run no advertising or tracking scripts. Visits are only counted anonymously, with nothing that follows you to other sites.",
                   "There are no advertising pixels, and no social network buttons that report back.",
                   "We load no third-party scripts, fonts, or images.",
                   "We do not sell, rent, or trade your information.",
@@ -465,6 +474,14 @@ export default function PrivacyPage() {
                   and we will remove it within thirty days. As with the contact
                   form, the network address a signup came from is noted for an
                   hour to stop abuse, and then deleted.
+                </p>
+                <p className="text-ink-2">
+                  goodtoload.com counts visits anonymously in the same way as
+                  this site, with Vercel Web Analytics: no cookies, and only
+                  totals of pages, countries, where visitors came from and phone
+                  or computer.{" "}
+                  <strong>It never sees your files or your results</strong>,
+                  which stay in your browser.
                 </p>
               </div>
             </div>
