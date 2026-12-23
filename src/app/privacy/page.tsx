@@ -478,12 +478,10 @@ export default function PrivacyPage() {
                 <p className="text-ink-2">
                   goodtoload.com counts visits anonymously in the same way as
                   this site, with Vercel Web Analytics: no cookies, and only
-                  totals of pages, countries, where visitors came from and
-                  phone or computer.{" "}
-                  <strong>
-                    It never sees your files or your results
-                  </strong>
-                  , which stay in your browser.
+                  totals of pages, countries, where visitors came from and phone
+                  or computer.{" "}
+                  <strong>It never sees your files or your results</strong>,
+                  which stay in your browser.
                 </p>
               </div>
             </div>

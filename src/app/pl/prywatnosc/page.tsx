@@ -471,10 +471,8 @@ export default function PolishPrivacyPage() {
                   za pomocą Vercel Web Analytics: bez plików cookie, tylko sumy
                   odwiedzanych stron, krajów, źródeł wizyt oraz tego, czy
                   korzystasz z telefonu, czy z komputera.{" "}
-                  <strong>
-                    Nigdy nie widzi Twoich plików ani wyników
-                  </strong>
-                  , które zostają w Twojej przeglądarce.
+                  <strong>Nigdy nie widzi Twoich plików ani wyników</strong>,
+                  które zostają w Twojej przeglądarce.
                 </p>
               </div>
             </div>
