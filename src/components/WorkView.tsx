@@ -45,7 +45,11 @@ const copyFor = (locale: Locale) =>
         w: workWords.en,
       };
 
-/** Brightwell leads the local-business group and counts as one project. */
+/**
+ * Brightwell sits in the local-business group, after the first BRIGHTWELL_AT
+ * projects (the two newest ready-made sites), and counts as one project.
+ */
+const BRIGHTWELL_AT = 2;
 const leadCount = (group: WorkGroup) => (group.id === "grow" ? 1 : 0);
 
 const projectCount = workGroups.reduce(
@@ -57,7 +61,7 @@ const saleCount = workGroups
   .filter((p) => p.forSale).length;
 
 /**
- * The index each group starts counting from, so the numbering runs 01 to 11
+ * The index each group starts counting from, so the numbering runs on from 01
  * across both groups rather than restarting. Worked out once at module scope:
  * accumulating it during render mutates a variable the renderer may replay.
  */
@@ -70,7 +74,7 @@ const groupStarts = workGroups.reduce<number[]>((acc, group, i) => {
 /**
  * One project, as a full-width row rather than a card.
  *
- * A card grid would make twelve projects read as twelve equivalent tiles, which is
+ * A card grid would make a dozen projects read as a dozen equivalent tiles, which is
  * exactly the undifferentiated wall we are trying not to build. A row gives the
  * hook enough width to land as a sentence, and the hairline between rows does
  * the work a border would otherwise do on every side.
@@ -431,21 +435,26 @@ function WorkSection({
         </Reveal>
 
         <div className="mt-[clamp(2rem,1.25rem+2.5vw,3.25rem)]">
-          {leadCount(group) ? (
-            <Reveal>
-              <BeforeAfterCard index={start} locale={locale} />
-            </Reveal>
-          ) : null}
-          {group.projects.map((project, i) => (
-            <Reveal key={project.id} delay={(i + leadCount(group)) * 40}>
-              <WorkRow
-                project={project}
-                index={start + leadCount(group) + i}
-                tone={group.id}
-                locale={locale}
-              />
-            </Reveal>
-          ))}
+          {group.projects.map((project, i) => {
+            const before = leadCount(group) && i >= BRIGHTWELL_AT ? 1 : 0;
+            return (
+              <Fragment key={project.id}>
+                {leadCount(group) && i === BRIGHTWELL_AT ? (
+                  <Reveal delay={i * 40}>
+                    <BeforeAfterCard index={start + i} locale={locale} />
+                  </Reveal>
+                ) : null}
+                <Reveal delay={(i + before) * 40}>
+                  <WorkRow
+                    project={project}
+                    index={start + before + i}
+                    tone={group.id}
+                    locale={locale}
+                  />
+                </Reveal>
+              </Fragment>
+            );
+          })}
           <hr className="border-rule border-0 border-t" />
         </div>
       </Container>
