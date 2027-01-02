@@ -396,8 +396,8 @@ export const testRun = {
   // run. Worst case rather than best, because quoting the fastest number would
   // be the same kind of flattery the invented figures were.
   //
-  // The three case study specs and this total are the slowest of chromium and
-  // webkit only: Firefox will not launch on the machine these were measured
+  // The three case study specs, the showcase order spec and this total are the
+  // slowest of chromium and webkit only: Firefox will not launch on the machine these were measured
   // on (browserType.launch: spawn UNKNOWN), and inventing its number would be
   // exactly the thing this panel exists to avoid. CI runs all three, so
   // refresh them from a run as described above.
@@ -699,6 +699,10 @@ export const testRun = {
       ms: "894ms",
     },
     { name: "no project is listed twice", ms: "6ms" },
+    {
+      name: "the two newest ready-made sites come first, then Brightwell",
+      ms: "710ms",
+    },
     { name: "the numbering runs straight through both groups", ms: "553ms" },
     {
       name: "Brightwell shows both halves with their numbers, and is not for sale",
