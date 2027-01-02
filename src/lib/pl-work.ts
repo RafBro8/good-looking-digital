@@ -254,7 +254,7 @@ const projectDetailPl: Record<
   },
   "fade-to-gold": {
     blurb:
-      "Kinowa strona dla filmowca i fotografa ślubnego. Otwiera się jak film: czarne pasy kadru rozsuwają się nad niemym ujęciem, każdy film ślubny gra na pełnym ekranie, a przy formularzu rezerwacji strona przechodzi z czerni w złoto. W panelu studia, który można wypróbować ze stopki, dodaje się zdjęcia prosto z telefonu albo aparatu, które same się zmniejszają, ustawia ich kolejność przeciąganiem i dodaje filmy z YouTube, bez dzwonienia do informatyka. Każda strona jest po angielsku i po polsku, szybko działa na telefonie i jest testowana w czterech przeglądarkach przy każdej zmianie.",
+      "Kinowa strona dla filmowca i fotografa ślubnego. Otwiera się jak film: czarne pasy kadru rozsuwają się nad niemym ujęciem, każdy film ślubny gra na pełnym ekranie, a przy formularzu zapytania strona przechodzi z czerni w złoto. W panelu studia, który można wypróbować ze stopki, dodaje się zdjęcia prosto z telefonu albo aparatu, które same się zmniejszają, ustawia ich kolejność przeciąganiem i dodaje filmy z YouTube, bez dzwonienia do informatyka. Każda strona jest po angielsku i po polsku, szybko działa na telefonie i jest testowana w czterech przeglądarkach przy każdej zmianie.",
   },
   "blush-hour": {
     blurb:
