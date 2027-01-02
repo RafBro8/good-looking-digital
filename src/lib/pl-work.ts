@@ -33,8 +33,8 @@ export const workMetaPl: typeof workMeta = {
   metaDescription:
     "Strony, aplikacje i projekty inżynierskie zbudowane przez Good Looking Digital, wszystkie działające i otwierane w nowej karcie.",
   eyebrow: "Realizacje",
-  title: "Dwanaście działających projektów, które możesz otworzyć od razu.",
-  lede: "Nie zrzuty ekranu i nie prezentacja. Każda z nich działa w publicznym internecie, a każdy link poniżej otwiera prawdziwą rzecz. Cztery z nich są na sprzedaż w obecnej postaci.",
+  title: "Trzynaście działających projektów, które możesz otworzyć od razu.",
+  lede: "Nie zrzuty ekranu i nie prezentacja. Każda z nich działa w publicznym internecie, a każdy link poniżej otwiera prawdziwą rzecz. Pięć z nich jest na sprzedaż w obecnej postaci.",
 };
 
 const groupCopy: Record<
@@ -44,7 +44,7 @@ const groupCopy: Record<
   grow: {
     eyebrow: "Dla lokalnych firm",
     title: "Strony i oprogramowanie, dzięki którym dzwoni telefon",
-    lede: "Zbudowane dla właściciela firmy, a nie dla jury konkursu. Cztery z nich to gotowe strony, które można kupić w całości, razem z nazwą firmy.",
+    lede: "Zbudowane dla właściciela firmy, a nie dla jury konkursu. Pięć z nich to gotowe strony, które można kupić w całości, razem z nazwą firmy.",
   },
   platform: {
     eyebrow: "Dla zespołów technicznych",
@@ -117,7 +117,7 @@ const goodBuildStudy: CaseStudy = {
     "The Good Build Co. nie jest prawdziwą firmą, a strona ma informację o wersji demonstracyjnej i znacznik noindex. Jedno i drugie znika przy przekazaniu.",
   ],
   standing:
-    "To jedna z czterech gotowych stron, które można kupić w całości, taniej niż stronę budowaną od zera, z nazwą firmy i domeną .com w cenie. Nie zamawiasz projektu, tylko kupujesz taki, który już istnieje, a my zamieniamy go w Twoją firmę.",
+    "To jedna z pięciu gotowych stron, które można kupić w całości, taniej niż stronę budowaną od zera, z nazwą firmy i domeną .com w cenie. Nie zamawiasz projektu, tylko kupujesz taki, który już istnieje, a my zamieniamy go w Twoją firmę.",
   ctaTitle: "Chcesz, żeby ta strona była Twoja?",
   ctaBody:
     "Nazwa jest w cenie, domena przechodzi na Ciebie, a Twoje usługi, ceny i zdjęcia zastępują treści demonstracyjne, zanim cokolwiek trafi do sieci. Mniej więcej tydzień od decyzji do startu.",
@@ -252,6 +252,10 @@ const projectDetailPl: Record<
     blurb:
       "Pełna strona salonu i day spa, z rezerwacją, którą można przejść od początku do końca, i kartami podarunkowymi do kupienia. Salony, które ukrywają ceny, tracą rezerwacje na rzecz salonu za rogiem, który tego nie robi, więc ten stawia cenę obok zabiegu i nie robi z tego problemu.",
   },
+  "fade-to-gold": {
+    blurb:
+      "Kinowa strona dla filmowca i fotografa ślubnego. Otwiera się jak film: czarne pasy kadru rozsuwają się nad niemym ujęciem, każdy film ślubny gra na pełnym ekranie, a przy formularzu rezerwacji strona przechodzi z czerni w złoto. W panelu studia, który można wypróbować ze stopki, dodaje się zdjęcia prosto z telefonu albo aparatu, które same się zmniejszają, ustawia ich kolejność przeciąganiem i dodaje filmy z YouTube, bez dzwonienia do informatyka. Każda strona jest po angielsku i po polsku, szybko działa na telefonie i jest testowana w czterech przeglądarkach przy każdej zmianie.",
+  },
   "blush-hour": {
     blurb:
       "Studio makijażu i fryzur zbudowane wokół poranka ślubu. Planer pyta, na którą wszyscy mają być gotowi i kto potrzebuje makijażu albo fryzury, a potem rozpisuje cały poranek fotel po fotelu, z wyceną i linkiem do wysłania druhnom. Kolor szminki można przymierzyć na własnej twarzy w przeglądarce, a zdjęcie nie opuszcza urządzenia. Zapisane makijaże i wybrane kolory trafiają razem z rezerwacją, a każda strona jest po angielsku i po polsku.",
@@ -330,7 +334,7 @@ export const workGroupsPl: WorkGroup[] = workGroups.map((group) => ({
 export const readyMadePl: typeof readyMade = {
   eyebrow: "Gotowe do kupienia",
   title: "Gotowa strona z Twoimi treściami, w sieci w tydzień",
-  lede: "Cztery z powyższych stron są zbudowane, przetestowane i czekają. Nie zamawiasz projektu, tylko kupujesz taki, który już istnieje, a my zamieniamy go w Twoją firmę.",
+  lede: "Pięć z powyższych stron jest zbudowanych, przetestowanych i czeka. Nie zamawiasz projektu, tylko kupujesz taki, który już istnieje, a my zamieniamy go w Twoją firmę.",
   priceHeading: "Taniej niż strona od zera",
   priceNote:
     "Jedna stała cena, niezależnie od tego, którą z czterech wybierzesz, i niższa niż za stronę budowaną od zera. Zapytaj, a dostaniesz ją w ciągu jednego dnia roboczego. Połowa na start, połowa po Twojej akceptacji.",
@@ -448,7 +452,7 @@ export const caseStudyWords = {
     openAria: (name: string, host: string) =>
       `Open ${name} at ${host} in a new tab.`,
     open: "Open",
-    all: "All twelve projects",
+    all: "All thirteen projects",
     brief: "What it is for",
     decisions: "Decisions, and why",
     decisionsBody:
@@ -461,7 +465,7 @@ export const caseStudyWords = {
     openAria: (name: string, host: string) =>
       `Otwórz ${name} pod adresem ${host} w nowej karcie.`,
     open: "Otwórz",
-    all: "Wszystkie dwanaście projektów",
+    all: "Wszystkie trzynaście projektów",
     brief: "Do czego służy",
     decisions: "Decyzje i ich powody",
     decisionsBody:

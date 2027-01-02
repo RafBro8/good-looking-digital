@@ -95,11 +95,23 @@ export const workMeta = {
   metaDescription:
     "Websites, applications and engineering projects built by Good Looking Digital, all live and open in a new tab.",
   eyebrow: "Showcase",
-  title: "Twelve things you can open right now.",
-  lede: "Not screenshots, and not a slide deck. Every one of these is live on the public internet, and every link below opens the real thing. Four of them are for sale as they stand.",
+  title: "Thirteen things you can open right now.",
+  lede: "Not screenshots, and not a slide deck. Every one of these is live on the public internet, and every link below opens the real thing. Five of them are for sale as they stand.",
 };
 
 const localBusiness: WorkProject[] = [
+  {
+    id: "fade-to-gold",
+    name: "Fade to Gold",
+    kind: "Wedding films and photography",
+    url: "https://fade-to-gold.vercel.app",
+    host: "fade-to-gold.vercel.app",
+    hook: "The page fades to gold, like the last shot of a wedding film.",
+    blurb:
+      "A cinematic site for a wedding videographer and photographer. It opens like a film, with letterbox bars sliding back over a silent reel, plays every wedding film full screen, and warms from black to gold as the visitor reaches the booking form. A studio panel, open to try from the footer, takes photos straight from a phone or camera, resizes them, lets you drag them into order and adds films from YouTube, with no call to a web developer. Every page is in English and Polish, quick on a phone, and tested in four browsers on every change.",
+    built: ["Next.js", "Tailwind", "Playwright", "CI"],
+    forSale: true,
+  },
   {
     id: "blush-hour",
     name: "Blush Hour",
@@ -176,7 +188,7 @@ const localBusiness: WorkProject[] = [
         "The photography is stock, so it is somebody else's work. A real contractor supplies their own, which is the one part of this nobody else can do for them.",
         "The Good Build Co. is not a real company, and the site carries a demo notice and a noindex tag. Both come off at handover.",
       ],
-      standing: `This is one of four finished sites available to buy outright, for less than a custom build, with the business name and the .com included. You are not commissioning a design, you are buying one that already exists and having it turned into your business.`,
+      standing: `This is one of five finished sites available to buy outright, for less than a custom build, with the business name and the .com included. You are not commissioning a design, you are buying one that already exists and having it turned into your business.`,
       ctaTitle: "Want this one, with your name on it?",
       ctaBody:
         "The name comes with it, the domain transfers to you, and your services, prices and photographs replace the demo content before anything goes live. Roughly a week from yes to live.",
@@ -410,7 +422,7 @@ const technical: WorkProject[] = [
 export const readyMade = {
   eyebrow: "Ready to buy",
   title: "A finished site, made yours, live in a week",
-  lede: "Four of the sites above are built, tested and waiting. You are not commissioning a design, you are buying one that already exists and having it turned into your business.",
+  lede: "Five of the sites above are built, tested and waiting. You are not commissioning a design, you are buying one that already exists and having it turned into your business.",
   priceHeading: "Less than a custom build",
   priceNote: READY_MADE_PRICE_NOTE,
   includes: [
@@ -508,7 +520,7 @@ export const workGroups: WorkGroup[] = [
     id: "grow",
     eyebrow: "For local business",
     title: "Websites and software that make the phone ring",
-    lede: "Built for the person who owns the business, not for a design award. Four of these are finished sites available to buy outright, business name included.",
+    lede: "Built for the person who owns the business, not for a design award. Five of these are finished sites available to buy outright, business name included.",
     projects: localBusiness,
   },
   {
@@ -576,7 +588,7 @@ export function audienceOf(project: WorkProject): WorkAudience {
 
 export const workTeaser = {
   eyebrow: "Showcase",
-  title: "Twelve live projects, not twelve screenshots",
+  title: "Thirteen live projects, not thirteen screenshots",
   lede: `Every site and application we have built is on the public internet, and every one of them opens in a new tab from here. ${forSaleCount} are finished sites you can buy outright, business name included.`,
-  cta: "See all twelve",
+  cta: "See all thirteen",
 };

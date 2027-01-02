@@ -64,6 +64,21 @@ test.describe("the work showcase", () => {
     expect(new Set(ids).size, "ids are unique").toBe(ids.length);
   });
 
+  test("the two newest ready-made sites come first, then Brightwell", async ({
+    page,
+  }) => {
+    await page.goto("/work");
+    const names = await page
+      .locator("main h3")
+      .evaluateAll((hs) => hs.slice(0, 4).map((h) => h.textContent?.trim()));
+    expect(names).toEqual([
+      "Fade to Gold",
+      "Blush Hour",
+      beforeAfter.name,
+      "The Good Build Co.",
+    ]);
+  });
+
   test("the numbering runs straight through both groups", async ({ page }) => {
     await page.goto("/work");
 
