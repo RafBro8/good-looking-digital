@@ -22,7 +22,21 @@ import {
   type PathId,
   type ServicePath,
 } from "@/lib/site";
-import { forSaleCount, type WorkProject } from "@/lib/work";
+import { countWord, forSaleCount, type WorkProject } from "@/lib/work";
+
+const PL_COUNTS = [
+  "Żadna",
+  "Jedna",
+  "Dwie",
+  "Trzy",
+  "Cztery",
+  "Pięć",
+  "Sześć",
+  "Siedem",
+  "Osiem",
+  "Dziewięć",
+  "Dziesięć",
+] as const;
 
 function must<T>(table: Record<string, T>, key: string, what: string): T {
   const found = table[key];
@@ -237,7 +251,7 @@ export const proofPointsPl = proofPoints.map((p) =>
 export const workTeaserPl = {
   eyebrow: "Realizacje",
   title: "Trzynaście działających projektów, a nie trzynaście zrzutów ekranu",
-  lede: `Każda strona i aplikacja, którą zbudowaliśmy, działa w internecie i każdą otworzysz stąd w nowej karcie. ${forSaleCount} z nich to gotowe strony, które możesz kupić w całości, razem z nazwą firmy.`,
+  lede: `Każda strona i aplikacja, którą zbudowaliśmy, działa w internecie i każdą otworzysz stąd w nowej karcie. ${countWord(forSaleCount, PL_COUNTS)} z nich to gotowe strony, które możesz kupić w całości, razem z nazwą firmy.`,
   cta: "Zobacz wszystkie trzynaście",
 };
 
@@ -284,7 +298,7 @@ const projectCopy: Record<string, Pick<WorkProject, "kind" | "hook">> = {
     kind: "Panel operacyjny",
     hook: "Każde zapytanie, od pierwszego dzwonka do ostatniej faktury.",
   },
-  // Showcase page only.
+  // Home page and showcase.
   "fade-to-gold": {
     kind: "Filmy i fotografia ślubna",
     hook: "Strona przechodzi w złoto, jak ostatnie ujęcie filmu ślubnego.",

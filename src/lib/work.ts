@@ -108,7 +108,7 @@ const localBusiness: WorkProject[] = [
     host: "fade-to-gold.vercel.app",
     hook: "The page fades to gold, like the last shot of a wedding film.",
     blurb:
-      "A cinematic site for a wedding videographer and photographer. It opens like a film, with letterbox bars sliding back over a silent reel, plays every wedding film full screen, and warms from black to gold as the visitor reaches the booking form. A studio panel, open to try from the footer, takes photos straight from a phone or camera, resizes them, lets you drag them into order and adds films from YouTube, with no call to a web developer. Every page is in English and Polish, quick on a phone, and tested in four browsers on every change.",
+      "A cinematic site for a wedding videographer and photographer. It opens like a film, with letterbox bars sliding back over a silent reel, plays every wedding film full screen, and warms from black to gold as the visitor reaches the enquiry form. A studio panel, open to try from the footer, takes photos straight from a phone or camera, resizes them, lets you drag them into order and adds films from YouTube, with no call to a web developer. Every page is in English and Polish, quick on a phone, and tested in four browsers on every change.",
     built: ["Next.js", "Tailwind", "Playwright", "CI"],
     forSale: true,
   },
@@ -534,6 +534,25 @@ export const workGroups: WorkGroup[] = [
 
 export const forSaleCount = localBusiness.filter((p) => p.forSale).length;
 
+/** The count spelt out, for the start of a sentence. */
+export function countWord(n: number, words: readonly string[]): string {
+  return words[n] ?? String(n);
+}
+
+const EN_COUNTS = [
+  "None",
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+] as const;
+
 export const allProjects: WorkProject[] = workGroups.flatMap((g) => g.projects);
 
 /**
@@ -559,14 +578,11 @@ export function caseStudyHref(project: WorkProject): string | null {
 }
 
 /**
- * The four shown on the home page.
- *
- * Chosen to span rather than to flatter: one ready-made site, one application
- * for a local business, one product, one engineering project. A visitor who
- * reads only this row should still learn that both halves of the business
- * exist.
+ * The four shown on the home page: the two strongest ready-made sites, one
+ * application for a local business and one engineering project, so a visitor
+ * who reads only this row still learns that both halves of the business exist.
  */
-const FEATURED_IDS = ["front-street", "kreworx", "sealmark", "goodtoload"];
+const FEATURED_IDS = ["fade-to-gold", "kreworx", "blush-hour", "goodtoload"];
 
 export const featuredProjects: WorkProject[] = FEATURED_IDS.map((id) => {
   const found = allProjects.find((p) => p.id === id);
@@ -589,6 +605,6 @@ export function audienceOf(project: WorkProject): WorkAudience {
 export const workTeaser = {
   eyebrow: "Showcase",
   title: "Thirteen live projects, not thirteen screenshots",
-  lede: `Every site and application we have built is on the public internet, and every one of them opens in a new tab from here. ${forSaleCount} are finished sites you can buy outright, business name included.`,
+  lede: `Every site and application we have built is on the public internet, and every one of them opens in a new tab from here. ${countWord(forSaleCount, EN_COUNTS)} are finished sites you can buy outright, business name included.`,
   cta: "See all thirteen",
 };
